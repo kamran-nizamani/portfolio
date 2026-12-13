@@ -9,6 +9,19 @@ export default function Hero() {
       <div className="shell landing-hero__grid">
         <div className="landing-hero__copy">
           <div className="availability"><span aria-hidden="true" />Open to internships &amp; collaborations</div>
+          <div className="landing-hero__signature">
+            <div className="landing-signature-mark" aria-hidden="true">
+              <span className="landing-signature-mark__ring landing-signature-mark__ring--one" />
+              <span className="landing-signature-mark__ring landing-signature-mark__ring--two" />
+              <span className="landing-signature-mark__core">K<span>.</span></span>
+              <span className="landing-signature-mark__spark" />
+            </div>
+            <div className="landing-signature-copy">
+              <span className="landing-signature-kicker">Welcome to my portfolio</span>
+              <span>Ideas <b aria-hidden="true">→</b> Code <b aria-hidden="true">→</b> Impact</span>
+              <span className="landing-signature-track" aria-hidden="true"><i /></span>
+            </div>
+          </div>
           <div className="landing-hero__identity">
             <img src="/profile.png" alt="Kamran Khan" width="408" height="612" fetchPriority="high" decoding="async" />
             <div><strong>Kamran Khan</strong><span>Computer Science · Sukkur IBA University</span></div>

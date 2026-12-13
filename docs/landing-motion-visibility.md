@@ -1,0 +1,3 @@
+# Landing motion visibility follow-up
+
+A visible animated glass signature now sits in the opening hero, rather than depending on scrolling to the work network. Its orbiting rings, floating monogram and travelling signal are CSS-only, with a short non-blocking heading entrance. The existing work-area network remains intact. The two-column layout now persists to 851px, so medium-width desktops retain the animated network beside the introductory copy. The signature is decorative and responds to global pause and reduced-motion preferences. No project data, API, routing or dependency changes. Browser rendering and deployment must be verified separately; GitHub Actions runs the full release check before publishing.
