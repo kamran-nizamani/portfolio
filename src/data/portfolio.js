@@ -152,6 +152,159 @@ export const moreProjects = [
       'https://github.com/kamran-nizamani/AmanatVot/blob/713a56015960c6cc781c0e2e4f71e53f2f4b0662/docs/LIMITATIONS.md',
     ],
   },
+  ...[
+    {
+      "id": "rul-lstm",
+      "name": "Predictive Maintenance — LSTM",
+      "category": "MACHINE LEARNING · TEAM PROJECT",
+      "problem": "Estimate turbofan remaining useful life and study how the input window affects prediction.",
+      "built": "A PyTorch LSTM window-size experiment on NASA C-MAPSS FD001, cross-dataset evaluation on FD003, and a Streamlit interface for engine predictions and comparison.",
+      "contribution": "Team project; authored repository commits add the LSTM experiment and refactor the GUI, plots, tests and CI.",
+      "tags": [
+        "Python",
+        "PyTorch",
+        "Streamlit",
+        "NumPy",
+        "Pandas"
+      ],
+      "scope": "Academic experiment comparing windows of 10, 30 and 50 cycles. The reported FD001 results beat the average-RUL baseline, but FD003 transfer did not. One seed per window; no hyperparameter tuning. Results are notebook-reported, not independently reproduced here.",
+      "notice": "No verified hosted demo or application screenshot is available; the repository includes experiment plots and run instructions.",
+      "previewItems": [
+        "C-MAPSS time-series windows",
+        "LSTM regression",
+        "Cross-dataset evaluation"
+      ],
+      "repo": "https://github.com/kamran-nizamani/rul-lstm-cmapss",
+      "demo": null,
+      "image": null,
+      "previewKind": "implementation",
+      "repositoryVisibility": "public",
+      "evidence": [
+        "https://github.com/kamran-nizamani/rul-lstm-cmapss/blob/a725574a1afa688b1354a978fe3175a95b3e79b7/README.md",
+        "https://github.com/kamran-nizamani/rul-lstm-cmapss/blob/a725574a1afa688b1354a978fe3175a95b3e79b7/gui/rul_core.py"
+      ]
+    },
+    {
+      "id": "autobugfix",
+      "name": "AutoBugFix (BugFlow AI)",
+      "category": "AI DEVELOPER TOOLS",
+      "problem": "Organize bug reports and help developers investigate issues with reviewable AI diagnostics.",
+      "built": "A React interface and Express TypeScript API supporting issue tracking, AI triage, log diagnostics and developer assistance through Gemini.",
+      "contribution": "Authored repository updates to the project and server API, including error handling and health-check documentation.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Express",
+        "Gemini API"
+      ],
+      "scope": "AI calls require provider configuration. The code includes optional MongoDB integration; persistence, AI responses and production security were not independently exercised.",
+      "notice": "Repository implementation reviewed; hosted demo and interface screenshot could not be independently verified.",
+      "previewItems": [
+        "Issue tracking",
+        "AI-assisted triage",
+        "Diagnostic API"
+      ],
+      "repo": "https://github.com/kamran-nizamani/AutoBugFix",
+      "demo": null,
+      "image": null,
+      "previewKind": "implementation",
+      "repositoryVisibility": "public",
+      "evidence": [
+        "https://github.com/kamran-nizamani/AutoBugFix/blob/89cdc77c3ade8262dd4cd0fa352f115a38b660d1/README.md",
+        "https://github.com/kamran-nizamani/AutoBugFix/blob/89cdc77c3ade8262dd4cd0fa352f115a38b660d1/server.ts"
+      ]
+    },
+    {
+      "id": "docspace",
+      "name": "DocSpace",
+      "category": "DOCUMENT WORKSPACE · MVP",
+      "problem": "Explore a simple document editing and sharing experience for an assessment prototype.",
+      "built": "A React document workspace with rich-text editing, text/Markdown import and export, demo account switching, sharing views and browser-local document storage.",
+      "contribution": "Authored the MVP application foundation and document utilities.",
+      "tags": [
+        "React",
+        "JavaScript",
+        "Vite",
+        "LocalStorage"
+      ],
+      "scope": "Browser-local prototype: account switching is simulated, not secure authentication; sharing does not synchronize across devices. Not intended for confidential documents.",
+      "notice": "Repository documents a hosted app, but live availability and a screenshot could not be independently verified.",
+      "previewItems": [
+        "Document editing",
+        "Local persistence",
+        "Demo sharing views"
+      ],
+      "repo": "https://github.com/kamran-nizamani/docspace",
+      "demo": null,
+      "image": null,
+      "previewKind": "implementation",
+      "repositoryVisibility": "public",
+      "evidence": [
+        "https://github.com/kamran-nizamani/docspace/blob/9c122e93586d2864cad56e62992a5fd6cd69787c/README.md",
+        "https://github.com/kamran-nizamani/docspace/blob/9c122e93586d2864cad56e62992a5fd6cd69787c/src/lib/documents.js"
+      ]
+    },
+    {
+      "id": "openresearch",
+      "name": "OpenResearch",
+      "category": "RESEARCH WORKSPACE · PROTOTYPE",
+      "problem": "Explore a focused interface for reading, comparing and organizing research papers.",
+      "built": "A React/Vite frontend with a bundled paper dataset, discovery filters, saved-paper views, comparison and research-note interface.",
+      "contribution": "Authored frontend implementation and upgrades, including GitHub Pages deployment configuration.",
+      "tags": [
+        "React",
+        "JavaScript",
+        "Vite",
+        "CSS"
+      ],
+      "scope": "Frontend-first prototype with bundled sample paper data. Live literature retrieval, LLM-generated research briefs and durable account storage are not established integrations.",
+      "notice": "Implementation overview only; live deployment and application screenshot have not been independently verified.",
+      "previewItems": [
+        "Bundled paper discovery",
+        "Paper comparison",
+        "Research notes interface"
+      ],
+      "repo": "https://github.com/kamran-nizamani/OpenReseach",
+      "demo": null,
+      "image": null,
+      "previewKind": "implementation",
+      "repositoryVisibility": "public",
+      "evidence": [
+        "https://github.com/kamran-nizamani/OpenReseach/blob/67e430559db8a3a34efac0f4de829cf4743749f3/README.md",
+        "https://github.com/kamran-nizamani/OpenReseach/blob/67e430559db8a3a34efac0f4de829cf4743749f3/src/main.jsx"
+      ]
+    },
+    {
+      "id": "aether",
+      "name": "Aether AI Engineer",
+      "category": "DEVELOPER TOOLS · CLI",
+      "problem": "Triage Python repository issues with traceable source evidence before proposing any code change.",
+      "built": "An offline, read-only Python CLI that snapshots source, ranks relevant evidence, and returns source lines with a review checklist or explicit abstention.",
+      "contribution": "Authored the offline issue-triage baseline and initial repository implementation.",
+      "tags": [
+        "Python",
+        "AST",
+        "CLI",
+        "Source retrieval"
+      ],
+      "scope": "Deterministic baseline, not an LLM agent or an automated repair tool. No API keys or runtime dependencies required according to the repository; no independent execution was performed.",
+      "notice": "CLI source reviewed; no verified hosted demo or application screenshot is shown.",
+      "previewItems": [
+        "Repository snapshot",
+        "Source evidence ranking",
+        "Review checklist or abstention"
+      ],
+      "repo": "https://github.com/kamran-nizamani/aether-ai-engineer",
+      "demo": null,
+      "image": null,
+      "previewKind": "implementation",
+      "repositoryVisibility": "public",
+      "evidence": [
+        "https://github.com/kamran-nizamani/aether-ai-engineer/blob/d00af621796367e429bf9047587ef3198e8e5c43/README.md",
+        "https://github.com/kamran-nizamani/aether-ai-engineer/blob/d00af621796367e429bf9047587ef3198e8e5c43/aether/__main__.py"
+      ]
+    }
+  ],
 ];
 
 export const contributions = [

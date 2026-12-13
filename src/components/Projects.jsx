@@ -10,9 +10,10 @@ import '../styles/project-browser.css';
 const allProjects = [...featuredProjects, ...moreProjects];
 const projectFilters = [
   { id: 'all', label: 'All projects', projectIds: allProjects.map((project) => project.id) },
-  { id: 'ai', label: 'AI & search', projectIds: ['agentiq', 'repopilot', 'intelligentquery'] },
-  { id: 'tools', label: 'Developer tools', projectIds: ['repopilot', 'apiforge'] },
-  { id: 'research', label: 'Research prototypes', projectIds: ['amanatvote'] },
+  { id: 'ai', label: 'AI & search', projectIds: ['agentiq', 'repopilot', 'intelligentquery', 'rul-lstm', 'autobugfix', 'aether'] },
+  { id: 'tools', label: 'Developer tools', projectIds: ['repopilot', 'apiforge', 'autobugfix', 'aether'] },
+  { id: 'research', label: 'Research prototypes', projectIds: ['amanatvote', 'rul-lstm', 'openresearch'] },
+  { id: 'apps', label: 'Web apps', projectIds: ['docspace', 'autobugfix', 'openresearch', 'apiforge'] },
 ];
 
 const imageSizes = {

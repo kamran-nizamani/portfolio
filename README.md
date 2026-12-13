@@ -6,12 +6,12 @@ A personal portfolio for selected software projects, team research, open-source 
 
 ## Architecture
 
-The existing **React 18 + Vite** application uses **React Router** for **11 main pages and five project detail pages**, each with its own URL. Pages are rendered by React; a post-build script generates separate HTML entry files with route-specific metadata for static hosting. Shared components remain in `src/components`, route pages live in `src/pages`, and styling lives in `src/index.css` and `src/styles`. Tailwind/PostCSS remain configured. Framer Motion, Lenis, and a deferred Three.js scene support the interface.
+The existing **React 18 + Vite** application uses **React Router** for **11 main pages and ten project detail pages**, each with its own URL. Pages are rendered by React; a post-build script generates separate HTML entry files with route-specific metadata for static hosting. Shared components remain in `src/components`, route pages live in `src/pages`, and styling lives in `src/index.css` and `src/styles`. Tailwind/PostCSS remain configured. Framer Motion, Lenis, and a deferred Three.js scene support the interface.
 
 | Route | Content |
 | --- | --- |
 | `/` | Introduction, a connected 3D work-area map, selected work, and links into the portfolio. |
-| `/projects` | Five projects, topic filters, contribution summaries, and truthful screenshot/source availability. |
+| `/projects` | Ten projects, topic filters, contribution summaries, and truthful screenshot/source availability. |
 | `/research` | Academic research prototype, interests, and scope limits. |
 | `/experience` | Education, selected engineering work, skills, and coursework. |
 | `/open-source` | Selected pull requests with individually checked status. |
@@ -21,13 +21,13 @@ The existing **React 18 + Vite** application uses **React Router** for **11 main
 | `/contact` | Editable email drafts, templates, and project-specific context. |
 | `/apply` | Opportunity context and the shared email-draft workflow. |
 | `/resume` | Current résumé, a one-page PDF download, and browser print/save PDF. |
-| `/projects/:projectId` | Five detail pages: `agentiq`, `repopilot`, `intelligentquery`, `apiforge`, and `amanatvote`. |
+| `/projects/:projectId` | Ten detail pages: `agentiq`, `repopilot`, `intelligentquery`, `apiforge`, `amanatvote`, `rul-lstm`, `autobugfix`, `docspace`, `openresearch`, and `aether`. |
 
 The site includes:
 
 - An immediately available introduction and portrait, with one optional shared 3D background across routes, eight continuously moving glass sculptures, and restrained feature-card depth. Connected workflow illustrations on project cards and feature pages repeat automatically without hover. A navbar control pauses the shared scene, sculptures and diagrams. Rendering is capped, offscreen motion pauses, and reduced-motion preferences are respected.
 - A homepage network with a central glass cube, five linked work areas, rotating faceted satellites and repeating light signals. Its labels remain stationary and keyboard accessible. CSS and SVG reuse the site's motion control without adding another WebGL renderer.
-- Three featured project detail pages with case studies and four-step implementation walkthroughs, plus two additional projects with contribution and scope evidence.
+- Three featured project detail pages with case studies and four-step implementation walkthroughs, plus seven additional projects with contribution and scope evidence.
 - Individually checked pull-request examples, separating merged and open work.
 - A concise biography, interactive skill evidence, and a course record. Technology choices link to project detail pages and remain selected when navigating back.
 - Four contact templates plus project-specific Collaboration drafts, inline validation, protected personalized text, and a clipboard alternative to opening an email app. Draft text and its applied-template baseline survive navigation through an in-memory provider; a full reload resets them. Visitor text is not saved to browser storage or a server.
@@ -50,7 +50,7 @@ npm run build
 npm run preview
 ```
 
-The production output is written to `dist/`. `npm run build` runs Vite and then `scripts/build-route-pages.mjs`, producing **16 route entry HTML files**, a separate **`404.html`**, and a route-derived **`sitemap.xml`**. The entries share the application bundle; they are not server-rendered page content. The Vite configuration uses `base: '/'`, so asset paths assume hosting at the domain root.
+The production output is written to `dist/`. `npm run build` runs Vite and then `scripts/build-route-pages.mjs`, producing **21 route entry HTML files**, a separate **`404.html`**, and a route-derived **`sitemap.xml`**. The entries share the application bundle; they are not server-rendered page content. The Vite configuration uses `base: '/'`, so asset paths assume hosting at the domain root.
 
 ## Checks
 
@@ -94,3 +94,7 @@ Update the centralized data and evidence record together when changing claims, p
 ## License
 
 [MIT](LICENSE).
+
+## Expanded project collection
+
+Five additional public repositories are represented using source-based implementation overviews, not invented screenshots or unverified demos. See [Additional project evidence](docs/additional-project-evidence.md) for pinned source, attribution and limits. Existing featured projects and routes remain unchanged.

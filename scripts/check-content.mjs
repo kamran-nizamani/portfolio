@@ -96,8 +96,8 @@ assert.equal(
 );
 assert.equal(
   moreProjects.length,
-  2,
-  'Exactly two additional projects are currently approved',
+  7,
+  'Exactly seven additional projects are currently approved',
 );
 assert.equal(
   new Set(projects.map((p) => p.id)).size,
@@ -137,12 +137,12 @@ for (const project of projects) {
     const bytes = await readFile(file);
     assert((bytes[0] === 0xff && bytes[1] === 0xd8) || bytes.subarray(1, 4).toString() === 'PNG', 'Expected a genuine raster screenshot');
   } else {
-    assert.equal(project.repositoryVisibility, 'private', 'Missing imagery must have an explicit private-project scope');
+    assert(['public', 'private'].includes(project.repositoryVisibility), 'Missing imagery must have explicit repository visibility');
     assert.equal(project.previewKind, 'implementation', 'Never present an implementation overview as a screenshot');
     assert(project.previewItems?.length >= 2, 'An overview needs verified implementation topics');
     for (const item of project.previewItems) requireText(item, 'Overview topic');
-    requireText(project.notice, 'Private-project availability notice');
-    assert.equal(project.demo, null, 'Do not invent a demo for the private prototype');
+    requireText(project.notice, 'Project availability notice');
+    assert.equal(project.demo, null, 'Do not invent an unverified demo for an implementation overview');
   }
   if (project.demo) {
     const demo = new URL(project.demo);
@@ -156,6 +156,7 @@ for (const project of projects) {
     project.evidence?.length,
     'Project needs supporting implementation evidence',
   );
+  for (const url of project.evidence) requireProjectUrl(url, project, `${project.id} implementation evidence`);
 }
 
 for (const project of featuredProjects) {

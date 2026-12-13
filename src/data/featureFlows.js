@@ -3,6 +3,12 @@ import { projectExperiences } from './experiences.js';
 // These sequences explain the existing content. Animation does not represent
 // live project activity, a submitted message, or a completed research result.
 const additionalProjectFlows = {
+  "rul-lstm": {"label":"RUL prediction experiment","steps":[{"id":"window","label":"Sensor windows"},{"id":"predict","label":"LSTM prediction"},{"id":"evaluate","label":"Evaluate RUL"}]},
+  "autobugfix": {"label":"Bug investigation","steps":[{"id":"issue","label":"Record issue"},{"id":"triage","label":"AI triage"},{"id":"review","label":"Review diagnostics"}]},
+  "docspace": {"label":"Document workflow","steps":[{"id":"create","label":"Create or import"},{"id":"edit","label":"Edit document"},{"id":"share","label":"Export or demo share"}]},
+  "openresearch": {"label":"Research reading workflow","steps":[{"id":"discover","label":"Explore sample papers"},{"id":"compare","label":"Read and compare"},{"id":"notes","label":"Record notes"}]},
+  "aether": {"label":"Evidence-first issue triage","steps":[{"id":"snapshot","label":"Snapshot source"},{"id":"rank","label":"Rank evidence"},{"id":"review","label":"Checklist or abstain"}]},
+
   apiforge: {
     label: 'Contract compiler',
     steps: [

@@ -18,8 +18,8 @@ import {
 const projectRoot = resolve(import.meta.dirname, '..');
 
 test('route metadata covers each page and every existing project', () => {
-  assert.equal(featuredProjects.length + moreProjects.length, 5);
-  assert.equal(routeDefinitions.length, 16);
+  assert.equal(featuredProjects.length + moreProjects.length, 10);
+  assert.equal(routeDefinitions.length, 21);
   const expected = [
     '/',
     '/research',
