@@ -1,0 +1,107 @@
+{
+  "checkedAt": "2026-12-13",
+  "scope": "Repository source, recent authored commits, deployed UI interactions. No commits, pushes, merges, deployments, or GitHub writes performed.",
+  "projects": [
+    {
+      "id": "agentiq",
+      "name": "AgentIQ",
+      "repo": "https://github.com/kamran-nizamani/AgentIQ",
+      "headSha": "36893e9b73eb0784e25fb98835c9f6d3a5c48cb8",
+      "demo": "https://agent-iq-nu.vercel.app",
+      "demoVerified": true,
+      "problem": "Make AI coding-agent evaluations traceable to real engineering evidence.",
+      "whatBuilt": "A TypeScript evaluation engine and React dashboard that collect GitHub and CI evidence, explain deterministic scores, and show missing evidence explicitly.",
+      "myContribution": "Full-stack development, dashboard iteration, and API reliability fixes.",
+      "tags": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "GitHub API",
+        "Supabase"
+      ],
+      "status": "Working application · active development",
+      "screenshot": "public/projects/agentiq.jpg",
+      "screenshotCaption": "Live AgentIQ dashboard, captured 13 December 2026.",
+      "demoVerification": "Browser loaded actual GitHub Actions data on overview. Missing test/diff evidence was explicitly unassessed; no fixed performance or success metric should be copied into portfolio prose.",
+      "limitations": "Optional Supabase run archive requires configuration. Scoring is provisional when supporting evidence is missing. Do not claim universal scientific accuracy or complete automated coverage.",
+      "evidence": [
+        "https://github.com/kamran-nizamani/AgentIQ/blob/36893e9b73eb0784e25fb98835c9f6d3a5c48cb8/src/evaluation.ts",
+        "https://github.com/kamran-nizamani/AgentIQ/blob/36893e9b73eb0784e25fb98835c9f6d3a5c48cb8/src/github-collector.ts",
+        "https://github.com/kamran-nizamani/AgentIQ/blob/36893e9b73eb0784e25fb98835c9f6d3a5c48cb8/server/durable-store.ts",
+        "https://github.com/kamran-nizamani/AgentIQ/blob/36893e9b73eb0784e25fb98835c9f6d3a5c48cb8/api/runs.ts",
+        "https://github.com/kamran-nizamani/AgentIQ/commit/f32251c44d97fb6b4035a7cef18472bea336f875",
+        "https://github.com/kamran-nizamani/AgentIQ/commit/71892d979d4cd39cb4a7b537c07c75937031098d"
+      ]
+    },
+    {
+      "id": "repopilot",
+      "name": "RepoPilot",
+      "repo": "https://github.com/kamran-nizamani/RepoPilot",
+      "headSha": "2106f226457442d63e37c6342e34dfe1f8ab3b2b",
+      "demo": "https://repo-pilot-gamma.vercel.app",
+      "demoVerified": true,
+      "problem": "Investigate repository issues while keeping proposed code changes reviewable.",
+      "whatBuilt": "A Next.js workspace for repository analysis, ranked source retrieval, Gemini-assisted diagnosis, and exact patch proposals with an explicit approval step before GitHub writes.",
+      "myContribution": "Full-stack implementation, repository scanning, and dashboard integration.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Gemini API",
+        "GitHub API"
+      ],
+      "status": "Working application · approval-based workflow",
+      "screenshot": "public/projects/repopilot.jpg",
+      "screenshotCaption": "Live RepoPilot workspace after read-only repository analysis, captured 13 December 2026.",
+      "demoVerification": "Landing page and /dashboard load. Clicking Analyze RepoPilot completed a read-only scan and displayed languages, file map, recent commits and repository metadata. Gemini requests and write/PR actions were not executed.",
+      "limitations": "AI diagnosis requires configured server-side Gemini credentials. Source includes approved GitHub branch/PR writes, but this is not a guarantee of secure production authorization. Automated isolated test execution remains roadmap work.",
+      "evidence": [
+        "https://github.com/kamran-nizamani/RepoPilot/blob/2106f226457442d63e37c6342e34dfe1f8ab3b2b/app/api/context/route.ts",
+        "https://github.com/kamran-nizamani/RepoPilot/blob/2106f226457442d63e37c6342e34dfe1f8ab3b2b/app/api/propose/route.ts",
+        "https://github.com/kamran-nizamani/RepoPilot/blob/2106f226457442d63e37c6342e34dfe1f8ab3b2b/app/api/apply/route.ts",
+        "https://github.com/kamran-nizamani/RepoPilot/blob/2106f226457442d63e37c6342e34dfe1f8ab3b2b/README.md",
+        "https://github.com/kamran-nizamani/RepoPilot/commit/d51755fc02beaadbea50833d172ebfdf229be9df"
+      ]
+    },
+    {
+      "id": "intelligentquery",
+      "name": "Intelligent Query Analyzer & Search System",
+      "repo": "https://github.com/kamran-nizamani/-intelligent-query-analyzer-and-search-system-",
+      "headSha": "dce58b8cdf7f64ee1aacfdf49dad8e79d6005687",
+      "demo": null,
+      "demoVerified": false,
+      "observedDeployment": "https://intelligent-query-analyzer-and-sear-one.vercel.app",
+      "problem": "Find relevant information across documents and source code with an explainable query pipeline.",
+      "whatBuilt": "A compiler-assisted search workspace with browser-side document extraction, query analysis and MiniLM embeddings, backed by Supabase PostgreSQL full-text search and pgvector retrieval.",
+      "myContribution": "Team contributor: Supabase integration, search and extraction fixes, and frontend improvements.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "Supabase",
+        "PostgreSQL",
+        "pgvector"
+      ],
+      "status": "Team project · browser compiler available",
+      "screenshot": "public/projects/query-analyzer.jpg",
+      "screenshotCaption": "Actual browser compiler interface; the deployed search backend was unavailable when captured.",
+      "demoVerification": "App shell and browser Query Analyzer render. The current deployment displays 'Supabase connection unavailable.' Search, uploads, history, and analytics cannot be verified as functioning. Omit the public Live Demo button until connection is restored.",
+      "limitations": "Team project lists Amar Jaleel, Azhar Ali, Faizan and Kamran Khan. Do not attribute entire project solely to Kamran. Deployed runtime uses browser + Supabase, not FastAPI. Python code is a separate local CLI/core.",
+      "evidence": [
+        "https://github.com/kamran-nizamani/-intelligent-query-analyzer-and-search-system-/blob/dce58b8cdf7f64ee1aacfdf49dad8e79d6005687/README.md",
+        "https://github.com/kamran-nizamani/-intelligent-query-analyzer-and-search-system-/blob/dce58b8cdf7f64ee1aacfdf49dad8e79d6005687/frontend/src/lib/api-client.ts",
+        "https://github.com/kamran-nizamani/-intelligent-query-analyzer-and-search-system-/blob/dce58b8cdf7f64ee1aacfdf49dad8e79d6005687/frontend/src/lib/compiler-engine.ts",
+        "https://github.com/kamran-nizamani/-intelligent-query-analyzer-and-search-system-/commit/537b3db508cd9697df5577913404fbc828eb74f2",
+        "https://github.com/kamran-nizamani/-intelligent-query-analyzer-and-search-system-/commit/93ab484392b308b36825d65fa14f94ce8c6389d9"
+      ]
+    }
+  ],
+  "queryRepositoryAmbiguity": {
+    "selected": "kamran-nizamani/-intelligent-query-analyzer-and-search-system-",
+    "alternative": "kamran-nizamani/-IntelligentQuery-",
+    "alternativeHeadSha": "46eff6f4bdfd4781906ce49e2827472141722839",
+    "alternativeHomepage": "https://intelligent-query.vercel.app",
+    "reason": "The exact requested title resolves to both repositories. The long-name repo is the conservative choice matching the user's supplied name. The shorter repo contains a newer formal compiler/VM and 3D studio implementation; do not silently swap without discussing the choice.",
+    "alternativeVerifiedBy": "README, tree, metadata only; alternative live interface was not opened."
+  }
+}

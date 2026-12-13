@@ -1,208 +1,86 @@
-# Kamran Khan — AI & Full-Stack Developer Portfolio
+# Kamran Khan — Portfolio V2
 
-[![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=white)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-5.3-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-EF0278?logo=framer&logoColor=white)](https://www.framer.com/motion)
-[![Three.js](https://img.shields.io/badge/Three.js-0.167-000000?logo=threedotjs&logoColor=white)](https://threejs.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+A personal portfolio for selected software projects, open-source contributions, and internship or collaboration opportunities. V2 presents the work with actual application screenshots, specific contribution descriptions, and direct links to supporting source code.
 
-> A premium, futuristic AI/Cybersecurity developer portfolio built with React, Vite, and Framer Motion — featuring 3D WebGL backgrounds, smooth scroll, glassmorphism UI, and a dark slate + cyan theme.
+**Release review:** the desktop and responsive previews were approved on 13 December 2026. The existing GitHub Pages workflow validates the source and publishes the production build from `main`. See the [validation record](docs/preview-validation.md) for the checks and their scope.
 
----
+## Architecture
 
-## Live Preview
+The existing **React 18 + Vite** application now uses **React Router** for **seven main pages and five project detail pages**, each with its own URL. Pages are rendered by React; a post-build script generates separate HTML entry files with route-specific metadata for static hosting. Shared components remain in `src/components`, route pages live in `src/pages`, and styling lives in `src/index.css`. Tailwind/PostCSS remain configured. Framer Motion, Lenis, and a deferred Three.js scene support the interface.
 
-🔗 **[kamrandev.me](https://kamrandev.me)**
+| Route | Content |
+| --- | --- |
+| `/` | Introduction, selected work, and links into the portfolio. |
+| `/projects` | Project collection with screenshots, source links, and contribution summaries. |
+| `/open-source` | Selected pull requests with individually checked status. |
+| `/about` | Background, interests, and related pages. |
+| `/skills` | Five technology groups with 15 selectable project-evidence mappings. |
+| `/learning` | Recorded coursework and verification limits. |
+| `/contact` | Editable email drafts, templates, and project-specific context. |
+| `/projects/:projectId` | Five detail pages: `agentiq`, `repopilot`, `intelligentquery`, `apiforge`, and `amanatvote`. |
 
----
+The site includes:
 
-## Screenshots
+- An immediately available introduction and portrait, with optional orbital animation and a pause control.
+- Three featured project detail pages with case studies and four-step implementation walkthroughs; two additional detail pages with contribution and scope evidence. Actual screenshots and source links accompany the project collection.
+- Individually checked pull-request examples, separating merged and open work.
+- A concise biography, interactive skill evidence, and a course record. Technology choices link to project detail pages and remain selected when navigating back.
+- Four contact templates plus project-specific Collaboration drafts, inline validation, protected personalized text, and a clipboard alternative to opening an email app. Draft text and its applied-template baseline survive navigation through an in-memory provider; a full reload resets them. Visitor text is not saved to browser storage or a server.
 
-> _Add screenshots of your portfolio here_
+This is a static frontend. The contact form prepares an email draft for the visitor to review and send in an email app; it does not send email through a server.
 
-| Hero Section | Projects | Certifications |
-|:---:|:---:|:---:|
-| _(screenshot)_ | _(screenshot)_ | _(screenshot)_ |
+## Run locally
 
----
-
-## Features
-
-- **Premium Loading Screen** — ~15s animated boot sequence (logo, particle field, progress bar, terminal status lines) on first visit per session, with a skip button and `prefers-reduced-motion` support
-- **3D Flip Certification Cards** — Click/tap to flip completed certs and reveal completion date + skills learned
-- **3D WebGL Hero** — Torus knot, icosahedron, and 1 200-particle star field powered by Three.js with interactive mouse parallax
-- **Circular Profile Image** — Animated conic-gradient border ring, glassmorphism frame, cyan glow, float + mouse-tilt effect
-- **Typewriter Effect** — 5 cycling roles via a custom `useTypewriter` hook
-- **Framer Motion Animations** — Scroll-triggered fade-ups, layout transitions, hover glow, stagger effects
-- **Lenis Smooth Scroll** — Buttery 1.2 s easing on all scroll events
-- **Glassmorphism UI** — `backdrop-filter: blur` cards, gradient borders, scanline overlay
-- **Dark Slate + Cyan Theme** — `#0f172a` background, `#06B6D4` brand accent throughout
-- **Responsive** — Mobile-first, tested across 320 px → 1440 px+
-- **Scroll Progress Bar** — Thin cyan indicator at the top of the page
-- **Scroll-to-Top Button** — Animated floating button with AnimatePresence
-- **Certifications Section** — Filterable cards with animated progress bars, expand/collapse courses, learning timeline
-- **Filter Tabs** — Projects and Certifications both support animated category filtering
-- **ARIA-accessible** — Semantic HTML, `aria-label`, `aria-expanded`, `role="tab"` throughout
-- **Code Splitting** — Vite `manualChunks` splits Three.js, Framer Motion, and vendor bundles
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Framework | React 18 + Vite 5 |
-| Styling | Tailwind CSS v3 |
-| Animations | Framer Motion v11 |
-| 3D Graphics | Three.js 0.167 |
-| Smooth Scroll | Lenis 1.1 |
-| Icons | Iconify React |
-| Fonts | Space Grotesk · Inter · JetBrains Mono |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js ≥ 18
-- npm ≥ 9
-
-### Installation
+Use **Node.js 22.12.0 or newer**, as declared in `package.json`, and npm.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/kamran-nizamani/portfolio.git
-cd portfolio
-
-# 2. Install dependencies
-npm install
-
-# 3. Start development server
+npm ci
 npm run dev
 ```
 
-The dev server starts at **http://localhost:5173**
-
-### Build for Production
-
-```bash
-npm run build       # outputs to dist/
-npm run preview     # preview the production build locally
-```
-
----
-
-## Folder Structure
-
-```
-portfolio/
-├── public/
-│   ├── profile.jpg          # Profile photo
-│   ├── projects/            # Drop project screenshots here: 1.jpg … 5.jpg
-│   └── certs/               # Drop certificate images here: c1.jpg … c4.jpg
-├── src/
-│   ├── components/
-│   │   ├── LoadingScreen.jsx # ~15s animated boot sequence (first visit/session)
-│   │   ├── Navbar.jsx        # Fixed nav with animated underline pill
-│   │   ├── Hero.jsx          # 3D canvas + circular profile + typewriter
-│   │   ├── About.jsx         # Bio, 3D shapes canvas, animated stats
-│   │   ├── Research.jsx      # Research paper cards
-│   │   ├── Projects.jsx      # Filterable project grid w/ images + features
-│   │   ├── Skills.jsx        # Skill glow cards + toolkit + certs
-│   │   ├── Education.jsx     # Timeline layout
-│   │   ├── Certifications.jsx# 3D flip cards + progress bars + timeline
-│   │   ├── Contact.jsx       # WhatsApp CTA + contact form + social links
-│   │   ├── Footer.jsx
-│   │   ├── ScrollProgress.jsx
-│   │   └── ScrollToTop.jsx
-│   ├── hooks/
-│   │   └── useTypewriter.js  # Custom typewriter hook
-│   ├── App.jsx               # Root layout + Lenis init + loader gating
-│   ├── main.jsx
-│   └── index.css             # Global styles, glassmorphism, animations
-├── index.html
-├── vite.config.js
-├── tailwind.config.js
-├── postcss.config.js
-├── package.json
-└── README.md
-```
-
-### Adding real project/certificate images
-
-Project and certificate cards render clean placeholder art out of the box.
-To use real images, just drop files into these paths — they're picked up
-automatically with no code changes (broken/missing files fall back to the
-placeholder art):
-
-- `public/projects/1.jpg` … `public/projects/5.jpg` — project screenshots
-- `public/certs/c1.jpg` … `public/certs/c4.jpg` — certificate images
-
----
-
-## Deployment
-
-### Vercel (Recommended)
-
-```bash
-npm i -g vercel
-vercel --prod
-```
-
-### Netlify
+Vite prints the local development URL. To build and inspect the static output:
 
 ```bash
 npm run build
-# Drag the dist/ folder to Netlify Drop — https://app.netlify.com/drop
+npm run preview
 ```
 
-### GitHub Pages (with gh-pages)
+The production output is written to `dist/`. `npm run build` runs Vite and then `scripts/build-route-pages.mjs`, producing **12 route entry HTML files**, a separate **`404.html`**, and a route-derived **`sitemap.xml`**. The entries share the application bundle; they are not server-rendered page content. The Vite configuration uses `base: '/'`, so asset paths assume hosting at the domain root.
 
-```bash
-npm install --save-dev gh-pages
+## Checks
 
-# Add to package.json scripts:
-# "predeploy": "npm run build",
-# "deploy": "gh-pages -d dist"
+| Command                 | Purpose                                                              |
+| ----------------------- | -------------------------------------------------------------------- |
+| `npm run typecheck`     | Run TypeScript without emitting files.                               |
+| `npm test`              | Run 24 Node tests for contact behavior, project requests, scene lifecycle, and route generation. |
+| `npm run check:content` | Run the portfolio content and asset check.                           |
+| `npm run build`         | Create the production bundle, static route entries, sitemap, and 404 entry. |
+| `npm run check`         | Run type checking, tests, content checks, and the build in sequence. |
 
-npm run deploy
-```
+## Content and assets
 
-> Add `base: '/portfolio/'` to `vite.config.js` if deploying to a GitHub Pages sub-path.
+| Location                                                          | Responsibility                                                                                      |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `src/App.jsx`, `src/pages/`                                       | React Router page composition, navigation, and smooth-scroll lifecycle.                            |
+| `src/data/routes.js`, `src/components/RouteEffects.jsx`            | Route metadata, legacy-link handling, and navigation focus/scroll behavior.                         |
+| `scripts/build-route-pages.mjs`                                  | Static HTML entry generation, sitemap, and 404 metadata.                                            |
+| `src/data/portfolio.js`                                           | Project descriptions, contribution attribution, PR status, course entries, and evidence URLs.       |
+| `src/data/experiences.js`, `src/components/ProjectExperience.jsx` | Source-backed workflow steps, case-study decisions, skill evidence, and accessible step navigation. |
+| `src/components/Hero.jsx`, `hero3d.js`                            | Portrait presentation and the deferred orbital scene.                                               |
+| `src/components/Contact.jsx`, `src/lib/contact.js`                | Contact interaction, editable templates, validation, and email/clipboard formatting.                |
+| `src/context/ContactDraftContext.jsx`                            | In-memory draft, exact baseline, template/project context, and pending replacement state across routes. |
+| `src/index.css`                                                   | Layout, typography, responsive styles, and motion preferences.                                      |
+| `public/projects/`                                                | Actual application screenshots; provenance is recorded in the verification documentation.           |
+| `docs/verification-featured.json`, `docs/verification-more.json`  | Dated source, attribution, live-check, and screenshot records.                                      |
 
----
+The evidence snapshot is dated **13 December 2026**. Live checks cover the specific observations recorded in [Content verification](docs/content-verification.md); they do not establish complete end-to-end functionality.
 
-## Customization
+The new walkthroughs explain the inspected implementations; they do not execute a project's backend. Source links use inspected revisions. See [Workflow evidence](docs/workflow-evidence.md) for attribution boundaries and [Preview validation](docs/preview-validation.md) for automated and browser checks.
 
-| What to change | Where |
-|---|---|
-| Profile photo | Replace `public/profile.jpg` |
-| Name / bio | `src/components/Hero.jsx`, `About.jsx` |
-| Projects | `PROJECTS` array in `src/components/Projects.jsx` |
-| Certifications | `COMPLETED` / `IN_PROGRESS` arrays in `src/components/Certifications.jsx` |
-| Social links | `About.jsx`, `Footer.jsx`, `Contact.jsx` |
-| Brand color | `tailwind.config.js` → `brand` + `src/index.css` |
-| Typewriter phrases | `src/hooks/useTypewriter.js` → `PHRASES` array |
+The Query Analyzer live-demo action is omitted while its deployed search backend is unavailable. Course verification URLs are unavailable, so no certificate-verification actions are shown. The previous résumé download is removed pending a revised, source-checked résumé. These choices are explained in the verification record.
 
----
+Update the centralized data and evidence record together when changing claims, project scope, attribution, or PR status. Keep actual screenshots associated with the application and state they depict.
 
 ## License
 
-Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.
-
----
-
-## Author
-
-**Kamran Khan**
-AI & Full-Stack Developer · Cybersecurity Researcher
-
-- GitHub: [@kamran-nizamani](https://github.com/kamran-nizamani)
-- LinkedIn: [linkedin.com/in/kamran-nizamani](https://linkedin.com/in/kamran-nizamani)
-- Website: [kamrandev.me](https://kamrandev.me)
-
----
-
-_Built with React + Vite + Framer Motion · Designed and coded by Kamran Khan_
+[MIT](LICENSE).

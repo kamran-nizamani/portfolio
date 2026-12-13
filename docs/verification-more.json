@@ -1,0 +1,288 @@
+{
+  "verifiedAt": "2026-12-13T09:14:06Z",
+  "prs": [
+    {
+      "repository": "docling-project/docling-parse",
+      "number": 519,
+      "title": "fix: drop shapes entirely outside page bounds",
+      "author": "kamran-nizamani",
+      "url": "https://github.com/docling-project/docling-parse/pull/519",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "mergedAt": "2026-12-11T08:32:45Z",
+      "verifiedAt": "2026-12-13T09:14:06Z",
+      "summary": "Discard PDF shapes fully outside the page bounds while preserving intersecting shapes, order, and page-relative coordinates.",
+      "statusLabel": "Merged"
+    },
+    {
+      "repository": "docling-project/docling-parse",
+      "number": 453,
+      "title": "fix: honour declared MacRomanEncoding for FontSpecific Latin text fonts",
+      "author": "kamran-nizamani",
+      "url": "https://github.com/docling-project/docling-parse/pull/453",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "mergedAt": "2026-11-10T09:55:52Z",
+      "verifiedAt": "2026-12-13T09:14:06Z",
+      "summary": "Correct text decoding when a TrueType Latin font declares MacRomanEncoding but its FontSpecific metrics use a WinAnsi layout.",
+      "statusLabel": "Merged"
+    },
+    {
+      "repository": "huggingface/transformers",
+      "number": 46573,
+      "title": "feat(pipelines): accept numpy arrays and tensors in ImageClassificationPipeline (#39607)",
+      "author": "kamran-nizamani",
+      "url": "https://github.com/huggingface/transformers/pull/46573",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "mergedAt": "2026-06-16T12:37:27Z",
+      "verifiedAt": "2026-12-13T09:14:06Z",
+      "summary": "Allow image-classification preprocessing to accept NumPy arrays and PyTorch tensors directly.",
+      "statusLabel": "Merged"
+    },
+    {
+      "repository": "googleapis/mcp-toolbox",
+      "number": 3673,
+      "title": "Improve Spanner tool descriptions for graph queries",
+      "author": "kamran-nizamani",
+      "url": "https://github.com/googleapis/mcp-toolbox/pull/3673",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergedAt": null,
+      "verifiedAt": "2026-12-13T09:14:06Z",
+      "summary": "Clarify Spanner SQL tool descriptions and graph-query guidance for LLM agents; no tool behavior changes.",
+      "statusLabel": "Open / in review"
+    }
+  ],
+  "projects": [
+    {
+      "id": "apiforge",
+      "name": "APIForge",
+      "repository": "kamran-nizamani/APIForge",
+      "url": "https://github.com/kamran-nizamani/APIForge",
+      "head": "cd200b4a59e5eb36777e9938041cd20ddc096abe",
+      "maturity": "Working browser-based compiler · team project",
+      "problem": "API contracts can drift between frontend, backend, validation, and documentation.",
+      "built": "A contract DSL compiler and browser workspace that generates OpenAPI, JSON Schema, TypeScript definitions, validators, and test scenarios from one source.",
+      "implementationFocus": [
+        "Lexer, parser, semantic analysis, and normalized intermediate representation",
+        "Monaco workspace with source diagnostics and artifact inspectors",
+        "Local validation playground and generated scenario runner"
+      ],
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Monaco",
+        "Ajv"
+      ],
+      "demo": {
+        "url": "https://api-forge-pink-zeta.vercel.app/workspace",
+        "verification": "HTTPS GET 200; title Workspace · APIForge; interactive workflows not exercised"
+      },
+      "screenshot": {
+        "local": "public/projects/apiforge.png",
+        "source": "https://github.com/kamran-nizamani/APIForge/blob/cd200b4a59e5eb36777e9938041cd20ddc096abe/docs/screenshots/workspace-dark.png",
+        "type": "Actual repository screenshot",
+        "inspected": true
+      },
+      "sources": [
+        "README.md",
+        "src/compiler/pipeline/compile.ts",
+        "src/components/workspace/workspace-view.tsx",
+        "package.json"
+      ],
+      "limitations": [
+        "Browser-local storage, no backend account system",
+        "JSON body contract subset; not a complete OpenAPI authoring tool",
+        "No AI feature"
+      ],
+      "attribution": {
+        "status": "Specific personal contribution unverified",
+        "evidence": "Commits filtered by author kamran-nizamani returned no matches. Recent commits are attributed to amarjaleelbanbhan. PRESENTATION.md describes four team members but leaves names blank.",
+        "recommendedDisplay": "Team project",
+        "source": "https://github.com/kamran-nizamani/APIForge/blob/cd200b4a59e5eb36777e9938041cd20ddc096abe/PRESENTATION.md"
+      }
+    },
+    {
+      "id": "amanatvote",
+      "name": "AmanatVote",
+      "repository": "kamran-nizamani/AmanatVot",
+      "url": "https://github.com/kamran-nizamani/AmanatVot",
+      "head": "713a56015960c6cc781c0e2e4f71e53f2f4b0662",
+      "maturity": "Research prototype",
+      "problem": "Explore how institutional voting workflows can separate eligibility, ballot submission, and independent audit.",
+      "built": "A Next.js interface and FastAPI services for identity checks, blind voting credentials, encrypted ballot submission, election management, and Merkle-based inclusion auditing.",
+      "implementationFocus": [
+        "Separate identity, credential, ballot, tally, and audit services",
+        "Encrypted ballots with one-time nullifier checks",
+        "Standalone auditor for signed checkpoints and ballot inclusion"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "demo": {
+        "url": "https://amanat-vot.vercel.app",
+        "verification": "HTTPS GET 200; title AmanatVote — Privacy-Preserving Auditable E-Voting Research Platform; backend/authenticated workflows not exercised"
+      },
+      "screenshot": {
+        "local": "public/projects/amanatvote.jpg",
+        "source": "https://amanat-vot.vercel.app/",
+        "type": "Actual live public homepage screenshot",
+        "inspected": true
+      },
+      "sources": [
+        "README.md",
+        "backend/ballot_service/app.py",
+        "auditor/verify_election.py",
+        "backend/requirements.txt",
+        "frontend/package.json",
+        "docs/LIMITATIONS.md"
+      ],
+      "limitations": [
+        "Research prototype; not certified for public elections",
+        "Merkle inclusion proofs do not establish end-to-end tally correctness",
+        "No complete network anonymity or coercion resistance",
+        "No claims of production biometric effectiveness"
+      ],
+      "attribution": {
+        "status": "Kamran-authored implementation updates verified",
+        "verifiedAreas": [
+          "CI configuration",
+          "OpenCV compatibility",
+          "CORS and privacy logging configuration",
+          "Key/secret/token hardening and throttling"
+        ],
+        "commits": [
+          "https://github.com/kamran-nizamani/AmanatVot/commit/53a3762d2a360a86729c1d68262be0a81e55c48b",
+          "https://github.com/kamran-nizamani/AmanatVot/commit/47dfaf55b6e72b673d1d897a90da2395ff98bc93",
+          "https://github.com/kamran-nizamani/AmanatVot/commit/154f1934420d75652d5be14761075877f3eb6bc8",
+          "https://github.com/kamran-nizamani/AmanatVot/commit/8480109ad6707388c5cfcf37ec0142673befd835"
+        ]
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "name": "Quishing Detection",
+      "reason": "No match in 57 owned repositories. Public repos Faizan-Ali-01/Quishing-Detection and amarjaleelbanbhan/Quishing-Detection exist; neither API query returned commits authored by kamran-nizamani. User must identify intended repository and personal contribution before attribution.",
+      "candidates": [
+        "https://github.com/Faizan-Ali-01/Quishing-Detection",
+        "https://github.com/amarjaleelbanbhan/Quishing-Detection"
+      ]
+    },
+    {
+      "name": "APIForge personal contribution",
+      "reason": "Confirmed project code and repository, but team names and Kamran-specific commit attribution are unavailable. Ask which parts Kamran built before writing a specific personal contribution."
+    }
+  ],
+  "notes": [
+    "Repo ownership and implemented features were verified; sole authorship was not independently established.",
+    "All requested PRs fetched individually, so no pagination or incomplete aggregate counts.",
+    "No commits, pushes, deployments, comments, or remote writes were performed."
+  ],
+  "screenshots": [
+    {
+      "id": "agentiq",
+      "localPath": "public/projects/agentiq.jpg",
+      "sourceUrl": "https://agent-iq-nu.vercel.app/",
+      "capturedDate": "2026-12-13",
+      "sourceFileSavedAt": "2026-12-13T09:13:39.045280+00:00",
+      "sha256": "fc786e2922ee9488de02d018380a8f8cf80465d8591db53327b0ff702d7c1e8a",
+      "bytes": 117828,
+      "mimeType": "image/jpeg",
+      "notes": "Actual live dashboard; verified by featured-project agent.",
+      "unaltered": true,
+      "dimensions": {
+        "width": 1348,
+        "height": 926
+      },
+      "pageTitleVerified": true,
+      "displayName": "AgentIQ",
+      "pageTitle": "AgentIQ — Agent Intelligence",
+      "provenanceConfirmedBy": "Featured-project agent CUA observation"
+    },
+    {
+      "id": "repopilot",
+      "localPath": "public/projects/repopilot.jpg",
+      "sourceUrl": "https://repo-pilot-gamma.vercel.app/dashboard",
+      "capturedDate": "2026-12-13",
+      "sourceFileSavedAt": "2026-12-13T09:14:08.856875+00:00",
+      "sha256": "f5ee4d2f3bfd34dd317e1368dcc94b5da2d98aa78872251c2987c783e73c3485",
+      "bytes": 75814,
+      "mimeType": "image/jpeg",
+      "notes": "Actual workspace after read-only repository analysis; verified by featured-project agent.",
+      "unaltered": true,
+      "dimensions": {
+        "width": 1348,
+        "height": 926
+      },
+      "pageTitleVerified": true,
+      "displayName": "RepoPilot",
+      "pageTitle": "RepoPilot — AI Coding Agent",
+      "provenanceConfirmedBy": "Featured-project agent CUA observation"
+    },
+    {
+      "id": "query-analyzer",
+      "localPath": "public/projects/query-analyzer.jpg",
+      "sourceUrl": "https://intelligent-query-analyzer-and-sear-one.vercel.app/",
+      "capturedDate": "2026-12-13",
+      "sourceFileSavedAt": "2026-12-13T09:14:19.916672+00:00",
+      "sha256": "23656ea36b438475300a1c9feed41961f34527aa7ad791ae4b60a253b223f927",
+      "bytes": 126485,
+      "mimeType": "image/jpeg",
+      "notes": "Actual compiler interface; deployed Supabase connection unavailable; omit demo action.",
+      "unaltered": true,
+      "dimensions": {
+        "width": 1363,
+        "height": 936
+      },
+      "pageTitleVerified": true,
+      "displayName": "Intelligent Query Analyzer & Search System",
+      "pageTitle": "Intelligent Query Analyzer & Search System",
+      "provenanceConfirmedBy": "Featured-project agent CUA observation"
+    },
+    {
+      "id": "amanatvote",
+      "localPath": "public/projects/amanatvote.jpg",
+      "sourceUrl": "https://amanat-vot.vercel.app/",
+      "pageTitle": "AmanatVote — Privacy-Preserving Auditable E-Voting Research Platform",
+      "capturedDate": "2026-12-13",
+      "sourceFileSavedAt": "2026-12-13T09:14:53.068755+00:00",
+      "sha256": "ff737f0e96ff3cd6a885f86105dae3dce5e4b609bfc0941fd05f9fdbdd90527e",
+      "bytes": 94155,
+      "mimeType": "image/jpeg",
+      "notes": "Actual public homepage. No authentication, submissions, or backend workflow exercised.",
+      "unaltered": true,
+      "dimensions": {
+        "width": 1363,
+        "height": 936
+      }
+    },
+    {
+      "id": "apiforge",
+      "localPath": "public/projects/apiforge.png",
+      "sourceUrl": "https://github.com/kamran-nizamani/APIForge/blob/cd200b4a59e5eb36777e9938041cd20ddc096abe/docs/screenshots/workspace-dark.png",
+      "pageTitle": "Workspace · APIForge",
+      "capturedDate": null,
+      "sourceFileSavedAt": "2026-12-13T09:13:39.146146+00:00",
+      "sha256": "46fe69804441edb1d23ad41c0bcd621e61ba3ef9af620157c743c75302a8fa42",
+      "bytes": 206995,
+      "mimeType": "image/png",
+      "notes": "Original screenshot from verified repository. Not a newly captured public demo image.",
+      "unaltered": true,
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      }
+    }
+  ]
+}
