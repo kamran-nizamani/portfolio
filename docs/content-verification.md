@@ -4,7 +4,9 @@
 
 This record documents the evidence used to prepare Portfolio V2 on **13 December 2026**. It accompanies [verification-featured.json](verification-featured.json), [verification-more.json](verification-more.json), and the displayed content in [`src/data/portfolio.js`](../src/data/portfolio.js).
 
-The work was prepared in a local checkout of the existing React/Vite portfolio. No commits, pushes, pull requests, merges, comments, other GitHub modifications, or deployments were performed as part of this preparation. The existing deployment workflow was not run. This document records content decisions, not the final build, dependency-audit, or visual-test results.
+The original evidence review was read-only; the earlier portfolio release was published later under a separate approval, as recorded in [preview-validation.md](preview-validation.md). The subsequent Apple Liquid Glass-inspired light neutral frontend is a new local preview with no commit, push or deployment. This document records content decisions, not current build, dependency-audit or visual-test results; those belong in [liquid-glass-preview.md](liquid-glass-preview.md).
+
+**Current scope:** the collection contains three featured and two additional projects. The owner's latest explicit instruction excludes SCAR OS from the portfolio; earlier inclusion instructions are superseded. The application has 11 main pages and five project detail pages, for 16 static route entries. The current preview also adds a revised one-page résumé PDF generated from trusted current records; the earlier unverified PDF remains retired.
 
 ### What the evidence establishes
 
@@ -73,7 +75,7 @@ All four records identify `kamran-nizamani` as author. Re-fetch the PRs before c
 
 ## Screenshot provenance
 
-These five assets depict actual project interfaces. No substitute application screens were generated. `verification-more.json` records the original source, dimensions, byte size, SHA-256, and whether the saved asset is unaltered.
+These five assets depict the actual interfaces of the five included projects. No substitute application screens were generated. `verification-more.json` records the original source, dimensions, byte size, SHA-256, and whether the saved asset is unaltered.
 
 | Portfolio asset | Source | Capture/provenance note |
 | --- | --- | --- |
@@ -89,7 +91,9 @@ The original portfolio portrait is reused from `public/profile.png`. Screenshot 
 
 The four course entries retain titles, providers, and dates from the existing owner-maintained portfolio record. Verification URLs or certificate documents were not available for independent validation. Their data URLs remain `null`, and V2 does not render nonfunctional **View certificate** actions or label the credentials independently verified.
 
-The previous résumé download is removed from public assets pending a revised, source-checked résumé. The old PDF remains in git history. It includes unsupported or stale claims, including a Prepioneer URL that points to the portfolio, a “sub-1s Lighthouse” statement, fixed crop-model dataset/accuracy figures, and research assertions that were not validated for V2. Do not restore its download action until a revised document has been reviewed.
+The earlier unverified résumé PDF remains retired in git history. It included unsupported or stale claims, including a Prepioneer URL that pointed to the portfolio, a “sub-1s Lighthouse” statement, fixed crop-model dataset/accuracy figures, and research assertions that were not validated for V2. The current preview supplies a new [one-page résumé PDF](../public/Kamran-Khan-Resume.pdf), generated from trusted current education, project, contribution and contact records. This is a revised document, not restoration of the old claims. The `/resume` page also supports browser print/save PDF.
+
+The LinkedIn destination is now [linkedin.com/in/kamran-khan22](https://www.linkedin.com/in/kamran-khan22), the link appearing twice in the current [owner-maintained GitHub profile README](https://github.com/kamran-nizamani/kamran-nizamani/blob/aa0f55a2a28e4ced6bee95ed180d73e2d2a2390f/README.md). This establishes the owner-configured destination; the LinkedIn platform profile itself was not independently verified. The different link from the old portfolio is not reused.
 
 The visible research text is framed as academic interest rather than a verified publication or performance result. Avoid fabricated paper links, deployment claims, user counts, model-accuracy figures, and performance scores.
 

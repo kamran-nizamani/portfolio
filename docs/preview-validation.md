@@ -1,31 +1,39 @@
-# Portfolio V2 — preview validation
+# Portfolio V2 — historical preview validation
 
 Review date: **13 December 2026**. Baseline commit: `e053071a7f8a8fc872c346f640f5da80f37e683a`.
 
 This record describes the local preview review completed before publication. No GitHub write, commit, push, merge, or deployment was performed during that preview phase. The owner approved publication on 13 December 2026 after reviewing the separate-page version.
 
-## Current route architecture
+## Superseded by the current Liquid Glass preview
 
-React 18 and Vite remain the application foundation. React Router now provides seven main pages: `/`, `/projects`, `/open-source`, `/about`, `/skills`, `/learning`, and `/contact`. Five project detail pages use `/projects/agentiq`, `/projects/repopilot`, `/projects/intelligentquery`, `/projects/apiforge`, and `/projects/amanatvote`.
+The later brief requests an Apple Liquid Glass-inspired light neutral frontend. Following the owner's latest project-removal instruction, the current local preview has **11 main pages and five project detail pages**, producing **16 static route entries**, plus sitemap and 404 output. It retains the original routes and adds `/research`, `/experience`, `/apply`, and `/resume`. The collection contains three featured and two additional projects; the removed private project is excluded.
 
-The post-build step writes **12 route entry HTML files**, a separate **`404.html`**, and a **`sitemap.xml`** derived from the route manifest. Each entry has its own title, description, canonical URL, and social metadata while sharing the React bundle. These are static entry documents for client-rendered pages, not server-rendered project content.
+ESLint is now the first step of `npm run check`. A revised one-page `public/Kamran-Khan-Resume.pdf` generated from trusted current records replaces the earlier withheld-download decision. The 24-test results below belong to the published baseline; later 25/26-test and 17-route results are historical preview snapshots, not verification of the latest project removal.
+
+These are current scope changes, not a rerun of the results below. The later preview QA belongs in [liquid-glass-preview.md](liquid-glass-preview.md). The owner separately approved the current Liquid Glass frontend for verification and publication on 13 December 2026; [Release verification](release-liquid-glass.md) records its scope and current checks.
+
+## Published baseline route architecture
+
+At the earlier release, React 18 and Vite remained the application foundation. React Router provided seven main pages: `/`, `/projects`, `/open-source`, `/about`, `/skills`, `/learning`, and `/contact`. Five project detail pages used `/projects/agentiq`, `/projects/repopilot`, `/projects/intelligentquery`, `/projects/apiforge`, and `/projects/amanatvote`.
+
+At that release, the post-build step wrote **12 route entry HTML files**, a separate **`404.html`**, and a **`sitemap.xml`** derived from the route manifest. Each entry had its own title, description, canonical URL, and social metadata while sharing the React bundle. These were static entry documents for client-rendered pages, not server-rendered project content.
 
 The contact provider is mounted above the routes. It retains visitor fields, the exact subject/message baseline, active template/project, pending replacement choice, and last handled request token during navigation. This state exists only in React memory; a reload resets it. Visitor text is not serialized to browser storage or sent to a server.
 
-## Automated checks
+## Historical automated checks
 
 - `npm run typecheck`: passed with the existing TypeScript project configuration and `allowJs`. JavaScript-wide type checking is not enabled (`checkJs` is off).
 - `npm test`: **24 passed, 0 failed**. Eight original contact tests cover validation, encoded email drafts, header boundaries, template preservation, and copy formatting. Ten project-contact tests cover canonical project context, unknown IDs, personalized draft protection, identity preservation, repeated requests, and numeric/string router request keys. Three scene tests exercise the actual animation lifecycle with renderer and DOM boundary doubles. Three route tests cover the manifest, static entry metadata/assets/sitemap, repeatable generation, and clear failures for invalid templates.
-- `npm run check:content`: passed. Checks cover three featured projects, two additional projects, four individually verified PR records, four course entries, required project fields, local screenshot signatures, and the requested content exclusion. The extended gate checks all three workflows, 15 skill mappings, project references, and exact reviewed source URLs. Four in-memory negative probes rejected missing step output, a cross-project source URL, an invented pinned path, and a missing skill mapping.
+- `npm run check:content`: passed. At that stage, checks covered three featured projects, two additional projects, four individually verified PR records, four course entries, required project fields, local screenshot signatures, and the requested project scope. The extended gate checked all three workflows, 15 skill mappings, project references, and exact reviewed source URLs. Four in-memory negative probes rejected missing step output, a cross-project source URL, an invented pinned path, and a missing skill mapping.
 - `npm run build`: passed with Vite 8.4.2 and the route-entry generation step.
 - `npm audit --json`, rerun after adding React Router and removing the unused Iconify dependency: **0 total vulnerabilities** across the 158 dependencies reported by npm.
 - `git diff --check`: passed.
 
-The package update preserves React 18 and shared components while adding React Router for page navigation. Vite and its React plugin are updated; compatible transitive fixes are captured in the lockfile. The local workflow update uses Node 24 and the combined check command. The workflow has not been run on GitHub.
+That package update preserved React 18 and shared components while adding React Router for page navigation. Vite and its React plugin were updated; compatible transitive fixes were captured in the lockfile. The workflow update used Node 24 and the combined check command. It had not been run on GitHub during that preview phase; publication happened under the later release approval.
 
 After preview approval, release cleanup removed ten unused legacy components, hooks, and types, the unused portrait depth map, and the unverified résumé PDF from public assets. Their previous versions remain in git history. The local responsive harness, dependencies, and generated build output are ignored. A clean `npm ci` followed by the full `npm run check` gate passed after this cleanup. The five project repositories, 26 pinned source-file links, five contribution commits, four displayed demo destinations, five screenshot hashes/dimensions, and four PR statuses were checked again before publication; no content correction was needed.
 
-## Current browser observations: separate URL pages
+## Historical browser observations: separate URL pages
 
 The following interactions were verified in the local desktop Chromium preview after the route conversion:
 
@@ -41,7 +49,7 @@ The following interactions were verified in the local desktop Chromium preview a
 
 ### Responsive routing checks
 
-The current pages were exercised in responsive iframes within desktop Chromium, not real-device emulation. The Projects page had equal document client and scroll widths at each tested size; the 15 px difference from iframe width is the desktop scrollbar gutter.
+The then-current pages were exercised in responsive iframes within desktop Chromium, not real-device emulation. The Projects page had equal document client and scroll widths at each tested size; the 15 px difference from iframe width is the desktop scrollbar gutter.
 
 | Iframe width | Document client width | Document scroll width |
 | --- | --- | --- |
@@ -54,7 +62,7 @@ The current pages were exercised in responsive iframes within desktop Chromium, 
 - The Check coverage tab rendered the expected source explanation.
 - The mobile menu navigated AgentIQ → Contact and closed automatically. Contact had no horizontal overflow at 375 px document width.
 
-### Current screenshots
+### Published baseline screenshots
 
 - Portfolio-V2-Pages-Home.jpg
 - Portfolio-V2-Pages-Projects.jpg
@@ -101,7 +109,7 @@ The earlier workflow additions preserved the existing navy/cyan components and u
 
 ### Earlier workflow screenshots
 
-These captures document the pre-routing workflow states, not the current separate-page layouts.
+These captures document the pre-routing workflow states, not the subsequent separate-page or Liquid Glass layouts.
 
 | File                              | Pixels      | State shown                                                          |
 | --------------------------------- | ----------- | -------------------------------------------------------------------- |
@@ -118,10 +126,11 @@ The portrait scene is loaded separately from the initial application bundle. It 
 
 No Lighthouse score, field Core Web Vitals, conversion result, or numerical performance improvement is claimed.
 
-## Content decisions awaiting optional input
+## Content decisions and later status
 
 - Certificate verification URLs are unavailable; actions are hidden and the count is derived from four existing learning records.
-- The old résumé download is removed from public assets pending a preferred public résumé with checked claims; its previous version remains in git history.
+- The old unverified résumé remains retired in git history. The later Liquid Glass preview supplies a revised one-page PDF generated from trusted current records, superseding the earlier withheld-download decision.
+- The latest explicit owner instruction excludes SCAR OS from the portfolio and supersedes its interim inclusion.
 - APIForge remains a team project with no unsupported personal implementation claim; exact contribution scope needs confirmation.
 - Quishing Detection remains omitted pending the intended repository and personal contribution details.
 - The selected Query Analyzer's search backend was unavailable, so its demo action is omitted. Its real compiler screenshot and team contribution remain visible.
