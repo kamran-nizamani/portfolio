@@ -4,14 +4,22 @@ import Glyph from './Glyph';
 
 const links = [
   { to: '/', label: 'Home' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/skills', label: 'Skills' },
-  { to: '/open-source', label: 'Open source' },
   { to: '/about', label: 'About' },
-  { to: '/learning', label: 'Learning' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/research', label: 'Research' },
+  { to: '/open-source', label: 'Open Source' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/contact', label: 'Contact' },
 ];
 
-export default function Navbar() {
+const additionalLinks = [
+  { to: '/resume', label: 'Resume' },
+  { to: '/skills', label: 'Skills' },
+  { to: '/learning', label: 'Learning' },
+  { to: '/apply', label: 'Apply / Hire' },
+];
+
+export default function Navbar({ motionControlRef }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const toggleRef = useRef(null),
@@ -30,7 +38,7 @@ export default function Navbar() {
     const onPointer = (event) => {
       if (!headerRef.current?.contains(event.target)) setOpen(false);
     };
-    const media = window.matchMedia('(min-width: 900px)');
+    const media = window.matchMedia('(min-width: 1101px)');
     const onResize = (event) => {
       if (event.matches) setOpen(false);
     };
@@ -70,11 +78,12 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="nav-actions">
+          <div className="nav-motion-slot" ref={motionControlRef} />
           <NavLink
-            className="button button-small button-secondary nav-contact"
-            to="/contact"
+            className="button button-small button-secondary nav-resume"
+            to="/resume"
           >
-            Let’s talk <Glyph name="mail" size={16} />
+            <Glyph name="book" size={16} /> Resume
           </NavLink>
           <button
             className="icon-button menu-toggle"
@@ -95,7 +104,7 @@ export default function Navbar() {
           className="mobile-nav shell"
           aria-label="Mobile navigation"
         >
-          {[...links, { to: '/contact', label: 'Contact' }].map((link) => (
+          {[...links, ...additionalLinks].map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -103,7 +112,6 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             >
               {link.label}
-              <span aria-hidden="true">↗</span>
             </NavLink>
           ))}
           <a

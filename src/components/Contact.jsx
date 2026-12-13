@@ -312,6 +312,7 @@ export default function Contact({ projectRequest, headingLevel = 'h2' } = {}) {
               Sukkur, Pakistan · Open to remote opportunities
             </p>
             <div className="form-actions">
+              <a className="button button-quiet" href="https://www.linkedin.com/in/kamran-khan22" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a
                 className="button button-quiet"
                 href="https://github.com/kamran-nizamani"
@@ -323,7 +324,7 @@ export default function Contact({ projectRequest, headingLevel = 'h2' } = {}) {
             </div>
           </div>
 
-          <div className="contact-panel">
+          <div className="contact-panel" data-depth-card="contact">
             <fieldset className="contact-templates">
               <legend>What would you like to talk about?</legend>
               {CONTACT_TEMPLATES.map((template) => (
@@ -353,13 +354,17 @@ export default function Contact({ projectRequest, headingLevel = 'h2' } = {}) {
                 <span>
                   Discussing <strong>{activeProject.name}</strong>
                 </span>
-                <a
-                  href={activeProject.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View source <Glyph name="github" size={15} />
-                </a>
+                {activeProject.repositoryVisibility === 'private' ? (
+                  <span>Private repository</span>
+                ) : (
+                  <a
+                    href={activeProject.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View source <Glyph name="github" size={15} />
+                  </a>
+                )}
               </p>
             )}
 
@@ -373,13 +378,19 @@ export default function Contact({ projectRequest, headingLevel = 'h2' } = {}) {
                   {pending.project ? (
                     <>
                       Apply a collaboration draft about{' '}
-                      <a
-                        href={pending.project.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {pending.project.name}
-                      </a>
+                      {pending.project.repositoryVisibility === 'private' ? (
+                        <>
+                          <strong>{pending.project.name}</strong> (private repository)
+                        </>
+                      ) : (
+                        <a
+                          href={pending.project.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {pending.project.name}
+                        </a>
+                      )}
                       ? This replaces your subject and message. Your name and
                       email will stay.
                     </>

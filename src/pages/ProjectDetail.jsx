@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { featuredProjects, moreProjects } from '../data/portfolio';
 import { projectExperiences } from '../data/experiences';
+import { getProjectFlow } from '../data/featureFlows';
 import Glyph from '../components/Glyph';
+import FeatureScene from '../components/FeatureScene';
+import ContinuousFlow from '../components/ContinuousFlow';
 import ProjectExperience from '../components/ProjectExperience';
 import {
   PreviewDialog,
@@ -10,6 +13,7 @@ import {
   ProjectImage,
   Tags,
 } from '../components/Projects';
+import '../styles/project-detail-navigation.css';
 
 const projects = [...featuredProjects, ...moreProjects];
 const sourceLabels = {
@@ -25,20 +29,19 @@ const sourceLabels = {
 };
 
 function ProjectScope({ project, onDiscussProject }) {
+  const flow = getProjectFlow(project);
   return (
     <div className="project-experience project-experience-standalone">
       <div className="case-study-content">
+        {flow && (
+          <ContinuousFlow
+            steps={flow.steps}
+            label={flow.label}
+            className="project-scope-flow"
+          />
+        )}
         <div className="case-study-grid">
           <div className="case-proof">
-            <section aria-labelledby={`${project.id}-role-title`}>
-              <h2
-                className="case-section-title"
-                id={`${project.id}-role-title`}
-              >
-                My contribution
-              </h2>
-              <p>{project.contribution}</p>
-            </section>
             <section aria-labelledby={`${project.id}-scope-title`}>
               <h2
                 className="case-section-title"
@@ -54,9 +57,11 @@ function ProjectScope({ project, onDiscussProject }) {
               className="case-section-title"
               id={`${project.id}-evidence-title`}
             >
-              Evidence you can inspect
+              {project.repositoryVisibility === 'private' ? 'Repository access' : 'Evidence you can inspect'}
             </h2>
-            <ul className="case-evidence-list">
+            {project.repositoryVisibility === 'private' ? (
+              <p>The source is held in a private team repository. Public source links and a live demo are not available.</p>
+            ) : <ul className="case-evidence-list">
               {project.evidence.map((url) => {
                 const path = url.split('/').slice(7).join('/');
                 return (
@@ -69,7 +74,7 @@ function ProjectScope({ project, onDiscussProject }) {
                   </li>
                 );
               })}
-            </ul>
+            </ul>}
           </section>
         </div>
         {onDiscussProject && (
@@ -90,6 +95,87 @@ function ProjectScope({ project, onDiscussProject }) {
         )}
       </div>
     </div>
+  );
+}
+
+function ProjectSectionNavigation({ project, hasWorkflow }) {
+  const sections = [
+    ...(hasWorkflow
+      ? [
+          { label: 'Workflow', id: `workflow-${project.id}-heading` },
+          { label: 'Decisions', id: `${project.id}-decisions-title` },
+        ]
+      : []),
+    { label: 'Scope', id: `${project.id}-scope-title` },
+    { label: project.repositoryVisibility === 'private' ? 'Repository access' : 'Source evidence', id: `${project.id}-evidence-title` },
+  ];
+
+  return (
+    <nav
+      className="project-section-navigation"
+      aria-label="On this project page"
+    >
+      <span className="project-section-navigation-label">On this page</span>
+      <ul>
+        {sections.map((section) => (
+          <li key={section.id}>
+            <Link to={{ hash: `#${section.id}` }}>{section.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function ProjectSequenceNavigation({ project }) {
+  const index = projects.findIndex((item) => item.id === project.id);
+  const previous = projects[index - 1];
+  const next = projects[index + 1];
+
+  return (
+    <nav
+      className="project-sequence-navigation"
+      aria-labelledby={`${project.id}-browse-title`}
+    >
+      <div className="project-sequence-header">
+        <h2 id={`${project.id}-browse-title`}>More projects</h2>
+        <Link className="text-link" to={`/projects#project-${project.id}`}>
+          <Glyph name="grid" size={17} /> Explore all projects
+        </Link>
+      </div>
+      <div className="project-sequence-grid">
+        {previous && (
+          <Link
+            className="project-sequence-card project-sequence-previous"
+            data-depth-card="project"
+            to={`/projects/${previous.id}`}
+            rel="prev"
+            aria-label={`Previous project: ${previous.name}`}
+          >
+            <span className="project-sequence-direction">
+              Previous project
+            </span>
+            <span className="project-sequence-category">{previous.category}</span>
+            <strong className="project-sequence-name">{previous.name}</strong>
+          </Link>
+        )}
+        {next && (
+          <Link
+            className="project-sequence-card project-sequence-next"
+            data-depth-card="project"
+            to={`/projects/${next.id}`}
+            rel="next"
+            aria-label={`Next project: ${next.name}`}
+          >
+            <span className="project-sequence-direction">
+              Next project
+            </span>
+            <span className="project-sequence-category">{next.category}</span>
+            <strong className="project-sequence-name">{next.name}</strong>
+          </Link>
+        )}
+      </div>
+    </nav>
   );
 }
 
@@ -140,7 +226,7 @@ export default function ProjectDetail({ onDiscussProject }) {
           </ol>
         </nav>
 
-        <header className="project-detail-header">
+        <header className="project-detail-header has-feature-scene">
           <div className="project-category">
             <span>{project.category}</span>
             {project.team && <span className="subtle-tag">Team project</span>}
@@ -150,12 +236,27 @@ export default function ProjectDetail({ onDiscussProject }) {
           </h1>
           <p className="project-problem">{project.problem}</p>
           <p className="project-built">{project.built}</p>
+          <section
+            className="project-opening-contribution"
+            aria-labelledby={`${project.id}-role-title`}
+          >
+            <h2 className="case-section-title" id={`${project.id}-role-title`}>
+              My contribution
+            </h2>
+            <p>{project.contribution}</p>
+          </section>
           <Tags items={project.tags} />
           <ProjectActions
             project={project}
             onDiscussProject={onDiscussProject}
           />
+          <FeatureScene variant="projects" className="feature-scene-detail" />
         </header>
+
+        <ProjectSectionNavigation
+          project={project}
+          hasWorkflow={Boolean(experience)}
+        />
 
         {project.notice && (
           <p className="case-notice">
@@ -164,10 +265,10 @@ export default function ProjectDetail({ onDiscussProject }) {
           </p>
         )}
 
-        <figure className="project-detail-figure">
+        <figure className="project-detail-figure" data-depth-card="preview">
           <ProjectImage project={project} onPreview={setPreview} fullSize />
           <figcaption className="preview-caption">
-            {project.imageLabel} · Screenshot of the actual project interface.
+            {project.image ? `${project.imageLabel} · Screenshot of the actual project interface.` : 'Implementation overview based on the reviewed source. No application screenshot is shown.'}
           </figcaption>
         </figure>
 
@@ -183,11 +284,7 @@ export default function ProjectDetail({ onDiscussProject }) {
           <ProjectScope project={project} onDiscussProject={onDiscussProject} />
         )}
 
-        <div className="project-detail-return">
-          <Link className="text-link" to="/projects">
-            <Glyph name="grid" size={17} /> Explore all projects
-          </Link>
-        </div>
+        <ProjectSequenceNavigation project={project} />
       </div>
       {preview?.id === project.id && (
         <PreviewDialog project={preview} onClose={() => setPreview(null)} />

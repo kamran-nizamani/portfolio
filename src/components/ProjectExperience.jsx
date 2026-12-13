@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import Glyph from './Glyph';
+import ContinuousFlow from './ContinuousFlow';
+import { getProjectFlow } from '../data/featureFlows';
 
 function SourceLink({ source, children }) {
   return (
@@ -148,6 +150,10 @@ export default function ProjectExperience({
           <span>{project.notice}</span>
         </p>
       )}
+      <ContinuousFlow
+        {...getProjectFlow(project)}
+        className="project-experience-flow"
+      />
       <WorkflowTabs
         project={project}
         steps={experience.steps}
@@ -175,15 +181,17 @@ export default function ProjectExperience({
           ))}
         </section>
         <div className="case-proof">
-          <section aria-labelledby={`${project.id}-role-title`}>
-            <SectionHeading
-              className="case-section-title"
-              id={`${project.id}-role-title`}
-            >
-              My contribution
-            </SectionHeading>
-            <p>{project.contribution}</p>
-          </section>
+          {!standalone && (
+            <section aria-labelledby={`${project.id}-role-title`}>
+              <SectionHeading
+                className="case-section-title"
+                id={`${project.id}-role-title`}
+              >
+                My contribution
+              </SectionHeading>
+              <p>{project.contribution}</p>
+            </section>
+          )}
           <section aria-labelledby={`${project.id}-scope-title`}>
             <SectionHeading
               className="case-section-title"

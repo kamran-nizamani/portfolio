@@ -20,7 +20,7 @@ export default function Certifications() {
         </div>
         <div className="course-list">
           {certificates.map((cert) => (
-            <article className="course-row" key={cert.id}>
+            <article className="course-row" data-depth-card="course" key={cert.id}>
               <div className="course-icon">
                 <Glyph name="book" size={20} />
               </div>

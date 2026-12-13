@@ -2236,7 +2236,8 @@ h1[tabindex='-1']:focus {
 .more-card[id],
 .featured-copy h3,
 .more-copy h3 {
-  scroll-margin-top: 112px;
+  /* The document already reserves space for the fixed navigation. */
+  scroll-margin-top: 16px;
 }
 .featured-card.has-skill-evidence,
 .more-card.has-skill-evidence {
@@ -2966,7 +2967,7 @@ h1[tabindex='-1']:focus {
   }
   .featured-copy h3,
   .more-copy h3 {
-    scroll-margin-top: 94px;
+    scroll-margin-top: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

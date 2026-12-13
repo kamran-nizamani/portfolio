@@ -13,8 +13,9 @@ export default function Footer() {
             kamran<span className="brand-domain">.dev</span>
           </span>
         </Link>
-        <p>Thoughtfully built. Always learning.</p>
+        <p>Useful software. Thoughtful engineering.</p>
         <div className="footer-links">
+          <a href="https://www.linkedin.com/in/kamran-khan22" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a
             href="https://github.com/kamran-nizamani"
             target="_blank"
@@ -30,6 +31,10 @@ export default function Footer() {
       <nav className="shell footer-page-links" aria-label="Footer navigation">
         <Link to="/">Home</Link>
         <Link to="/projects">Projects</Link>
+        <Link to="/research">Research</Link>
+        <Link to="/experience">Experience</Link>
+        <Link to="/apply">Apply</Link>
+        <Link to="/resume">Resume</Link>
         <Link to="/skills">Skills</Link>
         <Link to="/open-source">Open source</Link>
         <Link to="/about">About</Link>

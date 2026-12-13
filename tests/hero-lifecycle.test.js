@@ -12,7 +12,7 @@ const source = readFileSync(
   .replace(/^import\s[\s\S]*?\sfrom\s['"]three['"];?\s*/, '')
   .replace('export function createHeroScene', 'function createHeroScene');
 
-function fixture({ reduced = false } = {}) {
+function fixture({ reduced = false, compact = false, ambient = false, paused = false } = {}) {
   class Events {
     listeners = new Map();
     addEventListener(type, handler) {
@@ -34,7 +34,7 @@ function fixture({ reduced = false } = {}) {
   }
 
   const reducedMedia = Object.assign(new Events(), { matches: reduced });
-  const compactMedia = Object.assign(new Events(), { matches: false });
+  const compactMedia = Object.assign(new Events(), { matches: compact });
   const document = Object.assign(new Events(), { hidden: false });
   const canvas = Object.assign(new Events(), {
     style: {},
@@ -63,16 +63,18 @@ function fixture({ reduced = false } = {}) {
       resources.push(this);
     }
     setAttribute() {}
+    scale() { return this; }
     dispose() {
       this.disposed = true;
     }
   }
   class Object3D {
-    rotation = { x: 0, y: 0, z: 0, set() {} };
-    position = { z: 0 };
+    rotation = { x: 0, y: 0, z: 0, set(x, y, z) { Object.assign(this, { x, y, z }); } };
+    position = { x: 0, y: 0, z: 0, set(x, y, z) { Object.assign(this, { x, y, z }); } };
+    scale = { setScalar(value) { this.value = value; } };
     children = [];
-    add(item) {
-      this.children.push(item);
+    add(...items) {
+      this.children.push(...items);
     }
     clear() {
       this.children = [];
@@ -82,11 +84,12 @@ function fixture({ reduced = false } = {}) {
   class Renderer {
     renders = 0;
     disposed = false;
-    constructor() {
+    constructor(options) {
+      this.options = options;
       renderers.push(this);
     }
     setClearColor() {}
-    setPixelRatio() {}
+    setPixelRatio(value) { this.pixelRatio = value; }
     setSize() {}
     render() {
       assert.equal(this.disposed, false, 'must not render after disposal');
@@ -118,19 +121,23 @@ function fixture({ reduced = false } = {}) {
     PerspectiveCamera: Object3D,
     Group: Object3D,
     Mesh: Object3D,
-    LineLoop: Object3D,
-    Points: Object3D,
-    BufferGeometry: Resource,
-    IcosahedronGeometry: Resource,
-    LineBasicMaterial: Resource,
-    MeshBasicMaterial: Resource,
-    PointsMaterial: Resource,
-    Float32BufferAttribute: class {},
+    HemisphereLight: Object3D,
+    DirectionalLight: Object3D,
+    TorusKnotGeometry: Resource,
+    TorusGeometry: Resource,
+    SphereGeometry: Resource,
+    MeshPhysicalMaterial: Resource,
+    DataTexture: Resource,
+    RGBAFormat: 'rgba',
+    EquirectangularReflectionMapping: 'equirectangular',
+    LinearFilter: 'linear',
+    SRGBColorSpace: 'srgb',
+    ACESFilmicToneMapping: 'aces-filmic',
     ResizeObserver: Observer,
     IntersectionObserver: Observer,
   });
 
-  const dispose = createHeroScene(canvas);
+  const dispose = createHeroScene(canvas, { ambient, paused });
   const intersection = observers.find((observer) => observer.target === canvas);
   const setReduced = (matches) => {
     reducedMedia.matches = matches;
@@ -164,7 +171,7 @@ function fixture({ reduced = false } = {}) {
 }
 
 test('reduced motion cannot be restarted by visibility or intersection callbacks', () => {
-  const scene = fixture({ reduced: true });
+  const scene = fixture({ reduced: true, ambient: true });
   assert.equal(scene.queuedFrames.size, 0);
   scene.setVisible(true);
   scene.setHidden(true);
@@ -212,7 +219,7 @@ test('offscreen, background, and lost-context scenes stop and resume only when e
 });
 
 test('teardown cancels all frames, listeners and observers and releases GPU resources', () => {
-  const scene = fixture();
+  const scene = fixture({ ambient: true });
   scene.frame(100);
   scene.dispose();
   assert.equal(scene.queuedFrames.size, 0);
@@ -226,4 +233,39 @@ test('teardown cancels all frames, listeners and observers and releases GPU reso
   // An observer notification already queued before disconnect must stay inert.
   scene.setVisible(true);
   assert.equal(scene.queuedFrames.size, 0);
+});
+
+test('ambient pause keeps one renderer and survives lifecycle events until explicitly resumed', () => {
+  const scene = fixture({ ambient: true, paused: true });
+  assert.equal(scene.renderers[0].pixelRatio, 1.25);
+  assert.equal(scene.renderers[0].options.antialias, true);
+  assert.equal(scene.queuedFrames.size, 0, 'initial pause applies before the lazy scene starts');
+  scene.setVisible(false);
+  scene.setVisible(true);
+  scene.setHidden(true);
+  scene.setHidden(false);
+  scene.setReduced(true);
+  scene.setReduced(false);
+  scene.canvas.emit('webglcontextlost', { preventDefault() {} });
+  scene.canvas.emit('webglcontextrestored');
+  assert.equal(scene.queuedFrames.size, 0, 'restoration cannot override a manual pause');
+
+  scene.dispose.setPaused(false);
+  assert.equal(scene.queuedFrames.size, 1);
+  scene.frame(100);
+  scene.dispose.setPaused(true);
+  assert.equal(scene.queuedFrames.size, 0);
+  assert.equal(scene.renderers.length, 1, 'pause changes must reuse the renderer');
+  assert.equal(scene.renderers[0].disposed, false, 'the paused sculpture remains available');
+  scene.setReduced(true);
+  scene.dispose.setPaused(false);
+  assert.equal(scene.queuedFrames.size, 0, 'manual resume cannot override reduced motion');
+  scene.dispose();
+  scene.dispose.setPaused(false);
+  assert.equal(scene.queuedFrames.size, 0, 'late controls cannot restart a disposed scene');
+
+  const mobile = fixture({ ambient: true, compact: true });
+  assert.equal(mobile.renderers[0].pixelRatio, 1);
+  assert.equal(mobile.renderers[0].options.antialias, true);
+  mobile.dispose();
 });

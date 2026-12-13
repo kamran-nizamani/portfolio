@@ -31,6 +31,7 @@ test('project drafts name the selected project and its canonical repository', ()
       id: project.id,
       name: project.name,
       repo: project.repo,
+      repositoryVisibility: project.repositoryVisibility ?? 'public',
     });
     assert.ok(template.subject.includes(project.name));
     assert.ok(template.message.includes(project.name));
@@ -40,10 +41,51 @@ test('project drafts name the selected project and its canonical repository', ()
   assert.equal(subjects.size, projects.length);
 });
 
+test('private repository context comes from trusted project data and keeps draft protection', () => {
+  // Test generic private-project support without publishing a fixture project.
+  const project = Object.freeze({
+    id: 'private-project-fixture',
+    name: 'Private test project',
+    repo: 'https://github.com/example/private-project-fixture',
+    repositoryVisibility: 'private',
+  });
+  const personalized = Object.freeze({
+    ...visitor,
+    subject: 'Our existing proposal',
+    message: 'Please keep the details I already wrote.',
+  });
+  const fixtureIndex = moreProjects.length;
+  moreProjects.push(project);
+  try {
+    const request = prepareProjectContactRequest(personalized, null, {
+      projectId: project.id,
+      requestId: 'private-project-navigation',
+      repositoryVisibility: 'public',
+    });
+
+    assert.equal(request.template.project.repositoryVisibility, 'private');
+    assert.equal(request.template.project.repo, project.repo);
+    assert.equal(request.requiresConfirmation, true);
+    assert.equal(personalized.message, 'Please keep the details I already wrote.');
+
+    const applied = applyContactContent(personalized, request.template);
+    assert.equal(applied.name, personalized.name);
+    assert.equal(applied.email, personalized.email);
+    assert.equal(hasPersonalizedDraft(applied, request.template), false);
+    assert.equal(
+      getProjectContactTemplate(featuredProjects[0].id).project.repositoryVisibility,
+      'public',
+    );
+  } finally {
+    moreProjects.splice(fixtureIndex, 1);
+  }
+});
+
 test('unknown project IDs are ignored without treating arbitrary input as a project', () => {
   for (const id of [
     '',
     'unknown-project',
+    'scar-os',
     '__proto__',
     'https://example.com/project',
     null,

@@ -1,0 +1,56 @@
+/* Explanatory motion sits beside real content without replacing its controls. */
+.page-view { overflow-x: clip; }
+.has-page-flow > .page-intro { margin-bottom: 24px; }
+.feature-flow-page { margin-bottom: 38px; }
+.feature-flow-page > .continuous-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 24px;
+  padding: 16px 30px;
+}
+.feature-flow-page .continuous-flow__caption {
+  display: grid;
+  justify-content: start;
+  gap: 9px;
+}
+.feature-flow-page .continuous-flow__label { font-size: 1.125rem; font-weight: 500; }
+.feature-flow-page .continuous-flow__note { font-size: 0.8125rem; }
+.feature-flow-page .continuous-flow.continuous-flow--compact .continuous-flow__stage {
+  max-inline-size: 540px;
+  min-block-size: 218px;
+  block-size: 218px;
+  aspect-ratio: auto;
+}
+.feature-flow-page .continuous-flow.continuous-flow--compact .continuous-flow__node-label { font-size: 0.875rem; }
+
+.home-project-visual, .project-visual-flow { min-width: 0; width: 100%; }
+.home-project-flow, .featured-visual .project-card-flow { margin-top: 18px; }
+.home-page .home-project-card:first-child { align-items: start; }
+.home-page .home-project-card:first-child .home-project-copy { padding-top: 22px; }
+.project-visual-flow { padding: 24px; background: #e7eeeb45; }
+.project-visual-flow > .project-card-flow { margin-top: 20px; }
+.more-card .project-visual-flow > .project-preview { border-radius: 16px; }
+.more-card .project-visual-flow > .project-source-preview { padding: 22px 6px; background: none; min-height: 0; }
+.project-experience-flow, .project-scope-flow { margin-block: 8px 36px; }
+.project-experience-flow > .continuous-flow__stage,
+.project-scope-flow > .continuous-flow__stage { max-inline-size: 660px; }
+
+/* Lenis already supplies wheel easing; native easing must not compete with it. */
+html.lenis { scroll-behavior: auto; }
+
+@media (max-width: 700px) {
+  .feature-flow-page > .continuous-flow { display: block; padding: 17px; }
+  .feature-flow-page .continuous-flow__caption { display: flex; gap: 4px 16px; }
+  .feature-flow-page .continuous-flow__label { font-size: 0.9375rem; }
+  .feature-flow-page .continuous-flow.continuous-flow--compact .continuous-flow__stage { min-block-size: 242px; block-size: 242px; }
+  .feature-flow-page { margin-bottom: 30px; }
+  .project-visual-flow { padding: 18px; }
+  .home-project-flow, .featured-visual .project-card-flow { margin-top: 14px; }
+  .home-page .home-project-card:first-child .home-project-copy { padding-top: 22px; }
+}
+
+@media print {
+  .feature-flow-page { display: none; }
+  .project-experience-flow, .project-scope-flow { margin-block: 8px 20px; }
+}

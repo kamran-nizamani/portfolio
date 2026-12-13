@@ -1,4 +1,4 @@
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
 import {
@@ -95,23 +95,27 @@ assert.equal(
   'Exactly three featured projects are required',
 );
 assert.equal(
+  moreProjects.length,
+  2,
+  'Exactly two additional projects are currently approved',
+);
+assert.equal(
   new Set(projects.map((p) => p.id)).size,
   projects.length,
   'Project IDs must be unique',
 );
-assert(
-  !/scar[\s_-]*os/i.test(
-    JSON.stringify({
-      projects,
-      contributions,
-      certificates,
-      projectExperiences,
-      skillGroups,
-      skillEvidence,
-    }),
-  ),
-  'Excluded project must not appear in content',
-);
+// Keep the owner's excluded project out of browser-facing source, including
+// manual page copy, flow labels, metadata, and any future data additions.
+const excludedProject = /\bscar[\s_-]*os\b/i;
+const sourceRoot = resolve(root, 'src');
+for (const file of await readdir(sourceRoot, { recursive: true })) {
+  if (!/\.(?:jsx?|tsx?|json|css)$/.test(file)) continue;
+  const source = await readFile(resolve(sourceRoot, file), 'utf8');
+  assert(
+    !excludedProject.test(source),
+    `Excluded project must not appear in public portfolio source: src/${file}`,
+  );
+}
 
 for (const project of projects) {
   const repository = new URL(project.repo);
@@ -126,18 +130,20 @@ for (const project of projects) {
     project.built && project.problem && project.contribution,
     'Project needs a problem, implementation and contribution',
   );
-  assert(
-    project.image.startsWith('/projects/'),
-    'Project screenshot must be a local genuine asset',
-  );
-  const file = resolve(root, 'public', project.image.slice(1));
-  assert((await stat(file)).size > 1000, 'Screenshot file must exist');
-  const bytes = await readFile(file);
-  assert(
-    (bytes[0] === 0xff && bytes[1] === 0xd8) ||
-      bytes.subarray(1, 4).toString() === 'PNG',
-    'Expected a genuine raster screenshot',
-  );
+  if (project.image) {
+    assert(project.image.startsWith('/projects/'), 'Project screenshot must be a local genuine asset');
+    const file = resolve(root, 'public', project.image.slice(1));
+    assert((await stat(file)).size > 1000, 'Screenshot file must exist');
+    const bytes = await readFile(file);
+    assert((bytes[0] === 0xff && bytes[1] === 0xd8) || bytes.subarray(1, 4).toString() === 'PNG', 'Expected a genuine raster screenshot');
+  } else {
+    assert.equal(project.repositoryVisibility, 'private', 'Missing imagery must have an explicit private-project scope');
+    assert.equal(project.previewKind, 'implementation', 'Never present an implementation overview as a screenshot');
+    assert(project.previewItems?.length >= 2, 'An overview needs verified implementation topics');
+    for (const item of project.previewItems) requireText(item, 'Overview topic');
+    requireText(project.notice, 'Private-project availability notice');
+    assert.equal(project.demo, null, 'Do not invent a demo for the private prototype');
+  }
   if (project.demo) {
     const demo = new URL(project.demo);
     assert.equal(demo.protocol, 'https:');
@@ -318,7 +324,12 @@ assert(
 assert(!app.includes('<GitHubStats'), 'Avoid incomplete aggregate metrics');
 const html = await readFile(resolve(root, 'index.html'), 'utf8');
 assert(html.includes('<html lang="en">'), 'Document language is required');
-assert(!/scar[\s_-]*os/i.test(html));
+assert(
+  !excludedProject.test(html),
+  'Excluded project must not appear in the public HTML entry',
+);
+const resume = await readFile(resolve(root, 'public/Kamran-Khan-Resume.pdf'));
+assert.equal(resume.subarray(0, 5).toString(), '%PDF-', 'The resume download must be a real PDF asset');
 console.log(
   'Content checks passed: 3 featured projects, ' +
     moreProjects.length +
@@ -330,5 +341,5 @@ console.log(
     Object.keys(projectExperiences).length +
     ' complete workflows, and ' +
     skillLabels.length +
-    ' mapped skills; all screenshot assets present.',
+    ' mapped skills; screenshot assets and resume download present.',
 );

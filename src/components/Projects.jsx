@@ -1,8 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { featuredProjects, moreProjects } from '../data/portfolio';
+import { getProjectFlow } from '../data/featureFlows';
 import Glyph from './Glyph';
+import ContinuousFlow from './ContinuousFlow';
 import { skillEvidence } from '../data/experiences';
+import '../styles/project-browser.css';
+
+const allProjects = [...featuredProjects, ...moreProjects];
+const projectFilters = [
+  { id: 'all', label: 'All projects', projectIds: allProjects.map((project) => project.id) },
+  { id: 'ai', label: 'AI & search', projectIds: ['agentiq', 'repopilot', 'intelligentquery'] },
+  { id: 'tools', label: 'Developer tools', projectIds: ['repopilot', 'apiforge'] },
+  { id: 'research', label: 'Research prototypes', projectIds: ['amanatvote'] },
+];
 
 const imageSizes = {
   agentiq: { width: 1348, height: 926 },
@@ -37,7 +48,9 @@ export function ProjectActions({
           <Glyph name="book" size={17} /> View case study
         </Link>
       )}
-      <a
+      {project.repositoryVisibility === 'private' ? (
+        <span className="repository-private"><Glyph name="code" size={16} /> Private repository</span>
+      ) : <a
         className="button button-secondary button-small"
         href={project.repo}
         target="_blank"
@@ -45,7 +58,7 @@ export function ProjectActions({
         aria-label={'View ' + project.name + ' on GitHub'}
       >
         <Glyph name="github" size={17} /> GitHub
-      </a>
+      </a>}
       {project.demo && (
         <a
           className="button button-quiet button-small"
@@ -121,6 +134,17 @@ export function PreviewDialog({ project, onClose }) {
   );
 }
 export function ProjectImage({ project, onPreview, fullSize = false }) {
+  if (!project.image) {
+    return (
+      <div className="project-source-preview" aria-label={`${project.name} implementation overview`}>
+        <span className="source-preview-icon" aria-hidden="true"><Glyph name="layers" size={34} /></span>
+        <p className="section-kicker">Implementation overview</p>
+        <strong>{project.name}</strong>
+        <ul>{project.previewItems.map((item) => <li key={item}><Glyph name="check" size={16} /> {item}</li>)}</ul>
+        <p className="source-preview-note">Interface screenshot not available.</p>
+      </div>
+    );
+  }
   return (
     <button
       className={
@@ -162,6 +186,7 @@ function FeaturedCard({ project, onPreview, onDiscussProject, matchedSkill }) {
   return (
     <article
       id={'project-' + project.id}
+      data-depth-card="project"
       className={
         'featured-card project-' +
         project.id +
@@ -175,6 +200,11 @@ function FeaturedCard({ project, onPreview, onDiscussProject, matchedSkill }) {
           <span className="small-line" aria-hidden="true" />
           {project.tagline}
         </p>
+        <ContinuousFlow
+          {...getProjectFlow(project)}
+          compact
+          className="project-card-flow"
+        />
       </div>
       <div className="featured-copy">
         {matchedSkill && (
@@ -187,7 +217,7 @@ function FeaturedCard({ project, onPreview, onDiscussProject, matchedSkill }) {
           {project.team && <span className="subtle-tag">Team project</span>}
         </div>
         <h3 id={project.id + '-title'} tabIndex={-1}>
-          {project.name}
+          <Link to={`/projects/${project.id}`}>{project.name}</Link>
         </h3>
         <p className="project-problem">{project.problem}</p>
         <p className="project-built">{project.built}</p>
@@ -210,127 +240,174 @@ export default function Projects({
   onClearSkill,
   onDiscussProject,
 }) {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [preview, setPreview] = useState(null);
-  const projectsHeadingRef = useRef(null);
+  const activeFilterRef = useRef(null);
+  const filter = projectFilters.find((item) => item.id === searchParams.get('focus')) || projectFilters[0];
+  const visibleFeatured = featuredProjects.filter((project) => filter.projectIds.includes(project.id));
+  const visibleMore = moreProjects.filter((project) => filter.projectIds.includes(project.id));
   const matchingIds = new Set(
     skillEvidence[selectedSkill]?.entries?.map((entry) => entry.projectId) ||
       [],
   );
+  const matchingVisibleCount = filter.projectIds.filter((id) => matchingIds.has(id)).length;
+
+  function selectFilter(id) {
+    const next = new URLSearchParams(searchParams);
+    if (id === 'all') next.delete('focus');
+    else next.set('focus', id);
+    if (next.toString() === searchParams.toString()) return;
+    setSearchParams(next, { state: { preserveProjectFilterScroll: true } });
+  }
+
+  useEffect(() => {
+    setPreview(null);
+  }, [filter.id]);
+
   return (
     <>
-      <section
-        className="section projects-section"
-        id="projects"
-        aria-labelledby="projects-title"
-      >
-        <div className="shell">
-          <div className="section-heading">
-            <div>
-              <p className="section-kicker">SELECTED WORK</p>
-              <h2 id="projects-title" ref={projectsHeadingRef} tabIndex={-1}>
-                Ideas, built into software<span className="accent-text">.</span>
-              </h2>
-            </div>
-            <p>
-              Three projects exploring AI, developer workflows, and practical
-              search systems.
-            </p>
-          </div>
-          {selectedSkill && (
-            <div className="project-evidence-banner">
-              <p>
-                <Glyph name="code" size={18} /> Related project evidence for{' '}
-                <strong>{selectedSkill}</strong>
-              </p>
-              {onClearSkill && (
-                <button
-                  type="button"
-                  className="text-button"
-                  onClick={() => {
-                    projectsHeadingRef.current?.focus({ preventScroll: true });
-                    onClearSkill();
-                  }}
-                >
-                  Clear technology selection
-                </button>
-              )}
-            </div>
-          )}
-          <div className="featured-list">
-            {featuredProjects.map((project) => (
-              <FeaturedCard
-                key={project.id}
-                project={project}
-                onPreview={setPreview}
-                onDiscussProject={onDiscussProject}
-                matchedSkill={
-                  matchingIds.has(project.id) ? selectedSkill : null
-                }
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-      <section
-        className="section more-section"
-        id="more-projects"
-        aria-labelledby="more-title"
-      >
-        <div className="shell">
-          <div className="section-heading compact">
-            <div>
-              <p className="section-kicker">MORE TO EXPLORE</p>
-              <h2 id="more-title">Other projects</h2>
-            </div>
-            <a
-              className="text-link"
-              href="https://github.com/kamran-nizamani"
-              target="_blank"
-              rel="noopener noreferrer"
+      <div className="shell project-browser">
+        <h2 className="sr-only" id="project-browser-title">
+          Browse projects by focus
+        </h2>
+        <div className="project-filter-options" role="group" aria-labelledby="project-browser-title">
+          {projectFilters.map((item) => (
+            <button
+              type="button"
+              key={item.id}
+              ref={filter.id === item.id ? activeFilterRef : null}
+              aria-pressed={filter.id === item.id}
+              onClick={() => selectFilter(item.id)}
             >
-              <Glyph name="github" size={17} /> All repositories
-            </a>
-          </div>
-          <div className="more-grid">
-            {moreProjects.map((project) => (
-              <article
-                id={'project-' + project.id}
-                className={
-                  'more-card' +
-                  (matchingIds.has(project.id) ? ' has-skill-evidence' : '')
-                }
-                key={project.id}
-                aria-labelledby={project.id + '-title'}
-              >
-                <ProjectImage project={project} onPreview={setPreview} />
-                <div className="more-copy">
-                  {matchingIds.has(project.id) && (
-                    <p className="project-skill-match">
-                      <Glyph name="check" size={15} /> {selectedSkill} evidence
-                    </p>
-                  )}
-                  <p className="project-category">{project.category}</p>
-                  <h3 id={project.id + '-title'} tabIndex={-1}>
-                    {project.name}
-                  </h3>
-                  <p className="project-problem">{project.problem}</p>
-                  <p>{project.built}</p>
-                  <div className="contribution-note">
-                    <span>MY CONTRIBUTION</span>
-                    <p>{project.contribution}</p>
-                  </div>
-                  <Tags items={project.tags.slice(0, 4)} />
-                  <ProjectActions
-                    project={project}
-                    onDiscussProject={onDiscussProject}
-                    showCaseStudy
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
+              {item.label}
+              <span className="project-filter-count" aria-label={`${item.projectIds.length} ${item.projectIds.length === 1 ? 'project' : 'projects'}`}>
+                {item.projectIds.length}
+              </span>
+            </button>
+          ))}
         </div>
-      </section>
+        <p className="project-filter-result" role="status" aria-live="polite" aria-atomic="true">
+          Showing {filter.projectIds.length} of {allProjects.length} projects
+          {filter.id !== 'all' ? ` · ${filter.label}` : ''}
+        </p>
+        {selectedSkill && (
+          <div className="project-evidence-banner">
+            <p>
+              <Glyph name="code" size={18} />
+              <span>
+                <strong>{selectedSkill}</strong> evidence is marked on{' '}
+                {matchingVisibleCount} {matchingVisibleCount === 1 ? 'project' : 'projects'} in this view.
+              </span>
+            </p>
+            {onClearSkill && (
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => {
+                  activeFilterRef.current?.focus({ preventScroll: true });
+                  onClearSkill();
+                }}
+              >
+                Clear technology selection
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+      {visibleFeatured.length > 0 && (
+        <section
+          className="section projects-section"
+          id="projects"
+          aria-labelledby="projects-title"
+        >
+          <div className="shell">
+            <div className="collection-section-heading">
+              <h2 id="projects-title">Featured projects</h2>
+              <span>{visibleFeatured.length} selected {visibleFeatured.length === 1 ? 'project' : 'projects'}</span>
+            </div>
+            <div className="featured-list">
+              {visibleFeatured.map((project) => (
+                <FeaturedCard
+                  key={project.id}
+                  project={project}
+                  onPreview={setPreview}
+                  onDiscussProject={onDiscussProject}
+                  matchedSkill={
+                    matchingIds.has(project.id) ? selectedSkill : null
+                  }
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {visibleMore.length > 0 && (
+        <section
+          className="section more-section"
+          id="more-projects"
+          aria-labelledby="more-title"
+        >
+          <div className="shell">
+            <div className="collection-section-heading">
+              <h2 id="more-title">More projects</h2>
+              <a
+                className="text-link"
+                href="https://github.com/kamran-nizamani"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Glyph name="github" size={17} /> All repositories
+              </a>
+            </div>
+            <div className="more-grid">
+              {visibleMore.map((project) => (
+                <article
+                  id={'project-' + project.id}
+                  data-depth-card="project"
+                  className={
+                    'more-card project-' + project.id +
+                    (matchingIds.has(project.id) ? ' has-skill-evidence' : '')
+                  }
+                  key={project.id}
+                  aria-labelledby={project.id + '-title'}
+                >
+                  <div className="project-visual-flow">
+                    <ProjectImage project={project} onPreview={setPreview} />
+                    <ContinuousFlow
+                      {...getProjectFlow(project)}
+                      compact
+                      className="project-card-flow"
+                    />
+                  </div>
+                  <div className="more-copy">
+                    {matchingIds.has(project.id) && (
+                      <p className="project-skill-match">
+                        <Glyph name="check" size={15} /> {selectedSkill} evidence
+                      </p>
+                    )}
+                    <p className="project-category">{project.category}</p>
+                    <h3 id={project.id + '-title'} tabIndex={-1}>
+                      <Link to={`/projects/${project.id}`}>{project.name}</Link>
+                    </h3>
+                    <p className="project-problem">{project.problem}</p>
+                    <p>{project.built}</p>
+                    <div className="contribution-note">
+                      <span>MY CONTRIBUTION</span>
+                      <p>{project.contribution}</p>
+                    </div>
+                    <Tags items={project.tags} />
+                    <ProjectActions
+                      project={project}
+                      onDiscussProject={onDiscussProject}
+                      showCaseStudy
+                    />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {preview && (
         <PreviewDialog project={preview} onClose={() => setPreview(null)} />
       )}

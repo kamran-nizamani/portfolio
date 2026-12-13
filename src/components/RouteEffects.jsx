@@ -24,6 +24,7 @@ export default function RouteEffects() {
   const currentKey = useRef(location.key);
   const positions = useRef(new Map());
   const firstRender = useRef(true);
+  const previousLocation = useRef(null);
 
   useEffect(() => {
     const previous = window.history.scrollRestoration;
@@ -68,6 +69,17 @@ export default function RouteEffects() {
 
     const initial = firstRender.current;
     firstRender.current = false;
+    const previous = previousLocation.current;
+    previousLocation.current = { pathname: location.pathname };
+    if (
+      !initial &&
+      previous?.pathname === location.pathname &&
+      location.state?.preserveProjectFilterScroll &&
+      navigationType !== 'POP'
+    ) {
+      positions.current.set(location.key, window.scrollY);
+      return;
+    }
     const anchorId = location.hash.slice(1);
     const target = anchorId ? document.getElementById(anchorId) : null;
     if (navigationType === 'POP' && positions.current.has(location.key)) {
@@ -84,15 +96,22 @@ export default function RouteEffects() {
       });
     }
     if (initial && !target) return;
-    const heading = document.querySelector('main h1');
-    if (heading) {
-      heading.setAttribute('tabindex', '-1');
-      heading.focus({ preventScroll: true });
+    const headingSelector = 'h1, h2, h3, h4, h5, h6';
+    const destination = target && anchorId !== 'page-top'
+      ? target.matches(`${headingSelector}, main`)
+        ? target
+        : target.querySelector(headingSelector) || target
+      : document.querySelector('main h1');
+    if (destination) {
+      destination.setAttribute('tabindex', '-1');
+      destination.focus({ preventScroll: true });
     }
   }, [
     location.key,
     location.pathname,
     location.hash,
+    location.search,
+    location.state,
     navigationType,
   ]);
 

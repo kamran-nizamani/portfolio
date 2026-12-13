@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import {
   BrowserRouter,
   Link,
@@ -10,13 +10,19 @@ import {
 import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import { useMotionPreference } from './hooks/useMotionPreference';
+import { useFeatureDepth } from './hooks/useFeatureDepth';
 import { ContactDraftProvider } from './context/ContactDraftContext';
 import RouteEffects from './components/RouteEffects';
 import Navbar from './components/Navbar';
+import AmbientGlass from './components/AmbientGlass';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
+import Research from './pages/Research';
+import Resume from './pages/Resume';
+import Apply from './pages/Apply';
+import Experience from './pages/Experience';
 import PageFrame from './pages/PageFrame';
 import ProjectDetail from './pages/ProjectDetail';
 import Projects from './components/Projects';
@@ -33,6 +39,7 @@ function ContactPage() {
   const request = useMemo(() => {
     const projectId = new URLSearchParams(location.search).get('project');
     return projectId ? { projectId, requestId: location.key } : undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Hash-only history entries must not replay an existing project draft.
   }, [location.pathname, location.search]);
   return (
     <PageFrame
@@ -69,17 +76,20 @@ function PortfolioRoutes() {
   const location = useLocation();
   const navigate = useNavigate();
   const [selectedSkill, setSelectedSkill] = useState(null);
+  const [motionControlTarget, setMotionControlTarget] = useState(null);
+  useFeatureDepth(location.pathname);
 
   function discussProject(projectId) {
     navigate(`/contact?project=${encodeURIComponent(projectId)}`);
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (reducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
     const lenis = new Lenis({
       duration: 0.7,
       smoothWheel: true,
-      anchors: true,
+      // RouteEffects owns anchor scrolling and focus; avoid a second scroll.
+      anchors: false,
       autoRaf: false,
     });
     let frame = 0;
@@ -92,7 +102,8 @@ function PortfolioRoutes() {
       window.cancelAnimationFrame(frame);
       lenis.destroy();
     };
-  }, [reducedMotion, location.pathname]);
+    // Tear down inertia before RouteEffects positions a new route or anchor.
+  }, [reducedMotion, location.key]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -101,17 +112,23 @@ function PortfolioRoutes() {
         Skip to content
       </a>
       <RouteEffects />
-      <Navbar />
+      <Navbar motionControlRef={setMotionControlTarget} />
+      <AmbientGlass controlTarget={motionControlTarget} />
       <ScrollProgress key={location.pathname} />
       <main id="main-content" tabIndex={-1}>
         <div className="route-screen" key={location.pathname}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/research" element={<Research />} />
+            <Route path="/resume" element={<Resume />} />
+            <Route path="/apply" element={<Apply />} />
+            <Route path="/experience" element={<Experience selectedSkill={selectedSkill} onSelectSkill={setSelectedSkill} />} />
             <Route
               path="/projects"
               element={
                 <PageFrame
                   name="Projects"
+                  className="project-collection-page"
                   title="Work you can explore."
                   description="The problems, implementations, and decisions behind my selected software projects."
                 >
@@ -150,10 +167,10 @@ function PortfolioRoutes() {
                   <About />
                   <div className="shell page-related-links">
                     <Link to="/skills">
-                      Explore my skills <span aria-hidden="true">↗</span>
+                      Explore my skills
                     </Link>
                     <Link to="/learning">
-                      View my learning record <span aria-hidden="true">↗</span>
+                      View my learning record
                     </Link>
                   </div>
                 </PageFrame>
@@ -185,11 +202,10 @@ function PortfolioRoutes() {
                   <Certifications />
                   <div className="shell page-related-links">
                     <Link to="/about">
-                      More about my background <span aria-hidden="true">↗</span>
+                      More about my background
                     </Link>
                     <Link to="/skills">
-                      See the toolkit in practice{' '}
-                      <span aria-hidden="true">↗</span>
+                      See the toolkit in practice
                     </Link>
                   </div>
                 </PageFrame>

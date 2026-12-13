@@ -2,7 +2,7 @@ import { contributions, verifiedAt } from '../data/portfolio';
 import Glyph from './Glyph';
 function Contribution({ item }) {
   return (
-    <article className="pr-row">
+    <article className="pr-row" data-depth-card="contribution">
       <div className={'pr-icon ' + (item.merged ? 'is-merged' : 'is-open')}>
         <Glyph name={item.merged ? 'merge' : 'branch'} size={22} />
       </div>

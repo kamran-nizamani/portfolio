@@ -41,6 +41,7 @@ export default function Skills({ selectedSkill, onSelectSkill }) {
           {skillGroups.map((group) => (
             <section
               className="skill-group"
+              data-depth-card="skill"
               key={group.id}
               aria-labelledby={`skills-${group.id}`}
             >
@@ -107,7 +108,7 @@ export default function Skills({ selectedSkill, onSelectSkill }) {
                 {evidence.entries.map((entry) => {
                   const project = projects[entry.projectId];
                   return (
-                    <article className="skill-example" key={entry.projectId}>
+                    <article className="skill-example" data-depth-card="skill" key={entry.projectId}>
                       <img
                         src={project.image}
                         alt=""

@@ -36,6 +36,7 @@ export const CONTACT_TEMPLATES = Object.freeze([
 const text = (value) => (typeof value === 'string' ? value : '');
 const header = (value) =>
   text(value)
+    // eslint-disable-next-line no-control-regex -- Strip control characters from mail headers before encoding the draft.
     .replace(/[\u0000-\u001f\u007f]+/g, ' ')
     .trim();
 
@@ -91,7 +92,12 @@ export function getProjectContactTemplate(projectId) {
       'What interested me about this project:\n' +
       'What we could work on together:\n' +
       'A possible next step:\n\nLet me know what you think.',
-    project: { id: project.id, name: project.name, repo: project.repo },
+    project: {
+      id: project.id,
+      name: project.name,
+      repo: project.repo,
+      repositoryVisibility: project.repositoryVisibility ?? 'public',
+    },
   };
 }
 

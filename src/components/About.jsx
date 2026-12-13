@@ -31,6 +31,7 @@ export default function About() {
             review.
           </p>
           <div className="about-links">
+            <Link className="button button-secondary button-small" to="/experience">Experience &amp; skills</Link>
             <Link
               className="button button-secondary button-small"
               to="/contact"
@@ -40,7 +41,7 @@ export default function About() {
           </div>
         </div>
         <div className="about-notes">
-          <div className="about-note">
+          <div className="about-note" data-depth-card="about">
             <Glyph name="book" size={22} />
             <div>
               <span className="eyebrow-muted">EDUCATION</span>
@@ -51,7 +52,7 @@ export default function About() {
               </span>
             </div>
           </div>
-          <div className="about-note">
+          <div className="about-note" data-depth-card="about">
             <Glyph name="layers" size={22} />
             <div>
               <span className="eyebrow-muted">DEVELOPMENT</span>
@@ -62,7 +63,7 @@ export default function About() {
               </p>
             </div>
           </div>
-          <div className="about-note">
+          <div className="about-note" data-depth-card="about">
             <Glyph name="terminal" size={22} />
             <div>
               <span className="eyebrow-muted">EXPLORING</span>

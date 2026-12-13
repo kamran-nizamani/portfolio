@@ -7,9 +7,33 @@ export const siteUrl = 'https://kamrandev.me';
 export const routeDefinitions = [
   {
     path: '/',
-    title: 'Kamran Khan — Full-Stack Developer & AI Tools',
+    title: 'Kamran Khan — AI Engineer & Full-Stack Developer',
     description:
       'Kamran Khan, a Computer Science student and Full-Stack Developer building useful AI-powered products and developer tools.',
+  },
+  {
+    path: '/research',
+    title: 'Research — Kamran Khan',
+    description:
+      'Explore Kamran Khan’s academic research prototype and interests in NLP, AI, and practical software systems.',
+  },
+  {
+    path: '/experience',
+    title: 'Experience — Kamran Khan',
+    description:
+      'Explore Kamran Khan’s Computer Science education, engineering projects, technical skills, and coursework.',
+  },
+  {
+    path: '/apply',
+    title: 'Apply & Hire — Kamran Khan',
+    description:
+      'Discuss an internship, freelance project, or collaboration with Kamran Khan. Prepare a personal email draft.',
+  },
+  {
+    path: '/resume',
+    title: 'Resume — Kamran Khan',
+    description:
+      'Kamran Khan’s education, selected software projects, technology experience, and open-source contributions.',
   },
   {
     path: '/projects',

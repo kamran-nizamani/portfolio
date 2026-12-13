@@ -18,8 +18,14 @@ import {
 const projectRoot = resolve(import.meta.dirname, '..');
 
 test('route metadata covers each page and every existing project', () => {
+  assert.equal(featuredProjects.length + moreProjects.length, 5);
+  assert.equal(routeDefinitions.length, 16);
   const expected = [
     '/',
+    '/research',
+    '/experience',
+    '/apply',
+    '/resume',
     '/projects',
     '/open-source',
     '/about',
@@ -49,6 +55,7 @@ test('route metadata covers each page and every existing project', () => {
   for (const path of [
     '/missing',
     '/projects/unknown',
+    '/projects/scar-os',
     '/projects/agentiq/extra',
     null,
   ]) {
@@ -138,6 +145,7 @@ test('static route pages preserve Vite assets and provide correct deep-link meta
   for (const route of routeDefinitions)
     assert.ok(sitemap.includes(`<loc>${route.canonical}</loc>`));
   assert.ok(!sitemap.includes('/404.html'));
+  assert.ok(!sitemap.includes('/projects/scar-os/'));
 
   // Running the post-build step twice must not duplicate metadata or change paths.
   const projectsBefore = await readFile(
