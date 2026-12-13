@@ -1,218 +1,495 @@
-import { useState, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Icon } from '@iconify/react'
+import Glyph from './Glyph';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useContactDraft } from '../context/ContactDraftContext';
+import {
+  CONTACT_EMAIL,
+  CONTACT_TEMPLATES,
+  applyContactContent,
+  buildContactMailto,
+  formatContactClipboard,
+  hasPersonalizedDraft,
+  prepareProjectContactRequest,
+  validateContact,
+} from '../lib/contact';
 
-const WHATSAPP_NUMBER = '923258313573'
-const WHATSAPP_MESSAGE = "Hi Kamran, I found your portfolio and would like to discuss a project."
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+function MailIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
 
-const INFO = [
-  { icon: 'lucide:mail',    label: 'EMAIL',    value: 'kamrannizamani35@gmail.com', href: 'mailto:kamrannizamani35@gmail.com' },
-  { icon: 'lucide:phone',   label: 'PHONE',    value: '+92 325 8313573',            href: 'tel:+923258313573'                 },
-  { icon: 'lucide:map-pin', label: 'LOCATION', value: 'Sukkur, Pakistan',           href: null                               },
-]
+function CopyIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="8" y="8" width="12" height="12" rx="2" />
+      <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+    </svg>
+  );
+}
 
-const SOCIALS = [
-  { icon: 'lucide:github',        href: 'https://github.com/kamran-nizamani',      label: 'GitHub'   },
-  { icon: 'mdi:linkedin',         href: 'https://linkedin.com/in/kamran-nizamani', label: 'LinkedIn' },
-  { icon: 'lucide:globe',         href: 'https://kamrandev.me',                    label: 'Website'  },
-  { icon: 'lucide:mail',          href: 'mailto:kamrannizamani35@gmail.com',        label: 'Email'    },
-  { icon: 'logos:whatsapp-icon',  href: WHATSAPP_URL,                              label: 'WhatsApp' },
-]
+export default function Contact({ projectRequest, headingLevel = 'h2' } = {}) {
+  const {
+    draft,
+    setDraft,
+    activeTemplate,
+    setActiveTemplate,
+    baseline,
+    setBaseline,
+    activeProject,
+    setActiveProject,
+    pendingTemplate,
+    setPendingTemplate,
+    handledProjectRequestRef,
+  } = useContactDraft();
+  const Heading = /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2';
+  const [errors, setErrors] = useState({});
+  const [feedback, setFeedback] = useState(null);
+  const [copying, setCopying] = useState(false);
+  const [focusIntent, setFocusIntent] = useState(null);
+  const fieldsRef = useRef({});
+  const templateButtonsRef = useRef({});
+  const confirmRef = useRef(null);
+  const projectContextRef = useRef(null);
+  const pending = pendingTemplate?.template;
+  const projectRequestId = projectRequest?.requestId;
+  const requestedProjectId = projectRequest?.projectId;
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
-})
+  const applyTemplate = useCallback((template, { scroll = false } = {}) => {
+    // Read the latest draft here: identity fields may change while a replacement
+    // choice is open. The pending template contains no visitor identity.
+    setDraft((previous) => applyContactContent(previous, template));
+    setBaseline({ subject: template.subject, message: template.message });
+    setActiveTemplate(template.id);
+    setActiveProject(template.project ?? null);
+    setPendingTemplate(null);
+    setErrors((previous) => ({
+      ...previous,
+      subject: undefined,
+      message: undefined,
+    }));
+    setFeedback({
+      kind: 'info',
+      text: template.project
+        ? `Collaboration draft prepared for ${template.project.name}. Review the subject and message before opening your email app.`
+        : 'Template added. Edit the subject and message to make them your own.',
+    });
+    setFocusIntent({
+      target: scroll && template.project ? 'project' : 'subject',
+      scroll,
+    });
+  }, [
+    setDraft,
+    setBaseline,
+    setActiveTemplate,
+    setActiveProject,
+    setPendingTemplate,
+  ]);
 
-export default function Contact() {
-  const [status, setStatus] = useState(null) // 'sent' | null
-  const formRef = useRef(null)
+  useEffect(() => {
+    const request = prepareProjectContactRequest(
+      draft,
+      baseline,
+      { requestId: projectRequestId, projectId: requestedProjectId },
+      handledProjectRequestRef.current,
+    );
+    if (!request) return;
+    handledProjectRequestRef.current = request.requestId;
 
-  const handleSubmit = e => {
-    e.preventDefault()
-    const form = formRef.current
-    const name = form.name.value
-    const email = form.email.value
-    const subject = form.subject.value
-    const message = form.message.value
+    if (request.requiresConfirmation) {
+      setPendingTemplate({ template: request.template, source: 'project' });
+      setFeedback(null);
+      setFocusIntent({ target: 'confirmation', scroll: true });
+    } else {
+      applyTemplate(request.template, { scroll: true });
+    }
+  }, [
+    projectRequestId,
+    requestedProjectId,
+    draft,
+    baseline,
+    applyTemplate,
+    handledProjectRequestRef,
+    setPendingTemplate,
+  ]);
 
-    const body = `${message}\n\n— ${name} (${email})`
-    const mailtoUrl = `mailto:kamrannizamani35@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    window.location.href = mailtoUrl
+  useEffect(() => {
+    if (!focusIntent) return;
+    // Wait for a newly rendered context/confirmation before moving focus. This
+    // also lets a project dialog close before handing focus to contact.
+    const frame = window.requestAnimationFrame(() => {
+      const target =
+        focusIntent.target === 'confirmation'
+          ? confirmRef.current
+          : focusIntent.target === 'project'
+            ? projectContextRef.current
+            : focusIntent.target === 'template'
+              ? templateButtonsRef.current[focusIntent.templateId]
+              : fieldsRef.current.subject;
+      if (!target) return;
+      target.focus({ preventScroll: focusIntent.scroll });
+      if (focusIntent.scroll) {
+        const reducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        ).matches;
+        target.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'center',
+        });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [focusIntent]);
 
-    setStatus('sent')
-    form.reset()
-    setTimeout(() => setStatus(null), 4500)
+  function updateField(event) {
+    const { name, value } = event.target;
+    const nextDraft = { ...draft, [name]: value };
+    setDraft(nextDraft);
+    setFeedback(null);
+    if (errors[name]) {
+      const nextError = validateContact(nextDraft)[name];
+      setErrors((previous) => ({ ...previous, [name]: nextError }));
+    }
+  }
+
+  function chooseTemplate(id) {
+    const template = CONTACT_TEMPLATES.find((item) => item.id === id);
+    if (!template) return;
+    if (hasPersonalizedDraft(draft, baseline)) {
+      setPendingTemplate({ template, source: 'template' });
+      setFeedback(null);
+      setFocusIntent({ target: 'confirmation', scroll: false });
+      return;
+    }
+    applyTemplate(template);
+  }
+
+  function keepDraft() {
+    const selection = pendingTemplate;
+    setPendingTemplate(null);
+    setFeedback({
+      kind: 'info',
+      text:
+        selection?.source === 'project'
+          ? `Kept your draft. The suggested ${selection.template.project.name} draft was not applied.`
+          : 'Kept your subject and message unchanged.',
+    });
+    setFocusIntent(
+      selection?.source === 'template'
+        ? {
+            target: 'template',
+            templateId: selection.template.id,
+            scroll: false,
+          }
+        : { target: 'subject', scroll: false },
+    );
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const nextErrors = validateContact(draft);
+    setErrors(nextErrors);
+    const firstInvalid = Object.keys(nextErrors)[0];
+
+    if (firstInvalid) {
+      setFeedback({
+        kind: 'error',
+        text: 'Please check the highlighted fields before opening your email draft.',
+      });
+      fieldsRef.current[firstInvalid]?.focus();
+      return;
+    }
+
+    try {
+      window.location.href = buildContactMailto(draft);
+      setFeedback({
+        kind: 'info',
+        text: 'Review and send the draft in your email app. If no app opened, use Copy message and paste it into your email service.',
+      });
+    } catch {
+      setFeedback({
+        kind: 'error',
+        text: 'Your email app could not be opened. Use Copy message to keep going; your draft is still here.',
+      });
+    }
+  }
+
+  async function copyMessage() {
+    if (!draft.message.trim()) {
+      setErrors((previous) => ({
+        ...previous,
+        message: 'Write a short message about what you have in mind.',
+      }));
+      fieldsRef.current.message?.focus();
+      return;
+    }
+
+    setCopying(true);
+    try {
+      if (!navigator.clipboard?.writeText)
+        throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(formatContactClipboard(draft));
+      setFeedback({
+        kind: 'success',
+        text: 'Copied the email address, subject, and message. Paste them into your email app when you are ready.',
+      });
+    } catch {
+      setFeedback({
+        kind: 'error',
+        text: 'Clipboard access is unavailable. Select and copy the text from the fields manually; your draft is still here.',
+      });
+    } finally {
+      setCopying(false);
+    }
+  }
+
+  function fieldProps(name) {
+    return {
+      id: `contact-${name}`,
+      name,
+      value: draft[name],
+      onChange: updateField,
+      ref: (element) => {
+        fieldsRef.current[name] = element;
+      },
+      required: true,
+      'aria-invalid': errors[name] ? true : undefined,
+      'aria-describedby': errors[name] ? `contact-${name}-error` : undefined,
+    };
+  }
+
+  function fieldError(name) {
+    return errors[name] ? (
+      <p id={`contact-${name}-error`} className="field-error">
+        {errors[name]}
+      </p>
+    ) : null;
   }
 
   return (
-    <section id="contact" className="relative py-16 md:py-24 lg:py-32 px-6" aria-label="Contact section">
-      <div className="max-w-5xl mx-auto">
-
-        {/* Header */}
-        <div className="text-center mb-16">
-          <motion.p {...fadeUp(0)} className="section-label mb-4">&lt;contact&gt;</motion.p>
-          <motion.h2 {...fadeUp(0.08)} className="text-3xl md:text-5xl font-semibold tracking-tight">
-            Let's <span className="text-gradient">Connect</span>
-          </motion.h2>
-          <motion.p {...fadeUp(0.14)} className="text-slate-500 font-light mt-4 max-w-xl mx-auto text-[15px]">
-            Have a project, collaboration, or research opportunity? I'd love to hear from you.
-          </motion.p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 md:gap-10">
-
-          {/* Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-2 space-y-4"
-          >
-            {/* WhatsApp CTA */}
-            <motion.a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ y: -3, boxShadow: '0 12px 32px rgba(34,197,94,0.22)' }}
-              whileTap={{ scale: 0.98 }}
-              className="flex items-center gap-4 rounded-xl p-5"
-              style={{
-                background: 'linear-gradient(135deg, rgba(34,197,94,0.12), rgba(15,23,42,0.5))',
-                border: '1px solid rgba(34,197,94,0.25)',
-              }}
-              aria-label="Chat on WhatsApp"
-            >
-              <div
-                className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ background: 'rgba(34,197,94,0.15)' }}
+    <section
+      id="contact"
+      className="contact-section section"
+      aria-labelledby="contact-heading"
+    >
+      <div className="shell">
+        <div className="contact-grid">
+          <div className="contact-copy">
+            <p className="section-kicker">Contact</p>
+            <Heading id="contact-heading" className="section-heading">
+              Let’s build something useful.
+            </Heading>
+            <p>
+              Have an internship, a project, or an idea worth exploring? Tell me
+              what you’re working on.
+            </p>
+            <a href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL} <MailIcon />
+            </a>
+            <p className="form-note">
+              Sukkur, Pakistan · Open to remote opportunities
+            </p>
+            <div className="form-actions">
+              <a
+                className="button button-quiet"
+                href="https://github.com/kamran-nizamani"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <Icon icon="logos:whatsapp-icon" className="text-2xl" aria-hidden="true" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-mono text-[10px] text-green-400 tracking-widest mb-0.5">CHAT NOW</p>
-                <p className="text-sm text-white font-medium">Message me on WhatsApp</p>
-              </div>
-              <Icon icon="lucide:arrow-up-right" className="text-green-400 text-lg flex-shrink-0" aria-hidden="true" />
-            </motion.a>
+                GitHub <Glyph name="github" size={18} />
+              </a>
+            </div>
+          </div>
 
-            {INFO.map(({ icon, label, value, href }) => {
-              const Wrapper = href ? 'a' : 'div'
-              return (
-                <motion.div key={label} whileHover={{ x: 4 }}>
-                  <Wrapper
-                    {...(href ? { href, target: label === 'EMAIL' ? '_blank' : undefined, rel: 'noopener noreferrer' } : {})}
-                    className="glass rounded-xl p-5 block transition-colors hover:border-brand/20"
-                    style={{ border: '1px solid rgba(148,163,184,0.08)' }}
-                    aria-label={`${label}: ${value}`}
-                  >
-                    <Icon icon={icon} className="text-brand text-xl mb-3" aria-hidden="true" />
-                    <p className="font-mono text-[10px] text-slate-500 tracking-widest mb-1">{label}</p>
-                    <p className="text-sm text-white break-words">{value}</p>
-                  </Wrapper>
-                </motion.div>
-              )
-            })}
+          <div className="contact-panel">
+            <fieldset className="contact-templates">
+              <legend>What would you like to talk about?</legend>
+              {CONTACT_TEMPLATES.map((template) => (
+                <button
+                  key={template.id}
+                  ref={(element) => {
+                    templateButtonsRef.current[template.id] = element;
+                  }}
+                  type="button"
+                  className={`template-button${activeTemplate === template.id ? ' is-active' : ''}`}
+                  aria-pressed={activeTemplate === template.id}
+                  onClick={() => chooseTemplate(template.id)}
+                >
+                  {template.label}
+                </button>
+              ))}
+            </fieldset>
 
-            {/* Socials */}
-            <div className="flex gap-2.5 pt-2">
-              {SOCIALS.map(({ icon, href, label }) => (
-                <motion.a
-                  key={label}
-                  href={href}
+            {activeProject && (
+              <p
+                id="contact-project-context"
+                ref={projectContextRef}
+                tabIndex={-1}
+                className="contact-project-context form-status"
+                data-state="info"
+              >
+                <span>
+                  Discussing <strong>{activeProject.name}</strong>
+                </span>
+                <a
+                  href={activeProject.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.12, boxShadow: '0 0 18px rgba(6,182,212,0.3)' }}
-                  whileTap={{ scale: 0.9 }}
-                  className="w-11 h-11 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-brand transition-colors"
-                  aria-label={label}
                 >
-                  <Icon icon={icon} className="text-lg" aria-hidden="true" />
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
+                  View source <Glyph name="github" size={15} />
+                </a>
+              </p>
+            )}
 
-          {/* Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-3"
-          >
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" aria-label="Contact form" noValidate>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="name" className="font-mono text-xs text-slate-500 tracking-widest block mb-2">NAME</label>
-                  <input
-                    id="name" name="name" type="text" required placeholder="Your name"
-                    className="w-full rounded-xl px-4 py-3.5 text-sm transition-colors"
-                    aria-required="true"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="font-mono text-xs text-slate-500 tracking-widest block mb-2">EMAIL</label>
-                  <input
-                    id="email" name="email" type="email" required placeholder="your@email.com"
-                    className="w-full rounded-xl px-4 py-3.5 text-sm transition-colors"
-                    aria-required="true"
-                  />
-                </div>
-              </div>
-              <div>
-                <label htmlFor="subject" className="font-mono text-xs text-slate-500 tracking-widest block mb-2">SUBJECT</label>
-                <input
-                  id="subject" name="subject" type="text" required placeholder="Project / Research / Opportunity"
-                  className="w-full rounded-xl px-4 py-3.5 text-sm transition-colors"
-                  aria-required="true"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="font-mono text-xs text-slate-500 tracking-widest block mb-2">MESSAGE</label>
-                <textarea
-                  id="message" name="message" rows={5} required placeholder="Tell me about your idea..."
-                  className="w-full rounded-xl px-4 py-3.5 text-sm resize-none transition-colors"
-                  aria-required="true"
-                />
-              </div>
-
-              <motion.button
-                type="submit"
-                whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(6,182,212,0.35)' }}
-                whileTap={{ scale: 0.97 }}
-                className="btn-primary w-full sm:w-auto"
-                aria-label="Send message"
+            {pending && (
+              <div
+                className="form-status"
+                role="group"
+                aria-labelledby="template-confirm-title"
               >
-                Send Message <Icon icon="lucide:send" className="text-sm" aria-hidden="true" />
-              </motion.button>
-            </form>
+                <p id="template-confirm-title">
+                  {pending.project ? (
+                    <>
+                      Apply a collaboration draft about{' '}
+                      <a
+                        href={pending.project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {pending.project.name}
+                      </a>
+                      ? This replaces your subject and message. Your name and
+                      email will stay.
+                    </>
+                  ) : (
+                    <>
+                      Replace your subject and message with the{' '}
+                      {pending.label.toLowerCase()} template? Your name and
+                      email will stay.
+                    </>
+                  )}
+                </p>
+                <div className="form-actions">
+                  <button
+                    ref={confirmRef}
+                    type="button"
+                    className="button button-secondary"
+                    aria-describedby="template-confirm-title"
+                    onClick={() => applyTemplate(pending)}
+                  >
+                    {pending.project ? 'Apply project draft' : 'Apply template'}
+                  </button>
+                  <button
+                    type="button"
+                    className="button button-quiet"
+                    onClick={keepDraft}
+                  >
+                    Keep my draft
+                  </button>
+                </div>
+              </div>
+            )}
 
-            {/* Toast */}
-            <AnimatePresence>
-              {status === 'sent' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 12 }}
-                  className="mt-5 glass rounded-xl px-5 py-4 flex items-center gap-3"
-                  role="status"
-                  aria-live="polite"
+            <form
+              className="contact-form"
+              aria-label="Prepare an email to Kamran"
+              aria-describedby="contact-email-note"
+              onSubmit={handleSubmit}
+              noValidate
+            >
+              <div className="form-grid">
+                <div className="field">
+                  <label htmlFor="contact-name">Your name</label>
+                  <input
+                    {...fieldProps('name')}
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Alex Morgan"
+                  />
+                  {fieldError('name')}
+                </div>
+                <div className="field">
+                  <label htmlFor="contact-email">Your email</label>
+                  <input
+                    {...fieldProps('email')}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    placeholder="alex@company.com"
+                  />
+                  {fieldError('email')}
+                </div>
+              </div>
+              <div className="field">
+                <label htmlFor="contact-subject">Subject</label>
+                <input
+                  {...fieldProps('subject')}
+                  type="text"
+                  placeholder="A little context for your message"
+                />
+                {fieldError('subject')}
+              </div>
+              <div className="field">
+                <label htmlFor="contact-message">Your message</label>
+                <textarea
+                  {...fieldProps('message')}
+                  rows={7}
+                  placeholder="The idea, the timing, and how I can help…"
+                />
+                {fieldError('message')}
+              </div>
+              <p id="contact-email-note" className="form-note">
+                This opens a draft in your email app. You review and send it
+                there. Your text stays here if you need to copy it.
+              </p>
+              <div className="form-actions">
+                <button type="submit" className="button button-primary">
+                  Open email draft <MailIcon />
+                </button>
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  onClick={copyMessage}
+                  disabled={copying}
                 >
-                  <Icon icon="lucide:check-circle" className="text-green-400 text-xl flex-shrink-0" aria-hidden="true" />
-                  <span className="text-sm text-slate-300">Opening your email client to send this — I'll get back to you soon, InshaAllah.</span>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
+                  <CopyIcon /> {copying ? 'Copying…' : 'Copy message'}
+                </button>
+              </div>
+              <div
+                className="form-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                data-state={feedback?.kind}
+              >
+                {feedback && <p>{feedback.text}</p>}
+              </div>
+            </form>
+          </div>
         </div>
-
-        <motion.p {...fadeUp(0.4)} className="section-label text-center mt-16">&lt;/contact&gt;</motion.p>
       </div>
     </section>
-  )
+  );
 }

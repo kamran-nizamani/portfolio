@@ -1,53 +1,46 @@
-import { motion } from 'framer-motion'
-import { Icon } from '@iconify/react'
+import { Link } from 'react-router-dom';
+import Glyph from './Glyph';
 
 export default function Footer() {
   return (
-    <footer
-      className="py-10 px-6"
-      style={{ borderTop: '1px solid rgba(148,163,184,0.07)' }}
-      role="contentinfo"
-    >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-
-        <div className="flex items-center gap-3">
-          <div
-            className="w-8 h-8 rounded-lg bg-brand flex items-center justify-center font-mono font-bold text-xs text-white"
-            style={{ boxShadow: '0 0 12px rgba(6,182,212,0.35)' }}
-            aria-hidden="true"
-          >
-            K
-          </div>
-          <span className="font-mono text-xs text-slate-500">
-            Designed & Built by{' '}
-            <span className="text-slate-400">Kamran Khan</span> © 2026
+    <footer className="site-footer">
+      <div className="shell footer-grid">
+        <Link className="brand" to="/" aria-label="Kamran Khan, home">
+          <span className="brand-mark" aria-hidden="true">
+            k<span>.</span>
           </span>
+          <span>
+            kamran<span className="brand-domain">.dev</span>
+          </span>
+        </Link>
+        <p>Thoughtfully built. Always learning.</p>
+        <div className="footer-links">
+          <a
+            href="https://github.com/kamran-nizamani"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Glyph name="github" size={17} /> GitHub
+          </a>
+          <a href="mailto:kamrannizamani35@gmail.com">
+            <Glyph name="mail" size={17} /> Email
+          </a>
         </div>
-
-        <div className="flex items-center gap-4">
-          {[
-            { icon: 'lucide:github', href: 'https://github.com/kamran-nizamani',       label: 'GitHub'   },
-            { icon: 'mdi:linkedin',  href: 'https://linkedin.com/in/kamran-nizamani',  label: 'LinkedIn' },
-            { icon: 'lucide:globe',  href: 'https://kamrandev.me',                     label: 'Website'  },
-          ].map(({ icon, href, label }) => (
-            <motion.a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.15, color: '#06B6D4' }}
-              className="text-slate-600 hover:text-brand transition-colors"
-              aria-label={label}
-            >
-              <Icon icon={icon} className="text-lg" aria-hidden="true" />
-            </motion.a>
-          ))}
-        </div>
-
-        <p className="font-mono text-[10px] text-slate-700 tracking-widest hidden md:block" aria-hidden="true">
-          &lt;/body&gt; &lt;/html&gt;
-        </p>
+      </div>
+      <nav className="shell footer-page-links" aria-label="Footer navigation">
+        <Link to="/">Home</Link>
+        <Link to="/projects">Projects</Link>
+        <Link to="/skills">Skills</Link>
+        <Link to="/open-source">Open source</Link>
+        <Link to="/about">About</Link>
+        <Link to="/learning">Learning</Link>
+        <Link to="/contact">Contact</Link>
+      </nav>
+      <div className="shell footer-bottom">
+        <span>© {new Date().getFullYear()} Kamran Khan</span>
+        <span>Full-stack development · AI engineering · Open source</span>
+        <a href="#page-top">Back to top</a>
       </div>
     </footer>
-  )
+  );
 }

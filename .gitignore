@@ -49,5 +49,8 @@ Desktop.ini
 # ── Testing ───────────────────────────────────────────────────────────────────
 coverage/
 
+# Local responsive inspection harness
+/__preview/
+
 # ── Claude Code session files ─────────────────────────────────────────────────
 .claude/

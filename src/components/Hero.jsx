@@ -1,303 +1,143 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion'
-import { Icon } from '@iconify/react'
-import { useTypewriter } from '../hooks/useTypewriter'
-import { useIsMobile } from '../hooks/useIsMobile'
-import ProfileCanvas from './ProfileCanvas'
-
-function scrollTo(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-/* ─── Profile Image (cut-out portrait) ────────────────────────────────────────── */
-function ProfileImage({ ready = true }) {
-  const wrapRef  = useRef(null)
-  const reduce   = useReducedMotion()
-  const [imgOk, setImgOk]   = useState(true)
-  const [ready3d, setReady3d]   = useState(false)   // 3D canvas has drawn its first frame
-  const [failed3d, setFailed3d] = useState(false)   // WebGL unavailable / failed -> plain <img>
-
-  // Tilt lives in spring-smoothed motion values: no React re-render per pointer move.
-  const rawX = useMotionValue(0)
-  const rawY = useMotionValue(0)
-  const rotateX = useSpring(rawX, { stiffness: 280, damping: 22 })
-  const rotateY = useSpring(rawY, { stiffness: 280, damping: 22 })
-
-  // Pointer events cover mouse, pen and touch (finger drag over the photo).
-  const onPointerMove = useCallback((e) => {
-    if (reduce || !wrapRef.current) return
-    const r  = wrapRef.current.getBoundingClientRect()
-    const cx = r.left + r.width  / 2
-    const cy = r.top  + r.height / 2
-    const clamp = (v) => Math.max(-1, Math.min(1, v))
-    rawX.set(-clamp((e.clientY - cy) / (r.height / 2)) * 9)   // tilt up/down
-    rawY.set( clamp((e.clientX - cx) / (r.width  / 2)) * 9)   // tilt left/right
-  }, [reduce, rawX, rawY])
-
-  const onPointerLeave = useCallback(() => { rawX.set(0); rawY.set(0) }, [rawX, rawY])
-
+import { useEffect, useRef, useState } from 'react';
+import { useMotionPreference } from '../hooks/useMotionPreference';
+import Glyph from './Glyph';
+import { Link } from 'react-router-dom';
+export default function Hero() {
+  const canvasRef = useRef(null);
+  const reduceMotion = useMotionPreference();
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (reduceMotion || paused) return;
+    const canvas = canvasRef.current;
+    let cancelled = false,
+      dispose = () => {};
+    const start = () => {
+      import('./hero3d')
+        .then(({ createHeroScene }) => {
+          if (cancelled || !canvas) return;
+          try {
+            dispose = createHeroScene(canvas);
+          } catch {
+            canvas.style.display = 'none';
+          }
+        })
+        .catch(() => {
+          if (canvas) canvas.style.display = 'none';
+        });
+    };
+    const timer = window.setTimeout(start, 300);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      dispose();
+    };
+  }, [reduceMotion, paused]);
   return (
-    /* Outer wrapper — float animation (off for reduced-motion users) */
-    <motion.div
-      animate={reduce ? undefined : { y: [0, -12, 0] }}
-      transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
-      /* portrait cut-out, sized responsively (2:3 like the photo) */
-      className="relative aspect-[2/3] h-[min(330px,50vh)] sm:h-[min(375px,50vh)] md:h-[min(435px,50vh)] lg:h-[480px] xl:h-[525px]"
-      style={{ perspective: '900px' }}
-    >
-      {/* Soft ambient glow behind the cut-out (no ring, no circle) */}
-      <div
-        className="absolute inset-x-[8%] top-[12%] bottom-[6%] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(6,182,212,0.28) 0%, rgba(129,140,248,0.12) 45%, transparent 72%)', filter: 'blur(28px)' }}
-        aria-hidden="true"
-      />
-
-      {/* Inner wrapper — mouse tilt */}
-      <motion.div
-        ref={wrapRef}
-        onPointerMove={onPointerMove}
-        onPointerLeave={onPointerLeave}
-        onPointerCancel={onPointerLeave}
-        onPointerUp={onPointerLeave}
-        whileHover={reduce ? undefined : { scale: 1.02 }}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d', width: '100%', height: '100%', position: 'relative' }}
-      >
-        <div className="absolute inset-0" style={{ filter: 'drop-shadow(0 18px 28px rgba(0,0,0,0.45))' }}>
-          {/* Plain photo: the base layer, and the fallback if 3D can't run. Fades out at the bottom. */}
-          {imgOk && (
-            <img
-              src="/profile.png"
-              alt="Kamran Khan — AI & Full-Stack Developer"
-              loading="eager"
-              decoding="async"
-              className="w-full h-full object-contain"
-              style={{
-                objectPosition: 'top center',
-                visibility: ready3d ? 'hidden' : 'visible',
-                WebkitMaskImage: 'linear-gradient(to bottom, #000 68%, transparent 94%)',
-                maskImage: 'linear-gradient(to bottom, #000 68%, transparent 94%)',
-              }}
-              onError={() => setImgOk(false)}
-            />
-          )}
-
-          {/* 3D depth-parallax version of the same photo; eyes follow the pointer. Skipped for reduced motion. */}
-          {ready && imgOk && !reduce && !failed3d && (
-            <ProfileCanvas onReady={() => setReady3d(true)} onFail={() => { setFailed3d(true); setReady3d(false) }} />
-          )}
-
-          {/* Fallback monogram if the photo itself fails to load */}
-          {!imgOk && (
-            <div className="w-full h-full flex items-center justify-center">
-              <span
-                className="font-display font-bold text-brand leading-none select-none"
-                style={{ fontSize: 'clamp(4rem, 14vw, 8rem)', textShadow: '0 0 40px rgba(0,229,255,0.5)' }}
-              >
-                KK
+    <section className="hero-section" id="hero" aria-labelledby="hero-title">
+      <div className="shell hero-grid">
+        <div className="hero-copy">
+          <div className="availability">
+            <span aria-hidden="true" />
+            Open to internships &amp; collaborations
+          </div>
+          <h1 id="hero-title">
+            Building Useful{' '}
+            <span className="accent-text">
+              <span className="keep-together">AI-Powered</span> Products
+            </span>{' '}
+            &amp; Developer Tools.
+          </h1>
+          <p className="hero-intro">
+            I’m <strong>Kamran Khan</strong>, a Computer Science student and
+            Full-Stack Developer interested in AI engineering, developer tools,
+            and practical software systems.
+          </p>
+          <div className="hero-actions">
+            <Link className="button button-primary" to="/projects">
+              <Glyph name="grid" size={18} /> View Projects
+            </Link>
+            <a
+              className="button button-secondary"
+              href="https://github.com/kamran-nizamani"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Glyph name="github" size={18} /> GitHub
+            </a>
+            <Link className="text-link" to="/contact">
+              Contact Me
+            </Link>
+          </div>
+          <div className="hero-foundation">
+            <span className="eyebrow-muted">FROM IDEA TO IMPLEMENTATION</span>
+            <span>
+              Python <i /> TypeScript <i /> React <i /> Node.js
+            </span>
+          </div>
+        </div>
+        <div className="hero-portrait">
+          <div className="portrait-orbit" aria-hidden="true">
+            <div className="orbit-static orbit-one" />
+            <div className="orbit-static orbit-two" />
+            {!reduceMotion && !paused && <canvas ref={canvasRef} />}
+          </div>
+          <div className="portrait-grid" aria-hidden="true" />
+          <div className="portrait-topline">
+            <span className="eyebrow-muted">ENGINEER. LEARNER. BUILDER.</span>
+            <span className="portrait-cross" aria-hidden="true">
+              +
+            </span>
+          </div>
+          <img
+            className="portrait-photo"
+            src="/profile.png"
+            alt="Kamran Khan"
+            width="640"
+            height="960"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div className="portrait-caption">
+            <div>
+              <strong>Kamran Khan</strong>
+              <span>
+                <Glyph name="pin" size={14} /> Sukkur, Pakistan
               </span>
             </div>
+            <span className="portrait-monogram" aria-hidden="true">
+              KK
+            </span>
+          </div>
+          {!reduceMotion && (
+            <button
+              className="motion-toggle"
+              type="button"
+              onClick={() => setPaused((value) => !value)}
+              aria-label={
+                paused
+                  ? 'Enable background animation'
+                  : 'Pause background animation'
+              }
+              title={
+                paused
+                  ? 'Enable background animation'
+                  : 'Pause background animation'
+              }
+            >
+              <Glyph name={paused ? 'play' : 'pause'} size={14} />
+            </button>
           )}
         </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-/* ─── Hero Section ──────────────────────────────────────────────────── */
-export default function Hero({ ready = true }) {
-  const canvasRef = useRef(null)
-  const typed     = useTypewriter()
-  const isMobile  = useIsMobile()
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    // The WebGL particle scene is skipped on mobile: Android Chrome has
-    // well-known GPU compositing bugs that corrupt an alpha-blended canvas
-    // layered under blurred/transformed content, showing up as static-like
-    // banding. three.js is also dynamically imported so mobile never
-    // downloads/parses its ~117KB gzipped bundle, keeping Lighthouse high.
-    // Wait for the loader to finish: no point rendering a 3D scene nobody can see (it competed with the loader).
-    if (!canvas || isMobile || !ready) return
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    let cancelled = false
-    let cleanup = () => {}
-
-    // Scene lives in hero3d.js (lazy chunk, tree-shaken three.js, adaptive quality).
-    import('./hero3d').then(({ createHeroScene }) => {
-      if (cancelled) return
-      cleanup = createHeroScene(canvas, { reduceMotion })
-    })
-
-    return () => {
-      cancelled = true
-      cleanup()
-    }
-  }, [isMobile, ready])
-
-  return (
-    <section
-      id="hero"
-      className="relative lg:min-h-screen flex items-center overflow-hidden scanline"
-      aria-label="Hero section"
-    >
-      {/* Three.js canvas */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full z-0" aria-hidden="true" />
-
-      {/* Background overlays */}
-      <div className="absolute inset-0 z-[1]"
-        style={{ background: 'linear-gradient(120deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.55) 55%, rgba(15,23,42,0.3) 100%)' }} />
-      <div className="absolute bottom-0 left-0 w-full h-48 z-[1]"
-        style={{ background: 'linear-gradient(to top, #0f172a, transparent)' }} />
-      <div className="absolute inset-0 z-[1]" style={{ background: 'rgba(15,23,42,0.35)' }} />
-
-      {/* ── Two-column content ── */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-28 pb-24 lg:py-0">
-        {/*
-          DOM order: [text-col, image-col]
-          Mobile  (`flex-col-reverse`): image renders on TOP, text below  ✓
-          Desktop (`lg:flex-row`):      text on LEFT, image on RIGHT       ✓
-        */}
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-8">
-
-          {/* ── Left: text content ── */}
-          <div className="flex-1 text-center lg:text-left max-w-xl mx-auto lg:mx-0">
-
-            {/* Status badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15, duration: 0.6, ease: [0.16,1,0.3,1] }}
-              className="mb-7 inline-flex items-center gap-2 glass rounded-full px-5 py-2.5"
-            >
-              <span className="relative w-2 h-2 rounded-full bg-green-500 pulse-dot" aria-hidden="true" />
-              <span className="font-mono text-[10px] sm:text-xs text-slate-400 tracking-wider">OPEN TO OPPORTUNITIES</span>
-            </motion.div>
-
-            {/* Availability badges */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6, ease: [0.16,1,0.3,1] }}
-              className="mb-7 flex flex-wrap justify-center lg:justify-start gap-2 -mt-3"
-            >
-              {['Internships', 'Freelance Projects', 'Remote-Ready'].map(label => (
-                <span
-                  key={label}
-                  className="glass rounded-full px-3.5 py-1.5 font-mono text-[10px] sm:text-[11px] text-slate-400 tracking-wide"
-                >
-                  {label}
-                </span>
-              ))}
-            </motion.div>
-
-            {/* Greeting + Name */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.7, ease: [0.16,1,0.3,1] }}
-            >
-              <p className="text-slate-400 font-light text-xl md:text-2xl mb-3 tracking-wide">Hello, I'm</p>
-              <h1
-                className="glitch text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold tracking-tight leading-none glow-cyan"
-                data-text="KAMRAN KHAN"
-              >
-                KAMRAN KHAN
-              </h1>
-            </motion.div>
-
-            {/* Typewriter */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.45, duration: 0.5 }}
-              className="mt-5 mb-4 font-mono text-base md:text-lg text-slate-400"
-            >
-              <span className="text-brand mr-1">$</span>
-              <span className="typing-cursor">{typed}</span>
-            </motion.div>
-
-            {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.6 }}
-              className="text-slate-400 font-light leading-relaxed mb-9 text-sm md:text-base lg:text-[15px] max-w-lg mx-auto lg:mx-0"
-            >
-              AI & Data Enthusiast · Full-Stack Developer · Cybersecurity Researcher —
-              building secure, intelligent, and high-performance software from{' '}
-              <span className="text-brand font-medium">Sukkur, Pakistan</span>.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65, duration: 0.6 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3"
-            >
-              <motion.button
-                whileHover={{ scale: 1.04, boxShadow: '0 0 35px rgba(6,182,212,0.4)' }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => scrollTo('projects')}
-                className="btn-primary w-full sm:w-auto"
-                aria-label="View Projects"
-              >
-                View Projects <Icon icon="lucide:arrow-down" className="text-sm" />
-              </motion.button>
-
-              <motion.button
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => scrollTo('contact')}
-                className="btn-outline w-full sm:w-auto"
-                aria-label="Get in Touch"
-              >
-                Get in Touch
-              </motion.button>
-
-              <motion.a
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                href="/Kamran-Khan-Resume.pdf"
-                download
-                className="btn-ghost w-full sm:w-auto"
-                aria-label="Download Resume"
-              >
-                <Icon icon="lucide:download" className="text-sm" /> Resume
-              </motion.a>
-            </motion.div>
-          </div>
-
-          {/* ── Right: profile image ── */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, x: 40 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-shrink-0 flex justify-center"
-          >
-            <ProfileImage ready={ready} />
-          </motion.div>
-        </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-        aria-hidden="true"
-      >
-        <div className="w-6 h-10 rounded-full flex justify-center pt-2"
-          style={{ border: '1.5px solid rgba(148,163,184,0.18)' }}>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
-            className="w-1 h-3 rounded-full bg-brand"
-          />
-        </div>
-      </motion.div>
+      <div className="shell hero-footline">
+        <span>
+          <Glyph name="book" size={16} /> Computer Science · Sukkur IBA
+          University
+        </span>
+        <Link to="/open-source">
+          <Glyph name="merge" size={16} /> Contributing to open source
+        </Link>
+      </div>
     </section>
-  )
+  );
 }

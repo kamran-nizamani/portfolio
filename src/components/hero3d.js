@@ -1,149 +1,178 @@
-// Hero background scene (wireframe knot + icosahedron + particle field).
-// Kept in its own module so three.js is dynamically imported and tree-shaken (named imports only).
 import {
-  Scene, PerspectiveCamera, WebGLRenderer, Mesh, Points,
-  TorusKnotGeometry, IcosahedronGeometry, BufferGeometry, BufferAttribute,
-  MeshBasicMaterial, ShaderMaterial, AdditiveBlending,
-} from 'three'
-
-const FRAME_MS = 1000 / 30 // ambient motion is slow: 30fps looks identical and halves the GPU work
-
-export function createHeroScene(canvas, { reduceMotion = false } = {}) {
-  // Quality tier: weaker / smaller devices get a lighter scene.
-  const cores = navigator.hardwareConcurrency || 4
-  const mem = navigator.deviceMemory || 8
-  const lite = cores <= 4 || mem <= 4 || window.innerWidth < 1100
-
-  const dprCap = lite ? 1 : 1.5
-  let ratio = Math.min(window.devicePixelRatio || 1, dprCap)
-  const MIN_RATIO = 0.6
-
-  const scene = new Scene()
-  const camera = new PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000)
-  camera.position.z = 5
-
-  // No MSAA / depth / stencil: the scene is faint additive wireframe + points, so they cost a lot and add nothing.
+  WebGLRenderer,
+  Scene,
+  PerspectiveCamera,
+  BufferGeometry,
+  Float32BufferAttribute,
+  LineBasicMaterial,
+  LineLoop,
+  Group,
+  IcosahedronGeometry,
+  MeshBasicMaterial,
+  Mesh,
+  PointsMaterial,
+  Points,
+} from 'three';
+/** A small orbital scene constrained to the portrait panel. */
+export function createHeroScene(canvas) {
+  const parent = canvas.parentElement;
+  if (!parent) return () => {};
+  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = window.matchMedia('(max-width: 767px)').matches;
   const renderer = new WebGLRenderer({
-    canvas, alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power',
-  })
-  renderer.setPixelRatio(ratio)
-  renderer.setSize(window.innerWidth, window.innerHeight)
-
-  const torus = new Mesh(
-    new TorusKnotGeometry(1.5, 0.4, lite ? 90 : 130, lite ? 10 : 14, 2, 3),
-    new MeshBasicMaterial({ color: 0x06B6D4, wireframe: true, transparent: true, opacity: 0.09 })
-  )
-  scene.add(torus)
-
-  const ico = new Mesh(
-    new IcosahedronGeometry(0.8, 1),
-    new MeshBasicMaterial({ color: 0x818cf8, wireframe: true, transparent: true, opacity: 0.07 })
-  )
-  scene.add(ico)
-
-  const N = lite ? 500 : 900
-  const pos = new Float32Array(N * 3)
-  const col = new Float32Array(N * 3)
-  const sz = new Float32Array(N)
-  for (let i = 0; i < N; i++) {
-    const i3 = i * 3
-    const r = 3 + Math.random() * 9
-    const t = Math.random() * Math.PI * 2
-    const p = Math.acos(2 * Math.random() - 1)
-    pos[i3] = r * Math.sin(p) * Math.cos(t)
-    pos[i3 + 1] = r * Math.sin(p) * Math.sin(t)
-    pos[i3 + 2] = r * Math.cos(p)
-    if (Math.random() > 0.72) { col[i3] = 0.02; col[i3 + 1] = 0.71; col[i3 + 2] = 0.83 }
-    else { col[i3] = 0.31; col[i3 + 1] = 0.55; col[i3 + 2] = 0.97 }
-    sz[i] = Math.random() * 1.2 + 0.2
-  }
-  const geo = new BufferGeometry()
-  geo.setAttribute('position', new BufferAttribute(pos, 3))
-  geo.setAttribute('aColor', new BufferAttribute(col, 3))
-  geo.setAttribute('size', new BufferAttribute(sz, 1))
-  const mat = new ShaderMaterial({
-    vertexShader: `
-      attribute float size; attribute vec3 aColor; varying vec3 vC;
-      void main(){vC=aColor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=size*(140./-mv.z);gl_Position=projectionMatrix*mv;}
-    `,
-    fragmentShader: `
-      varying vec3 vC;
-      void main(){float d=length(gl_PointCoord-vec2(.5));if(d>.5)discard;gl_FragColor=vec4(vC,(1.-smoothstep(0.,.5,d))*.45);}
-    `,
-    transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending,
-  })
-  scene.add(new Points(geo, mat))
-
-  let mx = 0, my = 0, tx = 0, ty = 0
-  const onMove = (e) => { tx = (e.clientX / window.innerWidth - 0.5) * 2; ty = (e.clientY / window.innerHeight - 0.5) * 2 }
-  window.addEventListener('mousemove', onMove, { passive: true })
-
-  const draw = () => {
-    mx += (tx - mx) * 0.08; my += (ty - my) * 0.08
-    const t = performance.now() * 0.001
-    torus.rotation.x = t * 0.15 + my * 0.3
-    torus.rotation.y = t * 0.2 + mx * 0.3
-    torus.rotation.z = t * 0.05
-    ico.rotation.x = -t * 0.3 + my * 0.5
-    ico.rotation.y = t * 0.4 + mx * 0.5
-    renderer.render(scene, camera)
-  }
-
-  // Frame loop: 30fps cap + adaptive resolution (drops pixel ratio if frames run long).
-  let raf = 0
-  let visible = true
-  let last = 0
-  let slow = 0
-  const loop = (now) => {
-    raf = requestAnimationFrame(loop)
-    const dt = now - last
-    if (dt < FRAME_MS - 2) return
-    last = now
-    const t0 = performance.now()
-    draw()
-    const cost = performance.now() - t0
-    // CPU-side cost of a frame is a cheap proxy; also catch long gaps between frames.
-    if (cost > 12 || dt > FRAME_MS * 1.8) slow++
-    else slow = Math.max(0, slow - 1)
-    if (slow > 20 && ratio > MIN_RATIO) {
-      slow = 0
-      ratio = Math.max(MIN_RATIO, ratio * 0.8)
-      renderer.setPixelRatio(ratio)
-      renderer.setSize(window.innerWidth, window.innerHeight)
+    canvas,
+    alpha: true,
+    antialias: !compact,
+    powerPreference: 'low-power',
+  });
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.5),
+  );
+  const scene = new Scene(),
+    camera = new PerspectiveCamera(42, 1, 0.1, 30);
+  camera.position.z = 6.5;
+  const group = new Group();
+  scene.add(group);
+  const resources = [];
+  for (let ring = 0; ring < 3; ring++) {
+    const values = [];
+    for (let i = 0; i < 100; i++) {
+      const theta = (i / 100) * Math.PI * 2;
+      values.push(
+        Math.cos(theta) * (1.65 + ring * 0.2),
+        Math.sin(theta) * (1.65 + ring * 0.2),
+        0,
+      );
     }
+    const geometry = new BufferGeometry();
+    geometry.setAttribute('position', new Float32BufferAttribute(values, 3));
+    const material = new LineBasicMaterial({
+      color: ring === 1 ? 0x9eb6d0 : 0x43dce6,
+      transparent: true,
+      opacity: ring === 1 ? 0.11 : 0.26,
+    });
+    const line = new LineLoop(geometry, material);
+    line.rotation.set(0.55 + ring * 0.6, ring * 0.65, 0.35 + ring * 0.3);
+    group.add(line);
+    resources.push(geometry, material);
   }
-  const start = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop) }
-  const stop = () => { cancelAnimationFrame(raf); raf = 0 }
-
-  const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? start() : stop() })
-  io.observe(canvas)
-  const onVis = () => (document.hidden ? stop() : start())
-  document.addEventListener('visibilitychange', onVis)
-  if (reduceMotion) draw() // one static frame, no loop
-  else start()
-
-  let rz = 0
-  const onResize = () => {
-    clearTimeout(rz)
-    rz = setTimeout(() => {
-      camera.aspect = window.innerWidth / window.innerHeight
-      camera.updateProjectionMatrix()
-      renderer.setSize(window.innerWidth, window.innerHeight)
-      if (reduceMotion) draw()
-    }, 150)
+  const geometry = new IcosahedronGeometry(0.48, 0),
+    material = new MeshBasicMaterial({
+      color: 0x52dde7,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.3,
+    });
+  const core = new Mesh(geometry, material);
+  group.add(core);
+  resources.push(geometry, material);
+  const particleGeometry = new BufferGeometry(),
+    points = [],
+    count = compact ? 24 : 48;
+  for (let i = 0; i < count; i++) {
+    const angle = i * 2.399963,
+      radius = 1.6 + (i % 7) * 0.12;
+    points.push(
+      Math.cos(angle) * radius,
+      Math.sin(angle) * radius,
+      Math.sin(i) * 0.6,
+    );
   }
-  window.addEventListener('resize', onResize)
-
+  particleGeometry.setAttribute(
+    'position',
+    new Float32BufferAttribute(points, 3),
+  );
+  const particleMaterial = new PointsMaterial({
+    color: 0x7de6ed,
+    size: 0.024,
+    transparent: true,
+    opacity: 0.55,
+  });
+  group.add(new Points(particleGeometry, particleMaterial));
+  resources.push(particleGeometry, particleMaterial);
+  let frame = 0,
+    visible = true,
+    disposed = false,
+    lost = false,
+    last = 0,
+    elapsed = 0;
+  const frameMs = 1000 / (compact ? 20 : 30),
+    draw = () => renderer.render(scene, camera);
+  const stop = () => {
+    window.cancelAnimationFrame(frame);
+    frame = 0;
+    last = 0;
+  };
+  const canAnimate = () =>
+    !disposed && !lost && visible && !document.hidden && !media.matches;
+  const loop = (now) => {
+    frame = 0;
+    if (!canAnimate()) return;
+    if (!last || now - last >= frameMs) {
+      elapsed += last ? Math.min(now - last, 100) * 0.001 : 0;
+      last = now;
+      group.rotation.y = Math.sin(elapsed * 0.12) * 0.22;
+      group.rotation.z = elapsed * 0.025;
+      core.rotation.y = elapsed * 0.16;
+      core.rotation.x = elapsed * 0.08;
+      draw();
+    }
+    frame = window.requestAnimationFrame(loop);
+  };
+  const start = () => {
+    if (!frame && canAnimate()) frame = window.requestAnimationFrame(loop);
+  };
+  const update = () => {
+    stop();
+    if (media.matches && !lost) draw();
+    else start();
+  };
+  const resize = () => {
+    if (disposed || lost) return;
+    const width = Math.max(parent.clientWidth, 1),
+      height = Math.max(parent.clientHeight, 1);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+    draw();
+  };
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(parent);
+  const observer = new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    visible ? start() : stop();
+  });
+  observer.observe(canvas);
+  const contextLost = (event) => {
+    event.preventDefault();
+    lost = true;
+    stop();
+    canvas.style.opacity = '0';
+  };
+  const contextRestored = () => {
+    lost = false;
+    canvas.style.opacity = '1';
+    resize();
+    update();
+  };
+  canvas.addEventListener('webglcontextlost', contextLost);
+  canvas.addEventListener('webglcontextrestored', contextRestored);
+  document.addEventListener('visibilitychange', update);
+  media.addEventListener('change', update);
+  resize();
+  start();
   return () => {
-    stop()
-    clearTimeout(rz)
-    io.disconnect()
-    document.removeEventListener('visibilitychange', onVis)
-    window.removeEventListener('mousemove', onMove)
-    window.removeEventListener('resize', onResize)
-    torus.geometry.dispose(); torus.material.dispose()
-    ico.geometry.dispose(); ico.material.dispose()
-    geo.dispose(); mat.dispose()
-    renderer.dispose()
-  }
+    disposed = true;
+    stop();
+    observer.disconnect();
+    resizeObserver.disconnect();
+    document.removeEventListener('visibilitychange', update);
+    media.removeEventListener('change', update);
+    canvas.removeEventListener('webglcontextlost', contextLost);
+    canvas.removeEventListener('webglcontextrestored', contextRestored);
+    resources.forEach((resource) => resource.dispose());
+    scene.clear();
+    renderer.dispose();
+  };
 }

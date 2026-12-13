@@ -1,160 +1,176 @@
-import { motion } from 'framer-motion'
-import { Icon } from '@iconify/react'
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import Glyph from './Glyph';
+import { featuredProjects, moreProjects } from '../data/portfolio';
+import { skillGroups, skillEvidence } from '../data/experiences';
 
-const SKILLS = [
-  { label: 'Python / AI & ML',             level: 92, icon: 'logos:python',       color: '#06B6D4' },
-  { label: 'JavaScript / React / Next.js',  level: 90, icon: 'logos:react',         color: '#38bdf8' },
-  { label: 'NLP / Sentiment Analysis',      level: 88, icon: 'lucide:brain',        color: '#818cf8' },
-  { label: 'Node.js / MySQL / REST APIs',   level: 85, icon: 'logos:nodejs-icon',   color: '#06B6D4' },
-  { label: 'Java / C++ / DSA',              level: 80, icon: 'lucide:cpu',          color: '#38bdf8' },
-  { label: 'Cybersecurity / Ethical Hacking', level: 75, icon: 'lucide:shield',    color: '#818cf8' },
-]
+const projects = Object.fromEntries(
+  [...featuredProjects, ...moreProjects].map((project) => [
+    project.id,
+    project,
+  ]),
+);
 
-const TOOLS = [
-  { icon: 'logos:react',       label: 'React'      },
-  { icon: 'logos:nextjs-icon', label: 'Next.js'    },
-  { icon: 'logos:python',      label: 'Python'     },
-  { icon: 'logos:tensorflow',  label: 'TensorFlow' },
-  { icon: 'logos:nodejs-icon', label: 'Node.js'    },
-  { icon: 'logos:mysql',       label: 'MySQL'      },
-  { icon: 'logos:git-icon',    label: 'Git'        },
-  { icon: 'logos:linux-tux',   label: 'Linux'      },
-  { icon: 'logos:docker-icon', label: 'Docker'     },
-  { icon: 'logos:aws',         label: 'AWS'        },
-  { icon: 'logos:github-actions', label: 'GitHub Actions' },
-  { icon: 'logos:vercel-icon', label: 'Vercel'     },
-  { icon: 'logos:mongodb-icon', label: 'MongoDB'   },
-  { icon: 'logos:postgresql',  label: 'PostgreSQL' },
-]
+export default function Skills({ selectedSkill, onSelectSkill }) {
+  const buttons = useRef({});
+  const evidence = skillEvidence[selectedSkill];
 
-const CERTS = [
-  'AI for Data Analysis — Google Career Certificates',
-  'Foundations of Data Science — Google Career Certificates',
-  'Foundations of Cybersecurity — Google Cybersecurity Certificate',
-  'Play It Safe: Manage Security Risks — Google Cybersecurity Certificate',
-]
+  function clearSelection() {
+    onSelectSkill(null);
+    buttons.current[selectedSkill]?.focus();
+  }
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
-})
-
-export default function Skills() {
   return (
-    <section id="skills" className="relative py-16 md:py-24 lg:py-32 px-6 overflow-hidden" aria-label="Skills section">
-      <div className="max-w-7xl mx-auto">
-
-        {/* Header */}
-        <div className="text-center mb-16">
-          <motion.p {...fadeUp(0)} className="section-label mb-4">&lt;skills&gt;</motion.p>
-          <motion.h2 {...fadeUp(0.08)} className="text-3xl md:text-5xl font-semibold tracking-tight">
-            Tech <span className="text-gradient">Arsenal</span>
-          </motion.h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-start">
-
-          {/* Skill cards (replacing progress bars) */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-            role="list"
-            aria-label="Skill levels"
-          >
-            {SKILLS.map((s, i) => (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -4, boxShadow: `0 0 28px ${s.color}22` }}
-                className="card rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 cursor-default"
-                style={{ '--glow': s.color }}
-                role="listitem"
-                aria-label={`${s.label}: ${s.level}%`}
-              >
-                <div className="flex items-center justify-between">
-                  <Icon icon={s.icon} className="text-2xl" aria-hidden="true" />
-                  <span className="font-mono text-xs font-medium" style={{ color: s.color }}>{s.level}%</span>
-                </div>
-                <p className="font-mono text-xs text-slate-300 leading-snug">{s.label}</p>
-                {/* Mini progress bar */}
-                <div className="h-0.5 rounded-full bg-white/5 overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${s.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.2, delay: i * 0.07 + 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full rounded-full"
-                    style={{ background: `linear-gradient(to right, ${s.color}, #818cf8)` }}
-                  />
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Toolkit + Certifications */}
-          <div className="space-y-10">
-
-            {/* Tools */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <p className="font-mono text-xs text-slate-500 tracking-widest mb-4">TOOLKIT</p>
-              <div className="flex flex-wrap gap-3" role="list" aria-label="Technologies">
-                {TOOLS.map(t => (
-                  <motion.div
-                    key={t.label}
-                    whileHover={{ y: -3, boxShadow: '0 0 18px rgba(6,182,212,0.2)' }}
-                    className="glass rounded-xl px-3 py-2.5 flex items-center gap-2 cursor-default transition-all duration-300"
-                    role="listitem"
-                    aria-label={t.label}
-                  >
-                    <Icon icon={t.icon} className="text-lg" aria-hidden="true" />
-                    <span className="font-mono text-[11px] text-slate-400">{t.label}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Certs */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <p className="font-mono text-xs text-slate-500 tracking-widest mb-4">CERTIFICATIONS</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="list" aria-label="Certifications">
-                {CERTS.map((cert, i) => (
-                  <motion.div
-                    key={cert}
-                    whileHover={{ x: 4, borderColor: 'rgba(6,182,212,0.3)' }}
-                    className={`glass rounded-xl p-3.5 flex items-start gap-3 transition-all duration-300 ${
-                      i === CERTS.length - 1 ? 'sm:col-span-2' : ''
-                    }`}
-                    role="listitem"
-                  >
-                    <Icon icon="lucide:award" className="text-brand mt-0.5 flex-shrink-0 text-sm" aria-hidden="true" />
-                    <span className="text-xs text-slate-400 leading-snug">{cert}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+    <section
+      className="section skills-section"
+      id="skills"
+      aria-labelledby="skills-title"
+    >
+      <div className="shell">
+        <div className="section-heading compact">
+          <div>
+            <p className="section-kicker">THE TOOLKIT</p>
+            <h2 id="skills-title">From technology to real work.</h2>
           </div>
+          <p>
+            Select a technology to explore its implementation and my
+            contribution.
+          </p>
         </div>
-
-        <motion.p {...fadeUp(0.3)} className="section-label text-center mt-16">&lt;/skills&gt;</motion.p>
+        <div className="skills-grid interactive-skills">
+          {skillGroups.map((group) => (
+            <section
+              className="skill-group"
+              key={group.id}
+              aria-labelledby={`skills-${group.id}`}
+            >
+              <Glyph name={group.icon} size={23} />
+              <h3 id={`skills-${group.id}`}>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>
+                    <button
+                      ref={(element) => {
+                        buttons.current[item] = element;
+                      }}
+                      type="button"
+                      className="skill-choice"
+                      aria-pressed={selectedSkill === item}
+                      aria-controls="skill-evidence"
+                      onClick={() =>
+                        onSelectSkill(selectedSkill === item ? null : item)
+                      }
+                    >
+                      <span>{item}</span>
+                      <span className="skill-choice-mark" aria-hidden="true">
+                        {selectedSkill === item ? '−' : '+'}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <p className="sr-only" role="status">
+          {evidence
+            ? `${evidence.entries.length} project ${evidence.entries.length === 1 ? 'example' : 'examples'} for ${selectedSkill}.`
+            : 'Choose a technology to see project evidence.'}
+        </p>
+        <div
+          className={'skill-evidence' + (evidence ? ' is-selected' : '')}
+          id="skill-evidence"
+          aria-labelledby="skill-evidence-title"
+        >
+          {evidence ? (
+            <>
+              <div className="skill-evidence-heading">
+                <div>
+                  <p className="section-kicker">PROJECT EVIDENCE</p>
+                  <h3 id="skill-evidence-title">{selectedSkill} in practice</h3>
+                  <p>{evidence.summary}</p>
+                </div>
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={clearSelection}
+                >
+                  <Glyph name="close" size={15} /> Clear selection
+                </button>
+              </div>
+              <div
+                className={
+                  'skill-evidence-grid' +
+                  (evidence.entries.length === 1 ? ' single-example' : '')
+                }
+              >
+                {evidence.entries.map((entry) => {
+                  const project = projects[entry.projectId];
+                  return (
+                    <article className="skill-example" key={entry.projectId}>
+                      <img
+                        src={project.image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        width="1363"
+                        height="936"
+                      />
+                      <div className="skill-example-body">
+                        <p className="case-eyebrow">{project.category}</p>
+                        <h4>{project.name}</h4>
+                        <p>{entry.description}</p>
+                        <div className="skill-example-role">
+                          <span>My contribution</span>
+                          <p>{project.contribution}</p>
+                        </div>
+                        {project.notice && (
+                          <p className="skill-example-notice">
+                            {project.notice}
+                          </p>
+                        )}
+                        <div className="skill-example-actions">
+                          <Link
+                            className="button button-secondary button-small"
+                            to={`/projects/${project.id}`}
+                            aria-label={`Explore ${project.name} from ${selectedSkill}`}
+                          >
+                            <Glyph name="layers" size={16} /> View project
+                          </Link>
+                          <a
+                            className="source-link"
+                            href={entry.source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${selectedSkill} evidence: ${entry.source.label}`}
+                          >
+                            <Glyph name="code" size={15} /> View evidence
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <div className="skill-evidence-empty">
+              <span className="skill-empty-icon">
+                <Glyph name="code" size={25} />
+              </span>
+              <div>
+                <h3 id="skill-evidence-title">
+                  Pick a technology. See it in a project.
+                </h3>
+                <p>
+                  Explore the source, understand the implementation, and see the
+                  part I contributed.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
-  )
+  );
 }
