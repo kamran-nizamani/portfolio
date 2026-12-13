@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
-import HomeNetwork from '../components/HomeNetwork';
 import Glyph from '../components/Glyph';
 import HomeContributions from '../components/HomeContributions';
 import FeatureScene from '../components/FeatureScene';
@@ -56,7 +55,6 @@ export default function Home() {
   return (
     <div className="home-page">
       <Hero />
-      <HomeNetwork />
       <section className="section home-work" aria-labelledby="home-work-title">
         <div className="shell">
           <div className="section-heading compact has-feature-scene">
