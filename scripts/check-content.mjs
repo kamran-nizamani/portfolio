@@ -322,6 +322,11 @@ assert(
   !app.includes('<LoadingScreen'),
   'Do not gate portfolio content behind a loader',
 );
+assert.match(
+  app,
+  /<\/main>[\s\S]*?<Footer \/>[\s\S]*?<ScrollToTop \/>[\s\S]*?\{intro\.show && <IntroScreen onDismiss=\{intro\.dismiss\} \/>\}/,
+  'The session intro must remain an overlay after the mounted portfolio',
+);
 assert(!app.includes('<GitHubStats'), 'Avoid incomplete aggregate metrics');
 const html = await readFile(resolve(root, 'index.html'), 'utf8');
 assert(html.includes('<html lang="en">'), 'Document language is required');

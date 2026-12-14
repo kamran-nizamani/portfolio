@@ -10,11 +10,13 @@ import {
 import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import { useMotionPreference } from './hooks/useMotionPreference';
+import { useSessionIntro } from './hooks/useSessionIntro';
 import { useFeatureDepth } from './hooks/useFeatureDepth';
 import { ContactDraftProvider } from './context/ContactDraftContext';
 import RouteEffects from './components/RouteEffects';
 import Navbar from './components/Navbar';
 import AmbientGlass from './components/AmbientGlass';
+import IntroScreen from './components/IntroScreen';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import ScrollToTop from './components/ScrollToTop';
@@ -77,6 +79,7 @@ function PortfolioRoutes() {
   const navigate = useNavigate();
   const [selectedSkill, setSelectedSkill] = useState(null);
   const [motionControlTarget, setMotionControlTarget] = useState(null);
+  const intro = useSessionIntro(location, reducedMotion);
   useFeatureDepth(location.pathname);
 
   function discussProject(projectId) {
@@ -218,6 +221,7 @@ function PortfolioRoutes() {
       </main>
       <Footer />
       <ScrollToTop />
+      {intro.show && <IntroScreen onDismiss={intro.dismiss} />}
     </MotionConfig>
   );
 }
