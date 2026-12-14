@@ -57,3 +57,97 @@
   .site-header.menu-open .mobile-nav:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
   .site-header .mobile-nav > a:last-child { grid-column: auto; }
 }
+
+/* Preserve desktop composition and adapt intrinsic sizes before clipping. */
+@media screen {
+  .home-page .landing-hero__identity img {
+    width: 72px; height: 72px; aspect-ratio: 1; object-fit: cover;
+    object-position: center 24%; border-radius: 50%;
+  }
+  .home-page .landing-hero__identity > div { min-width: 0; }
+  .home-page .landing-hero__copy h1 { overflow-wrap: anywhere; }
+  main :is(h1,h2,h3,h4,p) { overflow-wrap: break-word; }
+  .home-page .landing-hero__visual .home-network__diagram { max-width: 100%; }
+  .home-network .home-network__label { min-block-size: 44px; }
+  .button, .icon-button, .text-link, .skill-choice,
+  .project-filter-options button, .workflow-tabs > button,
+  .footer-page-links a, .project-actions a { min-height: 44px; }
+  .button, .project-actions a { max-width: 100%; white-space: normal; }
+  .footer-page-links a { display: inline-flex; align-items: center; }
+  .route-screen, .page-content, .featured-copy, .more-copy,
+  .home-project-copy, .project-detail-header, .about-profile__card { min-width: 0; }
+}
+@media screen and (max-width: 1100px) {
+  .home-page .landing-hero__grid { grid-template-columns: minmax(0,1fr); }
+  .home-page .landing-hero__identity img { width: 64px; height: 64px; }
+  .home-page .landing-hero__copy h1 { font-size: clamp(2.65rem, 8.5vw, 6rem); }
+  .home-page .landing-hero__visual { width: min(100%,760px); }
+  .home-page .landing-hero__visual .home-network__layout { grid-template-columns: minmax(0,1fr); }
+}
+@media screen and (max-width: 768px) {
+  .home-page .home-project-grid, .more-grid,
+  .home-page .home-research-card, .home-page .home-destinations,
+  .about-profile .about-profile__research, .about-profile .about-profile__skills {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .home-page .home-project-card, .home-page .home-project-card:first-child {
+    display: flex; flex-direction: column; grid-column: auto;
+    min-width: 0; gap: 0;
+  }
+  .home-page .home-project-card .home-project-image,
+  .home-page .home-project-card:first-child .home-project-image { width: 100%; height: auto; aspect-ratio: 1.65; }
+  .home-page .home-project-card .home-project-copy,
+  .home-page .home-project-card:first-child .home-project-copy { padding: 22px 2px 0; }
+  .home-page .landing-hero__copy .hero-positioning,
+  .home-page .landing-hero__copy .hero-intro,
+  .home-page .landing-hero__visual .home-network__intro,
+  .page-intro-description, .about-profile .about-profile__card p,
+  .portfolio-intro .portfolio-intro__roles { font-size: 1rem; }
+  .home-page .landing-hero__identity span { font-size: 1rem; }
+  .page-view .page-intro h1, .page-view .project-detail-header h1 {
+    font-size: clamp(2rem, 5.8vw, 3.4rem);
+  }
+  .page-intro.has-feature-scene, .project-detail-header.has-feature-scene,
+  .section-heading.has-feature-scene, .home-contributions-heading.has-feature-scene {
+    padding-right: 0; padding-top: 0; min-height: 0;
+  }
+  .page-intro.has-feature-scene > .section-kicker,
+  .project-detail-header.has-feature-scene > .project-category {
+    min-height: 0; padding-right: 0;
+  }
+  .feature-scene-page, .feature-scene-detail, .feature-scene-section,
+  .feature-scene-research { display: none; }
+}
+@media screen and (max-width: 540px) {
+  .home-page .landing-hero__copy h1 { font-size: clamp(2.5rem, 11.2vw, 4.1rem); }
+  .home-page .landing-hero__visual .home-network__copy h2 { font-size: clamp(1.7rem, 6vw, 2.25rem); }
+  .home-page .landing-hero__visual .home-network__diagram,
+  .home-network .home-network__diagram { height: auto; block-size: auto; min-block-size: 0; aspect-ratio: auto; }
+  .home-network .home-network__connections, .home-network .home-network__orbit,
+  .home-network .home-network__hub, .home-network .home-network__satellite { display: none; }
+  .home-network .home-network__nodes {
+    position: static; display: grid; grid-template-columns: minmax(0,1fr); gap: 10px;
+  }
+  .home-network .home-network__node {
+    position: static; inline-size: auto; transform: none;
+  }
+  .home-network .home-network__link { inline-size: 100%; block-size: auto; min-height: 44px; }
+  .home-network .home-network__label {
+    position: static; inline-size: 100%; min-block-size: 44px;
+    transform: none; white-space: normal; font-size: 1rem;
+  }
+  .home-page .hero-actions { grid-template-columns: minmax(0,1fr); }
+  .home-page .hero-actions .button { width: 100%; min-height: 44px; font-size: 1rem; }
+  .skills-grid { grid-template-columns: minmax(0,1fr); }
+  .portfolio-intro { padding-inline: max(16px, env(safe-area-inset-left)); }
+  .portfolio-intro .portfolio-intro__name { font-size: clamp(2rem, 10vw, 2.65rem); }
+  .portfolio-intro .portfolio-intro__tagline { font-size: clamp(1.65rem, 8vw, 2.05rem); }
+  .portfolio-intro .feature-scene { --feature-scene-size: clamp(45px, 16vw, 76px); }
+  .portfolio-intro .portfolio-intro__brand-row { gap: 4px; }
+  .portfolio-intro .portfolio-intro__roles { overflow-wrap: anywhere; }
+}
+@media screen and (max-height: 520px) {
+  .portfolio-intro .portfolio-intro__shape { visibility: hidden; }
+  .portfolio-intro .portfolio-intro__brand-row { margin-bottom: 12px; }
+  .portfolio-intro .portfolio-intro__roles { margin-block: 12px; }
+}
