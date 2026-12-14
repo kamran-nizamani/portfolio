@@ -26,7 +26,7 @@ export default function Navbar({ motionControlRef }) {
     headerRef = useRef(null);
   useEffect(() => {
     setOpen(false);
-  }, [location.pathname, location.search]);
+  }, [location.pathname, location.search, location.hash]);
   useEffect(() => {
     if (!open) return;
     const onKey = (event) => {
@@ -98,10 +98,10 @@ export default function Navbar({ motionControlRef }) {
           </button>
         </div>
       </div>
-      {open && (
-        <nav
+      <nav
           id="mobile-navigation"
           className="mobile-nav shell"
+          hidden={!open}
           aria-label="Mobile navigation"
         >
           {[...links, ...additionalLinks].map((link) => (
@@ -118,11 +118,11 @@ export default function Navbar({ motionControlRef }) {
             href="https://github.com/kamran-nizamani"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
           >
             GitHub <Glyph name="github" size={18} />
           </a>
         </nav>
-      )}
     </header>
   );
 }
