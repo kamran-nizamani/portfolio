@@ -161,8 +161,8 @@ function PortfolioRoutes() {
               element={
                 <PageFrame
                   name="About"
-                  title="The person behind the work."
-                  description="My background, interests, and the kind of engineering I’m learning to do well."
+                  title="About me"
+                  description="I'm a Computer Science student at Sukkur IBA University (expected graduation 2027). I build full-stack web applications and work on applied AI, with a growing focus on cybersecurity. I like turning ideas into working software, from the interface to the API and the model behind it."
                 >
                   <About />
                   <div className="shell page-related-links">

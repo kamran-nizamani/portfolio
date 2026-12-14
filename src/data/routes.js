@@ -56,7 +56,7 @@ export const routeDefinitions = [
     path: '/about',
     title: 'About — Kamran Khan',
     description:
-      'About Kamran Khan, a Computer Science student at Sukkur IBA University interested in full-stack development, AI, and data science.',
+      'About Kamran Khan, a Computer Science student at Sukkur IBA University (expected graduation 2027) working on full-stack development, applied AI, and cybersecurity.',
   },
   {
     path: '/skills',

@@ -1,0 +1,95 @@
+/* Scoped to /about; the shared site theme and existing chip styles are reused. */
+.about-profile {
+  padding-block: clamp(36px, 6vw, 76px);
+}
+.about-profile .about-profile__layout {
+  display: grid;
+  gap: clamp(32px, 5vw, 64px);
+}
+.about-profile h2 {
+  margin-bottom: 20px;
+  color: var(--text);
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+}
+.about-profile .about-profile__research,
+.about-profile .about-profile__skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+.about-profile .about-profile__skills {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.about-profile .about-profile__card {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 30px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.about-profile .about-profile__card > .glyph,
+.about-profile .about-profile__card-heading > .glyph {
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.about-profile .about-profile__card h3 {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+.about-profile .about-profile__card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.about-profile .about-profile__card .about-profile__status {
+  display: inline-block;
+  max-width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 4px 10px;
+  color: var(--accent);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+.about-profile .about-profile__card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.about-profile .about-profile__card-heading > div { min-width: 0; }
+.about-profile .about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 0;
+  max-width: 100%;
+}
+.about-profile .about-chips > li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.about-profile .about-profile__coursework {
+  width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-soft);
+}
+.about-profile .about-profile__coursework h4 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+.about-profile .about-links { margin-top: 0; }
+@media (max-width: 900px) {
+  .about-profile .about-profile__skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .about-profile .about-profile__research,
+  .about-profile .about-profile__skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-profile .about-profile__card { padding: 18px; }
+}
