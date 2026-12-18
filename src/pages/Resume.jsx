@@ -76,10 +76,9 @@ export default function Resume() {
             <h2 id="resume-education-title">Education</h2>
             <div className="resume-entry">
               <div className="resume-entry-heading">
-                <h3>B.S. Computer Science</h3>
-                <p className="resume-meta">2023–2027 · Expected graduation</p>
+                <h3>BS Computer Science, Sukkur IBA University</h3>
               </div>
-              <p>Sukkur IBA University · Sukkur, Pakistan</p>
+              <p>Sukkur, Pakistan</p>
             </div>
           </section>
 
