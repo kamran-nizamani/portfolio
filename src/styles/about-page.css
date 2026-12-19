@@ -93,3 +93,50 @@
   }
   .about-profile .about-profile__card { padding: 18px; }
 }
+
+/* Keep only the ridge below the portrait in the static fallback, matching
+   the 321–345px blend in the 472px-tall WebGL source. */
+@media screen {
+  .horizon[data-portrait] .horizon-still {
+    mask-image: linear-gradient(90deg, transparent 10%, black 24%, black 80%, transparent 95%),
+      linear-gradient(transparent 68%, black 73%, transparent 82%);
+    mask-composite: intersect;
+  }
+  .horizon[data-portrait] .orbit-portrait {
+    position: fixed;
+    z-index: 1;
+    width: calc(var(--orbit-size) * .795);
+    aspect-ratio: 1;
+    left: calc(50% + min(26vw, 437px) + var(--orbit-size) * .01);
+    top: calc(var(--orbit-top) + var(--orbit-size) * .535);
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #a4fbeb94;
+    background: radial-gradient(circle, #0a2731 60%, #071e29 69%, #205659);
+    box-shadow: 0 0 0 4px #051c28aa, 0 0 28px #33e8c873, inset 0 0 12px #6fe9da36;
+  }
+  .orbit-portrait img {
+    width: 93%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 8%;
+    border-radius: 50%;
+    border: 1px solid #a0f6e8bf;
+    background: radial-gradient(ellipse at 50% 65%, #65bcb5, #26777c 50%, #0b3847 82%);
+  }
+  @media (max-width: 760px) {
+    .horizon[data-portrait] .orbit-portrait {
+      left: calc(50% + var(--orbit-size) * .01);
+    }
+  }
+}
+@media screen and (max-width: 760px) {
+  /* As the bio scrolls over the fixed portrait, keep a dark layer under the text. */
+  .horizon[data-portrait] ~ #main-content .page-view {
+    background: linear-gradient(transparent calc(var(--orbit-size) - 8px),
+      #04111af5 calc(var(--orbit-size) + 22px), #05131ce8);
+  }
+}

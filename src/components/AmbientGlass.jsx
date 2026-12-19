@@ -1,16 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useMotionPreference } from '../hooks/useMotionPreference';
 import Glyph from './Glyph';
+import HomeOrbit from './HomeOrbit';
+import UniverseCanvas from './UniverseCanvas';
 
 /** Mount once outside the route tree so navigation reuses the same WebGL scene. */
-export default function AmbientGlass({ controlTarget = null }) {
+export default function AmbientGlass({ home = false, showPortrait = false, world = null, controlTarget = null }) {
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
   const pausedRef = useRef(false);
   const reduceMotion = useMotionPreference();
   const [paused, setPaused] = useState(false);
   const motionPaused = paused || reduceMotion;
+  const glInactive = Boolean(world);
+  const inactiveRef = useRef(glInactive);
+
+  useLayoutEffect(() => {
+    inactiveRef.current = glInactive;
+    if (!glInactive) sceneRef.current?.reframe();
+    sceneRef.current?.setPaused(motionPaused || glInactive);
+  }, [home, showPortrait, glInactive, motionPaused]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -24,7 +34,6 @@ export default function AmbientGlass({ controlTarget = null }) {
   useEffect(() => {
     pausedRef.current = motionPaused;
     document.documentElement.dataset.glassMotion = motionPaused ? 'paused' : 'running';
-    sceneRef.current?.setPaused(motionPaused);
   }, [motionPaused]);
 
   useEffect(() => {
@@ -32,14 +41,23 @@ export default function AmbientGlass({ controlTarget = null }) {
     const canvas = canvasRef.current;
     let cancelled = false;
     let dispose = null;
-    const timer = window.setTimeout(() => {
-      import('./hero3d')
+    // Loading an illustration directly does not allocate an unused WebGL
+    // context. Once created, the renderer survives travel between pages.
+    const reveal = new MutationObserver(start);
+    let timer;
+    function start() {
+      if (canvas.parentElement.hasAttribute('data-world')) return;
+      reveal.disconnect();
+      timer = window.setTimeout(loadScene, 0);
+    }
+    function loadScene() {
+      import('./cinema')
         .then(({ createHeroScene }) => {
           if (cancelled || !canvas) return;
           try {
             dispose = createHeroScene(canvas, {
               ambient: true,
-              paused: pausedRef.current,
+              paused: pausedRef.current || inactiveRef.current,
             });
             sceneRef.current = dispose;
           } catch {
@@ -49,9 +67,12 @@ export default function AmbientGlass({ controlTarget = null }) {
         .catch(() => {
           if (!cancelled && canvas) canvas.style.display = 'none';
         });
-    }, 300);
+    }
+    reveal.observe(canvas.parentElement, { attributes: true, attributeFilter: ['data-world'] });
+    start();
     return () => {
       cancelled = true;
+      reveal.disconnect();
       window.clearTimeout(timer);
       dispose?.();
       if (sceneRef.current === dispose) sceneRef.current = null;
@@ -60,8 +81,21 @@ export default function AmbientGlass({ controlTarget = null }) {
 
   return (
     <>
-      <div className="ambient-glass" aria-hidden="true">
-        {!reduceMotion && <canvas ref={canvasRef} />}
+      <div
+        className="horizon"
+        data-scene={home ? 'home' : 'inner'}
+        data-portrait={showPortrait || undefined}
+        data-world={world || undefined}
+      >
+        <div className="horizon-still" aria-hidden="true" />
+        {!reduceMotion && <canvas ref={canvasRef} aria-hidden="true" />}
+        {home && <HomeOrbit />}
+        {world && <UniverseCanvas key={world} world={world} paused={motionPaused} />}
+        {showPortrait && (
+          <div className="orbit-portrait">
+            <img src="/profile.png" alt="Kamran Khan" width="408" height="408" />
+          </div>
+        )}
       </div>
       {!reduceMotion && controlTarget && createPortal(
         <button

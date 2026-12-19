@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
+import HomeNetwork from '../components/HomeNetwork';
+import Skills from '../components/Skills';
 import Glyph from '../components/Glyph';
 import HomeContributions from '../components/HomeContributions';
 import FeatureScene from '../components/FeatureScene';
@@ -51,19 +53,28 @@ const destinations = [
   },
 ];
 
-export default function Home() {
+export default function Home({ selectedSkill, onSelectSkill }) {
   return (
     <div className="home-page">
       <Hero />
+      <div className="shell stack-band">
+        <span>From idea to implementation</span>
+        <ul aria-label="Selected technologies">
+          {['Python', 'TypeScript', 'React', 'Node.js'].map(item => <li key={item}>{item}</li>)}
+        </ul>
+        <Link to="/#home-work-title">Explore the full portfolio <Glyph name="down" size={16} /></Link>
+      </div>
+      <HomeNetwork />
       <section className="section home-work" aria-labelledby="home-work-title">
         <div className="shell">
           <div className="section-heading compact has-feature-scene">
             <div>
-              <p className="section-kicker">A FEW THINGS I’VE BUILT</p>
+              <p className="section-kicker">Featured projects</p>
               <h2 id="home-work-title">A closer look at the work.</h2>
+              <p className="work-intro">Explore the decisions and code behind my projects.</p>
             </div>
             <Link className="text-link" to="/projects">
-              All projects
+              All projects <Glyph name="arrowUpRight" size={17} />
             </Link>
             <FeatureScene variant="projects" className="feature-scene-section" />
           </div>
@@ -72,24 +83,19 @@ export default function Home() {
               <article className="home-project-card" data-depth-card="project" key={project.id}>
                 <div className="home-project-visual">
                   <Link
-                  className="home-project-image"
-                  to={`/projects/${project.id}`}
-                  aria-label={`Explore ${project.name}`}
-                >
-                  <img
-                    src={project.image}
-                    alt={`${project.name} application interface`}
-                    loading="lazy"
-                    width={previewDimensions[project.id].width}
-                    height={previewDimensions[project.id].height}
-                    decoding="async"
-                  />
+                    className="home-project-image"
+                    to={`/projects/${project.id}`}
+                    aria-label={`Explore ${project.name}`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={`${project.name} application interface`}
+                      loading="lazy"
+                      width={previewDimensions[project.id].width}
+                      height={previewDimensions[project.id].height}
+                      decoding="async"
+                    />
                   </Link>
-                  <ContinuousFlow
-                    {...getProjectFlow(project)}
-                    compact
-                    className="home-project-flow"
-                  />
                 </div>
                 <div className="home-project-copy">
                   <p className="project-category">{project.category}</p>
@@ -102,13 +108,21 @@ export default function Home() {
                       <li key={technology}>{technology}</li>
                     ))}
                   </ul>
-                  <Link
-                    className="text-link"
-                    to={`/projects/${project.id}`}
-                    aria-label={`Read ${project.name} case study`}
-                  >
-                    Explore project
-                  </Link>
+                  {project.id === 'intelligentquery' && (
+                    <p className="project-limit">Search backend unavailable</p>
+                  )}
+                  <div className="project-cta">
+                    <Link className="text-link" to={`/projects/${project.id}`}
+                      aria-label={`Read ${project.name} case study`}>
+                      Explore project <Glyph name="arrowUpRight" size={16} />
+                    </Link>
+                    <details className="project-steps">
+                      <summary aria-label={`Workflow for ${project.name}`}>
+                        Workflow <Glyph name="chevron" size={14} />
+                      </summary>
+                      <ContinuousFlow {...getProjectFlow(project)} compact className="home-project-flow" />
+                    </details>
+                  </div>
                 </div>
               </article>
             ))}
@@ -152,6 +166,13 @@ export default function Home() {
           </div>
         </section>
       )}
+      <Skills selectedSkill={selectedSkill} onSelectSkill={onSelectSkill} />
+      <section className="shell horizon-bio" aria-labelledby="horizon-about">
+        <img src="/profile.png" loading="lazy" width="100" height="100" alt="Kamran Khan" />
+        <div><p className="section-kicker">ABOUT ME</p><h2 id="horizon-about">A little about me.</h2>
+        <p>I’m a Computer Science student at Sukkur IBA University (expected graduation 2027). I build full-stack web applications and work on applied AI, with a growing focus on cybersecurity.</p>
+        <Link className="text-link" to="/about">More about me <Glyph name="arrowUpRight" size={17} /></Link></div>
+      </section>
       <section
         className="section home-explore"
         aria-labelledby="home-explore-title"
@@ -168,7 +189,7 @@ export default function Home() {
               <Link className="home-destination" data-depth-card={item.depth} to={item.path} key={item.path}>
                 <Glyph name={item.icon} size={24} />
                 <div>
-                  <h3>{item.title}</h3>
+                  <h3>{item.title} <Glyph name="arrowUpRight" size={16} /></h3>
                   <p>{item.description}</p>
                 </div>
               </Link>
@@ -188,9 +209,15 @@ export default function Home() {
             I’m open to internships, projects, and technical collaborations.
           </p>
         </div>
-        <Link className="button button-primary" to="/contact">
-          Start a conversation <Glyph name="mail" size={18} />
-        </Link>
+        <div className="contact-actions">
+          <Link className="button button-primary" to="/contact">
+            Start a conversation <Glyph name="mail" size={18} />
+          </Link>
+          <div>
+            <Link to="/apply">Apply for a Job <Glyph name="arrowUpRight" size={15} /></Link>
+            <Link to="/apply#contact">Hire Me <Glyph name="arrowUpRight" size={15} /></Link>
+          </div>
+        </div>
       </section>
     </div>
   );

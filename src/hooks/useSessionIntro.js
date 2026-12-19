@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
-export const INTRO_DURATION_MS = 8000;
+export const INTRO_DURATION_MS = 2850;
 export const INTRO_SESSION_KEY = 'kamran.portfolio.intro.v1';
 
 export function isPlainHome(location) {

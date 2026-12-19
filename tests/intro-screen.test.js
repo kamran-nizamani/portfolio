@@ -13,9 +13,9 @@ function createStorage() {
   };
 }
 
-test('intro plays only on the first plain homepage visit and lasts eight seconds', () => {
+test('intro plays only on the first plain homepage visit and lasts 2.85 seconds', () => {
   const storage = createStorage();
-  assert.equal(INTRO_DURATION_MS, 8000);
+  assert.equal(INTRO_DURATION_MS, 2850);
   assert.equal(isPlainHome(home), true);
   assert.equal(shouldPlayIntro(home, false, storage), true);
   assert.equal(markIntroSession(storage), true);

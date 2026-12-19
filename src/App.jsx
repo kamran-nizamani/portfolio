@@ -5,6 +5,7 @@ import {
   Route,
   Routes,
   useLocation,
+  useMatch,
   useNavigate,
 } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
@@ -16,6 +17,8 @@ import { ContactDraftProvider } from './context/ContactDraftContext';
 import RouteEffects from './components/RouteEffects';
 import Navbar from './components/Navbar';
 import AmbientGlass from './components/AmbientGlass';
+import { worldFor } from './data/worlds.js';
+import SiteMotion from './components/SiteMotion';
 import IntroScreen from './components/IntroScreen';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
@@ -75,6 +78,7 @@ function NotFound() {
 
 function PortfolioRoutes() {
   const reducedMotion = useMotionPreference();
+  const isAbout = Boolean(useMatch('/about'));
   const location = useLocation();
   const navigate = useNavigate();
   const [selectedSkill, setSelectedSkill] = useState(null);
@@ -116,12 +120,18 @@ function PortfolioRoutes() {
       </a>
       <RouteEffects />
       <Navbar motionControlRef={setMotionControlTarget} />
-      <AmbientGlass controlTarget={motionControlTarget} />
+      <AmbientGlass
+        home={location.pathname === '/'}
+        showPortrait={isAbout}
+        world={worldFor(location.pathname)}
+        controlTarget={motionControlTarget}
+      />
       <ScrollProgress key={location.pathname} />
       <main id="main-content" tabIndex={-1}>
         <div className="route-screen" key={location.pathname}>
+          <SiteMotion />
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home selectedSkill={selectedSkill} onSelectSkill={setSelectedSkill} />} />
             <Route path="/research" element={<Research />} />
             <Route path="/resume" element={<Resume />} />
             <Route path="/apply" element={<Apply />} />

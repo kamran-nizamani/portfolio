@@ -1,0 +1,383 @@
+/* The still image and WebGL renderer share this framing on inner routes.
+   Put the horizon behind the masthead, with a darker sky below for reading. */
+@media screen {
+  :root {
+    --orbit-size: clamp(275px, 26vw, 415px);
+    --orbit-top: 106px;
+    --panel: linear-gradient(135deg, #122a35ed, #0b1c26e8 75%);
+    --panel-edge: #9deedf38;
+    --ink: #effbf9;
+    --mint: #8aecd8;
+    --chip: #13313b;
+    --panel-hover: #173944;
+  }
+  .horizon[data-scene="inner"] .horizon-still {
+    width: calc(var(--orbit-size) * 1.649);
+    height: auto;
+    aspect-ratio: 498 / 472;
+    left: calc(50% + min(26vw, 437px));
+    top: calc(var(--orbit-top) + var(--orbit-size) * .5);
+  }
+  .horizon[data-scene="inner"]::after {
+    background:
+      linear-gradient(90deg, #030e16fa, #041018de 38%, transparent 68%),
+      linear-gradient(#020b1288, transparent var(--orbit-top),
+        transparent calc(var(--orbit-top) + var(--orbit-size) * .77),
+        #041017c9 calc(var(--orbit-top) + var(--orbit-size) * 1.2), #041017cf);
+  }
+  .horizon[data-scene="inner"] + .scroll-progress { background: var(--mint); }
+  #main-content .page-view {
+    background: linear-gradient(transparent calc(var(--orbit-size) + 90px),
+      #04111adc calc(var(--orbit-size) + 240px), #06141dd9 70%, #020b13c9);
+    color: var(--text);
+    padding-block: 119px 84px;
+    min-height: 80svh;
+  }
+  #main-content .page-intro, #main-content .project-detail-header {
+    padding: 0 38% 0 0;
+    margin-bottom: 38px;
+    min-height: var(--orbit-size);
+    border-color: var(--panel-edge);
+  }
+  #main-content .page-intro { padding-inline-end: min(33vw, 550px); padding-bottom: 44px; }
+  #main-content .project-detail-header { padding-inline-end: min(32vw, 530px); }
+  #main-content .project-not-found { padding-right: min(32vw, 530px); }
+  #main-content :is(.feature-scene-page, .feature-scene-detail) { display: none; }
+  #main-content :is(.page-breadcrumbs, .project-breadcrumbs) {
+    margin-bottom: clamp(15px, 1.75vw, 32px);
+    font-size: .87rem;
+    color: var(--subtle);
+  }
+  #main-content :is(.page-breadcrumbs, .project-breadcrumbs) a {
+    min-height: 44px;
+    color: var(--mint);
+  }
+  #main-content :is(.page-breadcrumbs, .project-breadcrumbs) [aria-current] { color: var(--muted); }
+  #main-content .page-view :is(h1,h2,h3,h4,h5,h6,legend,label,.project-sequence-name,.case-study-footer strong) {
+    color: var(--ink);
+  }
+  #main-content .page-view h1 {
+    font: 600 clamp(2.9rem, 4.8vw, 5.15rem)/1.04 'Space Grotesk', sans-serif;
+    letter-spacing: -.062em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    margin: 0;
+  }
+  #main-content .page-view p, #main-content .page-view :is(.pr-meta,.skill-group li,
+    .visual-caption,.preview-caption,.repository-private,.source-preview-note,.workflow-io dd,
+    .project-sequence-category,.secondary-meta,.skill-example dd,.apply-context span,.form-note,
+    .project-section-navigation-label,.skill-evidence,.skill-example-notice) { color: var(--muted); }
+  #main-content .page-view .page-intro-description {
+    font-size: clamp(1rem, 1.25vw, 1.18rem);
+    max-width: 62ch;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+  #main-content .page-view :is(.section-kicker,.case-eyebrow,.project-category,
+    .apply-availability,.pr-meta > a,.apply-context .glyph,.project-sequence-direction,
+    .oss-count strong,.workflow-io dt,.accent-text,.skill-example dt,.project-skill-match,
+    .evidence-kind,.text-link,.text-button,.source-link,.page-related-links a,.contact-copy>a,
+    .resume-print-action,.resume-navigation-link,.resume-reference,.resume-contact-links a) { color: var(--mint); }
+  #main-content .page-view .section-kicker {
+    font: 650 .76rem/1.6 Inter, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+  }
+  #main-content .page-view :is(.page-intro>.section-kicker,.project-detail-header>.project-category) {
+    min-height: 0;
+    padding: 0;
+    margin-bottom: 14px;
+  }
+  #main-content .page-view .page-intro>.section-kicker::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    border-top: 1px solid currentColor;
+    margin: auto 12px auto 0;
+    vertical-align: middle;
+  }
+  #main-content .page-view :is(.button-small,.project-actions .button) {
+    min-height: 44px;
+    font-size: .875rem;
+    padding: 10px 17px;
+    gap: 8px;
+  }
+  #main-content .page-view .button-quiet { color: #c9ece6; background: transparent; }
+  #main-content .page-view .button-quiet:hover { color: var(--ink); background: var(--panel-hover); }
+  #main-content .page-view :is(.text-link,.source-link,.text-button,.contact-copy>a,.page-related-links a):hover,
+  .horizon~.site-footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+  html:has(.horizon) .site-header.menu-open { background: #06131cfa; }
+  html:has(.horizon) .site-header .mobile-nav { border-color: var(--border); }
+  html:has(.horizon) .site-header :is(.nav-resume,.mobile-nav a):is(:hover,[aria-current]) {
+    color: #a4f9e6;
+    border-color: #84dfc978;
+    background: #16353d;
+  }
+  html:has(.horizon) .back-top { background: #102d35f5; }
+  .horizon~.site-footer .footer-bottom { color: var(--muted); }
+  /* Surface hierarchy shared by cards, documents, forms and interactive panels. */
+  #main-content .page-view :is(.featured-card,.more-card,.about-notes,.experience-intro,
+    .apply-introduction,.pr-row,.resume-document,.research-prototype,.research-interest,
+    .research-collaboration,.project-experience-standalone,.project-sequence-card,
+    .project-section-navigation,.contact-panel,.project-opening-contribution) {
+    border: 1px solid var(--panel-edge);
+    border-radius: 22px;
+    background: var(--panel);
+    box-shadow: inset 0 1px #cbf9f509, 0 12px 40px #0002;
+    color: var(--text);
+    backdrop-filter: blur(12px);
+  }
+  #main-content .page-view :is(.featured-card,.more-card,.pr-row,.project-sequence-card):hover,
+  #main-content .page-view :is([data-depth-active=true],.has-skill-evidence) {
+    border-color: #72dfca94;
+    box-shadow: 0 14px 42px #0004, inset 0 0 32px #73fcdd06;
+  }
+  #main-content .page-view :is(.tech-tags li,.subtle-tag,.about-profile__status,.learning-count,
+    .source-preview-icon,.course-icon,.research-status,.resume-merged,.preview-hint,
+    .preview-dialog .icon-button,.project-filter-count,.workflow-number) {
+    color: #c7f6ed;
+    background: var(--chip);
+    border-color: #8de6d443;
+    box-shadow: none;
+  }
+  #main-content .page-view :is(.project-filter-options button,.template-button,
+    .workflow-tabs button,.case-evidence-list a,.project-section-navigation a) {
+    min-height: 44px;
+    color: #d9edee;
+    border-color: #8de6d448;
+    background: #0b222ce0;
+    box-shadow: none;
+  }
+  #main-content .page-view :is(.project-filter-options button,.template-button,
+    .workflow-tabs button,.case-evidence-list a,.project-section-navigation a):is(:hover,:focus-visible) {
+    background: var(--panel-hover);
+    color: var(--ink);
+    border-color: #8de6d495;
+  }
+  #main-content .page-view :is(.project-filter-options button[aria-pressed=true],
+    .template-button.is-active,.workflow-tabs button[aria-selected=true]) {
+    background: var(--mint);
+    color: #05211e;
+    border-color: #a7ffed;
+  }
+  #main-content .page-view :is([aria-pressed=true],[aria-selected=true]) :is(.project-filter-count,.workflow-number) {
+    color: #092c29;
+    background: #062e2a1c;
+  }
+  #main-content .skill-choice-mark { color: inherit; }
+  /* Project screenshots, workflow and evidence */
+  #main-content .page-view :is(.featured-visual,.research-prototype-visual,.project-source-preview) {
+    background: radial-gradient(ellipse at 65% 24%, #14716e4d, transparent 72%), #081b25b3;
+    border-color: var(--border);
+    color: var(--ink);
+  }
+  #main-content .page-view :is(.project-preview,.preview-dialog) {
+    background: #091b24;
+    color: var(--text);
+    border-color: var(--panel-edge);
+    box-shadow: 0 18px 44px #0004;
+  }
+  #main-content .page-view .preview-dialog::backdrop { background: #010811d9; }
+  #main-content .page-view .preview-chrome { background: #112f39; color: #cfebe7; }
+  #main-content .page-view .preview-chrome .glyph { color: var(--mint); }
+  #main-content .window-dots i, #main-content .small-line { background: #6cb8b1; }
+  #main-content .page-view .project-problem, #main-content .page-view .research-problem { color: #e1f1f0; }
+  #main-content .page-view :is(.contribution-note,.project-opening-contribution) { border-left: 2px solid #67d1ba; }
+  #main-content .page-view .project-opening-contribution { border-radius: 0 16px 16px 0; }
+  #main-content .page-view :is(.project-evidence-banner,.case-notice,.contact-project-context,
+    .workflow-heading,.workflow-tabs,.workflow-panel,.workflow-io>div,.case-study-footer) {
+    background: #12303aab;
+    color: #cff5ee;
+    border-color: var(--panel-edge);
+  }
+  #main-content .page-view :is(.case-decision,.case-proof,.workflow-io,.project-sequence-navigation,
+    .course-row,.course-list,.project-browser,.pr-group-heading,.preview-dialog-head) { border-color: var(--border); }
+  #main-content .page-view :is(.pr-icon.is-merged,.status-merged,.resume-merged) {
+    background: #0c372f;
+    color: #97f6cf;
+    border-color: #428b794d;
+  }
+  #main-content .page-view :is(.pr-icon.is-open,.status-open) {
+    background: #14324d;
+    color: #ace2ff;
+    border-color: #80cdff47;
+  }
+  /* Drafts, validation and feedback stay readable without relying on color alone. */
+  #main-content .page-view .availability-dot { background: #6bf6ba; box-shadow: 0 0 12px #72ffc686; }
+  #main-content .page-view .field :is(input,textarea) {
+    background: #05151ef2;
+    border-color: #58777f;
+    color: var(--ink);
+    caret-color: var(--mint);
+  }
+  #main-content .page-view .field :is(input,textarea)::placeholder { color: #a2b9c2; }
+  #main-content .page-view .field :is(input,textarea):focus {
+    border-color: var(--mint);
+    box-shadow: 0 0 0 3px #5fe5c421;
+  }
+  #main-content .page-view .field [aria-invalid=true] { border-color: #f89d9d; }
+  #main-content .page-view .field-error { color: #ffb5b5; }
+  #main-content .page-view .form-status[data-state=info] { color: #b7eaff; background: #123141; border-color: #3a6a80; }
+  #main-content .page-view .form-status[data-state=success] { color: #acfbd8; background: #0d332d; border-color: #346f60; }
+  #main-content .page-view .form-status[data-state=error] { color: #ffc6c6; background: #391f2b; border-color: #975566; }
+  #main-content .page-view .form-status[role=group] { color: #ffeac1; background: #312d22; border-color: #786844; }
+  #main-content .page-view .form-status p { color: inherit; }
+  @media (max-width:1100px) {
+    :root { --orbit-top: 97px; --orbit-size: clamp(226px, 29vw, 310px); }
+    #main-content .page-view { padding-top: 24px; }
+  }
+  @media (max-width:760px) {
+    :root { --orbit-top: 84px; --orbit-size: min(60vw, 238px, 32svh); }
+    .horizon[data-scene="inner"] .horizon-still { left: 50%; }
+    .horizon[data-scene="inner"]::after {
+      background: linear-gradient(#020a1155, transparent 85px,
+        transparent calc(75px + var(--orbit-size) * .76),
+        #041017ef calc(106px + var(--orbit-size)), #041017cc);
+    }
+    #main-content .page-view { padding-block: calc(var(--orbit-size) + 17px) 56px; }
+    #main-content .page-view :is(.page-intro,.project-detail-header,.project-not-found) {
+      padding: 0;
+      margin-bottom: 28px;
+      min-height: 0;
+    }
+    #main-content .page-view .page-intro { padding-bottom: 28px; }
+    #main-content .page-view h1 { font-size: clamp(2.2rem, 9.3vw, 3.45rem); line-height: 1.08; }
+    #main-content :is(.page-breadcrumbs,.project-breadcrumbs) { margin-bottom: 11px; }
+    #main-content .page-view :is(.project-built,.project-opening-contribution p,.skill-example-body p) { font-size: 1rem; }
+    #main-content .page-view :is(.about-notes,.experience-intro,.apply-introduction,
+      .pr-row,.resume-document,.research-prototype,.research-interest,.research-collaboration,
+      .project-experience-standalone,.project-sequence-card,.contact-panel,.featured-card,.more-card) {
+      border-radius: 16px;
+      backdrop-filter: none;
+    }
+    #main-content .page-view .button { font-size: .88rem; padding-inline: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .page-view *, .page-view *::before, .page-view *::after { animation: none !important; transition: none !important; }
+  }
+}
+@media print { .horizon, .cursor-light, .ambient-motion-toggle { display: none !important; } }
+/* Keep the reading guide compact, leaving room for the page's main content. */
+@media screen {
+  #main-content .page-view .project-visual-flow { background: #0b2731b3; }
+  #main-content .course-row { background: #0b202ac4; padding-inline: 20px; }
+  #main-content .page-view .project-preview .project-image-wrap { background: #081620; }
+  #main-content .page-view .page-intro { margin-bottom: 26px; }
+  #main-content .feature-flow-page { margin-bottom: 32px; }
+  #main-content .feature-flow-page .continuous-flow {
+    --flow-node-animation: guide-pulse;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    padding: 22px 28px;
+    gap: 18px;
+    background: linear-gradient(110deg, #12303ad9, #0b1e29cf);
+  }
+  #main-content .feature-flow-page .continuous-flow__stage {
+    display: grid;
+    position: relative;
+    max-inline-size: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0,1fr);
+    align-items: start;
+    block-size: auto;
+    min-block-size: 0;
+    aspect-ratio: auto;
+    gap: 14px;
+    perspective: none;
+  }
+  #main-content .feature-flow-page .continuous-flow__stage::before {
+    content: '';
+    position: absolute;
+    inset: 16px 16% auto;
+    height: 1px;
+    background: linear-gradient(90deg,#37726f,#78c8bb,#37726f);
+  }
+  #main-content .feature-flow-page .continuous-flow__node {
+    inset: auto;
+    position: relative;
+    transform: none;
+    inline-size: auto;
+    max-inline-size: none;
+  }
+  #main-content .feature-flow-page .continuous-flow__connections { display: none; }
+  #main-content .feature-flow-page .continuous-flow__node::before { display: none; }
+  #main-content .feature-flow-page .continuous-flow__tile {
+    min-block-size: 0;
+    padding: 0;
+    background: none !important;
+    border: none;
+    box-shadow: none !important;
+    transform: none;
+    gap: 9px;
+  }
+  #main-content .feature-flow-page .continuous-flow__number {
+    inline-size: 33px;
+    block-size: 33px;
+    background: #12333d;
+    border: 1px solid #68bcae88;
+    border-radius: 50%;
+    color: var(--mint);
+    font: 600 .78rem 'Space Grotesk', sans-serif;
+  }
+  #main-content .feature-flow-page .continuous-flow__node-label {
+    font-size: .9rem;
+    font-weight: 550;
+    text-wrap: balance;
+  }
+  #main-content .feature-flow-page .continuous-flow__note { font-size: .8rem; }
+  #main-content .feature-flow-page .continuous-flow__caption { gap: 6px 16px; }
+  @keyframes guide-pulse {
+    0%, 17% { filter: drop-shadow(0 0 6px #54eac871) brightness(1.15); }
+    32%, 100% { filter: none; }
+  }
+  @media (max-width: 860px) {
+    #main-content .feature-flow-page .continuous-flow { display: block; padding: 16px 12px 20px; }
+    #main-content .feature-flow-page .continuous-flow__caption {
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    #main-content .feature-flow-page .continuous-flow__stage { gap: 8px; }
+    #main-content .feature-flow-page .continuous-flow__label { font-size: .96rem; }
+    #main-content .feature-flow-page .continuous-flow__node-label { font-size: .82rem; }
+  }
+  @media (max-width: 520px) {
+    #main-content .feature-flow-page .continuous-flow__note { display: none; }
+    #main-content .page-view .page-intro { margin-bottom: 20px; }
+    #main-content .feature-flow-page { margin-bottom: 24px; }
+  }
+  /* The router places focus on the title after navigation. Identify that
+     destination with a side rule. Interactive elements keep the full ring. */
+  #main-content h1[tabindex="-1"]:focus-visible {
+    outline: none;
+    box-shadow: -9px 0 0 -3px #79e1ce;
+    border-radius: 0;
+  }
+  @media (forced-colors: active) {
+    #main-content h1[tabindex="-1"]:focus-visible { outline: 2px solid Highlight; }
+  }
+}
+@media screen and (min-width: 350px) and (max-width: 1100px) {
+  html:has(.horizon) .site-header.menu-open .mobile-nav:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    max-height: calc(100dvh - 88px);
+  }
+  html:has(.horizon) .site-header .mobile-nav > a { font-size: .89rem; padding: 10px; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .horizon canvas, .ambient-motion-toggle { display: none; }
+}
+@media screen and (prefers-reduced-transparency: reduce) {
+  #main-content .page-view [data-depth-card], html:has(.horizon) .site-header {
+    backdrop-filter: none;
+    background: #0b212b;
+  }
+}
+@media screen and (max-width: 760px) {
+  .site-header.menu-open ~ #main-content .page-view,
+  .site-header.menu-open ~ #main-content .horizon-layout {
+    padding-top: 24px;
+  }
+  .site-header.menu-open ~ #main-content { background: #041017e8; }
+  .site-header.menu-open .mobile-nav > a:last-child { margin-block-start: 0; }
+}

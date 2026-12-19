@@ -1,45 +1,32 @@
-import Glyph from './Glyph';
-import HomeNetwork from './HomeNetwork';
 import { Link } from 'react-router-dom';
+import Glyph from './Glyph';
 import '../styles/landing-hero.css';
 
 export default function Hero() {
   return (
-    <section className="hero-section landing-hero" id="hero" aria-labelledby="hero-title">
-      <div className="shell landing-hero__grid">
-        <div className="landing-hero__copy">
-          <div className="availability"><span aria-hidden="true" />Open to internships &amp; collaborations</div>
-          <div className="landing-hero__identity">
-            <img src="/profile.png" alt="Kamran Khan" width="408" height="612" fetchPriority="high" decoding="async" />
-            <div><strong>Kamran Khan</strong><span>Computer Science · Sukkur IBA University</span></div>
+    <section id="hero" className="horizon-hero" aria-labelledby="hero-title">
+      <div className="shell horizon-layout">
+        <div className="horizon-copy">
+          <div className="signal"><span aria-hidden="true" />Open to internships &amp; collaborations</div>
+          <h1 id="hero-title" tabIndex={-1}>Kamran Khan<span>.</span></h1>
+          <p className="motto">Built with purpose.</p>
+          <p className="roles"><span>AI Engineer</span><span>Full-Stack Developer</span><span>Open-Source Contributor</span></p>
+          <p className="statement">I’m a Computer Science student building AI systems, full‑stack applications, and developer tools.</p>
+          <div className="horizon-actions">
+            <Link className="button button-primary" to="/projects">Explore my work <Glyph name="arrowUpRight" size={19} /></Link>
+            <Link className="button button-secondary" to="/contact"><Glyph name="mail" size={18} />Contact me</Link>
           </div>
-          <h1 id="hero-title">Kamran Khan.<span>Built with purpose.</span></h1>
-          <p className="hero-positioning">AI Engineer | Full-Stack Developer | Open-Source Contributor</p>
-          <p className="hero-intro">I’m a Computer Science student and Full-Stack Developer interested in AI engineering, developer tools, and practical software systems. Explore the work, decisions, and code behind my projects.</p>
-          <div className="hero-actions">
-            <Link className="button button-primary" to="/projects">Explore my work</Link>
-            <Link className="button button-secondary" to="/contact">Contact me</Link>
-            <a className="button button-quiet hero-resume-link" href="/Kamran-Khan-Resume.pdf" download="Kamran-Khan-Resume.pdf">Download Resume</a>
-          </div>
-          <nav className="hero-secondary-actions" aria-label="More ways to connect">
-            <Link className="text-link" to="/apply">Apply for a Job</Link>
-            <Link className="text-link" to="/apply#contact">Hire Me</Link>
-            <a className="text-link hero-github" href="https://github.com/kamran-nizamani" target="_blank" rel="noopener noreferrer"><Glyph name="github" size={18} /> GitHub</a>
+          <nav className="shortcuts" aria-label="More ways to connect">
+            <a href="https://github.com/kamran-nizamani" target="_blank" rel="noopener noreferrer"><Glyph name="github" size={18} />GitHub</a>
+            <a href="https://www.linkedin.com/in/kamran-khan22" target="_blank" rel="noopener noreferrer"><Glyph name="linkedin" size={17} />LinkedIn</a>
+            <a href="/Kamran-Khan-Resume.pdf" download="Kamran-Khan-Resume.pdf"><Glyph name="download" size={17} />Download Resume</a>
           </nav>
-          <div className="hero-foundation">
-            <span className="eyebrow-muted">FROM IDEA TO IMPLEMENTATION</span>
-            <ul className="hero-stack" aria-label="Selected technologies">
-              {['Python', 'TypeScript', 'React', 'Node.js'].map((technology) => <li key={technology}>{technology}</li>)}
-            </ul>
-          </div>
-          <Link className="text-link landing-hero__more" to="/#home-work-title">Explore the full portfolio <span aria-hidden="true">↓</span></Link>
         </div>
-        <div className="landing-hero__visual"><HomeNetwork /></div>
-      </div>
-      <div className="shell hero-footline landing-hero__footline">
-        <span><Glyph name="book" size={16} /> Computer Science · Sukkur IBA University</span>
-        <Link to="/open-source"><Glyph name="merge" size={16} /> Contributing to open source</Link>
-        <Link to="/#work-network"><Glyph name="branch" size={16} /> Explore my work areas</Link>
+        <div className="horizon-foot">
+          <Link to="/#work-network" aria-label="Explore my work areas"><span className="scroll-arrow" aria-hidden="true"><Glyph name="down" size={17} /></span>Explore my work areas</Link>
+          <span><Glyph name="book" size={16} />Computer Science · Sukkur IBA University</span>
+          <Link to="/open-source"><Glyph name="merge" size={16} />Contributing to open source <Glyph name="arrowUpRight" size={15} /></Link>
+        </div>
       </div>
     </section>
   );

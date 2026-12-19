@@ -12,6 +12,7 @@ export default [
       'build/**',
       'coverage/**',
       '__preview/**',
+      'public/vendor/**',
     ],
   },
   {

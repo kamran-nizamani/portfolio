@@ -63,9 +63,7 @@ export default function Navbar({ motionControlRef }) {
           aria-label="Kamran Khan, home"
           onClick={() => setOpen(false)}
         >
-          <span className="brand-mark" aria-hidden="true">
-            k<span>.</span>
-          </span>
+          <img className="nav-portrait" src="/profile.png" width="44" height="44" alt="" />
           <span>
             kamran<span className="brand-domain">.dev</span>
           </span>

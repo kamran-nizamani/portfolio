@@ -1,0 +1,134 @@
+/* Only the space illustrations take this path. The existing landing and
+   profile layouts retain their own lighting, artwork and reduced-motion modes. */
+@media screen {
+  .horizon[data-world] {
+    background: radial-gradient(ellipse at 76% 32%, #10313f73, transparent 46%),
+      radial-gradient(ellipse at 85% 68%, #07323266, transparent 52%), #040d15;
+  }
+  .horizon[data-world] > :is(.horizon-still,canvas) { display: none; }
+  .horizon[data-world]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: .33;
+    background-image:
+      radial-gradient(1px 1px at 23px 54px, #d6fffe, transparent),
+      radial-gradient(1.35px 1.35px at 74px 42px, #89bfcf, transparent),
+      radial-gradient(1px 1px at 115px 114px, #80dac8, transparent);
+    background-size: 123px 94px, 207px 147px, 159px 195px;
+  }
+  .horizon[data-world]::after { background: none; }
+  .horizon[data-world] .universe-window {
+    pointer-events: none;
+    position: absolute;
+    width: calc(1.42 * var(--orbit-size));
+    aspect-ratio: 1;
+    top: calc(var(--orbit-top) + var(--orbit-size) * .49);
+    left: calc(50% + min(26vw, 437px));
+    transform: translate(-50%, -50%);
+    mask-image: radial-gradient(circle closest-side, black 78%, transparent);
+  }
+  .horizon[data-world] .universe-art {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    inset: 0;
+    transition: none;
+  }
+  .horizon[data-world] ~ #main-content .page-view {
+    background: linear-gradient(transparent calc(var(--orbit-size) + 45px),
+      #04111aea calc(var(--orbit-size) + 125px), #06141dda 70%, #020b13c9);
+  }
+  @media (max-width: 760px) {
+    .horizon[data-world] .universe-window {
+      top: calc(var(--orbit-top) + var(--orbit-size) * .50);
+      left: 50%;
+      width: calc(var(--orbit-size) * 1.37);
+    }
+    .horizon[data-world] ~ #main-content .page-view {
+      background: linear-gradient(transparent calc(var(--orbit-size) - 11px),
+        #04111af5 calc(var(--orbit-size) + 20px), #05131ce8);
+    }
+  }
+}
+@media print { .universe-window { display: none; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .horizon[data-world] .universe-art[data-ready] {
+    animation: orbit-arrival .72s cubic-bezier(.15,.75,.25,1) both;
+  }
+  .horizon[data-world] ~ main .in-orbit {
+    animation: orbit-rise .64s cubic-bezier(.16,.78,.28,1) both;
+  }
+  .horizon[data-world] ~ main :is(.pr-row,.experience-project-row,.course-row).in-orbit {
+    animation-name: orbit-trace;
+  }
+  .horizon[data-world] ~ main :is(.research-prototype,.project-detail-figure,.project-sequence-card,.skill-group).in-orbit {
+    animation-name: orbit-focus;
+  }
+  .horizon[data-world] ~ main :is(.skill-group,.research-interest,.more-card):nth-child(even).in-orbit {
+    animation-delay: .08s;
+  }
+  .horizon[data-world] ~ main .feature-flow-page .continuous-flow__stage::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    top: 14px;
+    left: 16.7%;
+    height: 5px;
+    width: 66.6%;
+    background: linear-gradient(90deg,transparent,#75ffdb80 65%,#efffff 93%,transparent) no-repeat;
+    background-size: 11% 2px;
+    filter: drop-shadow(0 0 4px #66efcf);
+    animation: orbit-signal 8s linear infinite;
+    animation-play-state: var(--flow-play-state);
+  }
+  .horizon[data-world] ~ main :is(.pr-row,.course-row).in-orbit :is(.pr-icon,.course-icon),
+  .horizon[data-world] ~ main :is(.template-button.is-active,.skill-choice[aria-pressed=true],.workflow-tabs [aria-selected=true]) {
+    animation: orbit-echo 1.1s ease-out;
+  }
+  .horizon[data-world] ~ main .resume-section.in-orbit h2 {
+    animation: orbit-trace .82s ease-out;
+  }
+  .horizon[data-world] ~ main :is(.project-filter-options,.contact-templates) button:focus-visible {
+    outline-color: #b9fff0;
+  }
+  html[data-glass-motion=paused] .horizon[data-world] .universe-art { animation: none; }
+  html[data-glass-motion=paused] .horizon[data-world] ~ main .in-orbit { animation: none; }
+  @keyframes orbit-arrival {
+    from { scale: .94; opacity: .54; }
+    to { scale: 1; opacity: 1; }
+  }
+  @keyframes orbit-rise {
+    from { translate: 0 18px; opacity: .68; }
+    to { translate: 0 0; opacity: 1; }
+  }
+  @keyframes orbit-focus {
+    from { scale: .974; opacity: .6; }
+    to { scale: 1; opacity: 1; }
+  }
+  @keyframes orbit-trace {
+    from { translate: -12px 0; opacity: .65; }
+    to { translate: 0 0; opacity: 1; }
+  }
+  @keyframes orbit-signal {
+    0%, 34% { background-position: -14% center; opacity: 0; }
+    4%, 39% { opacity: 1; }
+    29%, 62% { opacity: 1; }
+    33%, 66%, 100% { background-position: 114% center; opacity: 0; }
+  }
+  @keyframes orbit-echo {
+    0% { box-shadow: 0 0 0 0 #81efce88; }
+    100% { box-shadow: 0 0 0 13px #81efce00; }
+  }
+}
+@media screen and (min-width:761px) and (max-width:1250px) {
+  .horizon[data-world] .universe-window { left: 78.6%; }
+  .horizon[data-world] ~ #main-content :is(.page-intro, .project-detail-header, .project-not-found) {
+    padding-inline-end: 37.4vw;
+  }
+  .horizon[data-world] ~ #main-content .page-view h1 {
+    font-size: clamp(2.45rem, 4.8vw, 3.7rem);
+  }
+}

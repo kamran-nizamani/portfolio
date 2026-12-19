@@ -1,5 +1,4 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
-import FeatureScene from './FeatureScene';
 import { INTRO_DURATION_MS, isPlainHome } from '../hooks/useSessionIntro';
 import '../styles/intro-screen.css';
 
@@ -61,14 +60,12 @@ export default function IntroScreen({ onDismiss }) {
       </button>
       <div className="portfolio-intro__content">
         <div className="portfolio-intro__brand-row" aria-hidden="true">
-          <div className="portfolio-intro__shape portfolio-intro__shape--left"><FeatureScene variant="skills" /></div>
           <span className="brand-mark portfolio-intro__mark">k<span>.</span></span>
-          <div className="portfolio-intro__shape portfolio-intro__shape--right"><FeatureScene variant="research" /></div>
         </div>
         <p className="portfolio-intro__name" id="portfolio-intro-name">Kamran Khan.</p>
         <p className="portfolio-intro__tagline">Built with purpose.</p>
-        <p className="portfolio-intro__roles" id="portfolio-intro-description" aria-label="AI Engineer | Full-Stack Developer | Open-Source Contributor">
-          <span>AI Engineer</span><span>Full-Stack Developer</span><span>Open-Source Contributor</span>
+        <p className="portfolio-intro__roles" id="portfolio-intro-description" aria-label="AI Engineer | Full-Stack Developer | Open-source contributor">
+          <span>AI Engineer</span><span>Full-Stack Developer</span><span>Open-source contributor</span>
         </p>
         <div className="portfolio-intro__progress" aria-hidden="true"><span /></div>
       </div>
