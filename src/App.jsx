@@ -91,7 +91,8 @@ function PortfolioRoutes() {
   }
 
   useLayoutEffect(() => {
-    if (reducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
+    // The hero tracks the browser's native scroll. Don't add wheel easing on top.
+    if (reducedMotion || window.matchMedia('(pointer: coarse)').matches || location.pathname === '/') return;
     const lenis = new Lenis({
       duration: 0.7,
       smoothWheel: true,
@@ -110,7 +111,7 @@ function PortfolioRoutes() {
       lenis.destroy();
     };
     // Tear down inertia before RouteEffects positions a new route or anchor.
-  }, [reducedMotion, location.key]);
+  }, [reducedMotion, location.key, location.pathname]);
 
   return (
     <MotionConfig reducedMotion="user">

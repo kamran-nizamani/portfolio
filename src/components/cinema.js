@@ -136,7 +136,7 @@ export function createHeroScene(canvas,{paused=false}={}){
  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);
  camera.position.z=1;
  const compact=matchMedia('(pointer:coarse)').matches || window.innerWidth<760 || (navigator.hardwareConcurrency||8)<=4;
- let ratio=compact?1:Math.min(1.35,window.devicePixelRatio||1);
+ let ratio=1,scrollUntil=0;
  const uniforms={portraitScene:{value:false},size:{value:new THREE.Vector2()},origin:{value:new THREE.Vector2()},mouse:{value:new THREE.Vector2()},scale:{value:1},clockTime:{value:0},progress:{value:0},mask:{value:materialMask()},art:{value:null}};
  let disposed=false,ready=false,lost=false,raf=0,previous=0,elapsed=0,acc=0,slow=0;
  const pointer=new THREE.Vector2();
@@ -144,7 +144,9 @@ export function createHeroScene(canvas,{paused=false}={}){
  const scrollCamera={zoom:0};
  const focus=window.gsap?.quickTo(scrollCamera,'zoom',{duration:.7,ease:'power2.out'});
  function trackScroll(){
-   if(visible&&!paused&&!document.hidden)focus?.(Math.min(1,Math.max(0,scrollY/innerHeight)));
+   if(!visible||paused||document.hidden)return;
+   if(cape.visible)scrollUntil=performance.now()+120;
+   focus?.(Math.min(1,Math.max(0,scrollY/innerHeight)));
  }
  function add(geometry,vs,fs,order,points=false){
    const mat=new THREE.ShaderMaterial({uniforms,vertexShader:vs,fragmentShader:fs,depthTest:false,depthWrite:false,transparent:order>0,side:THREE.DoubleSide});
@@ -182,12 +184,19 @@ export function createHeroScene(canvas,{paused=false}={}){
    frame.scale=still.width/498;
    if(ready&&!lost&&!disposed)draw(0);
  }
+ function fitBuffer(){
+   const {x:w,y:h}=uniforms.size.value;
+   const budget=cape.visible?(compact?430000:1100000):(compact?980000:2550000);
+   const density=Math.min(compact?1:1.35,window.devicePixelRatio||1,Math.sqrt(budget/(w*h)));
+   const quality=cape.visible?ratio:1;
+   renderer.setSize(Math.round(w*density*quality),Math.round(h*density*quality),false);
+ }
  function resize(){
    if(canvas.parentElement.hasAttribute('data-world'))return;
-   const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;
-   uniforms.size.value.set(w,h);
-   renderer.setPixelRatio(Math.min(ratio,Math.sqrt((compact?980000:2550000)/(w*h))));
-   renderer.setSize(w,h,false); reframe();
+   cape.visible=!canvas.parentElement.hasAttribute('data-portrait');
+   uniforms.size.value.set(canvas.clientWidth||innerWidth,canvas.clientHeight||innerHeight);
+   fitBuffer();
+   reframe();
  }
  function draw(dt){
    const h=uniforms.size.value.y;
@@ -213,11 +222,16 @@ export function createHeroScene(canvas,{paused=false}={}){
  function loop(now){
    raf=0;
    if(disposed||paused||lost||document.hidden||!ready)return;
-   const ms=previous?now-previous:(compact?1000/30:1000/60);
-   if(ms>=(compact?31:15.6)){
+   // Scroll translation stays at display speed even when the GPU falls behind.
+   const limited=compact||now<scrollUntil||(cape.visible&&ratio<.8);
+   const ms=previous?now-previous:(limited?1000/30:1000/60);
+   const minFrame=now<scrollUntil&&ratio<=.62?62:limited?31:15.6;
+   if(!previous||ms>=minFrame){
      const dt=Math.min(.05,ms/1000);previous=now;elapsed+=dt;
-     if(ms>(compact?49:27))slow++;else slow=Math.max(0,slow-1);
-     if(slow>24&&ratio>.92){ratio=Math.max(.91,ratio*.87);slow=0;resize();}
+     if(cape.visible&&ratio>.62){
+       slow=ms>(limited?47:27)?slow+1:Math.max(0,slow-1);
+       if(slow>=6){ratio=Math.max(.62,ratio*.78);slow=0;fitBuffer();}
+     }
      draw(dt);
    }
    raf=requestAnimationFrame(loop);
@@ -227,7 +241,7 @@ export function createHeroScene(canvas,{paused=false}={}){
    if(visible&&ready&&!paused&&!document.hidden&&!lost&&!disposed){trackScroll();raf=requestAnimationFrame(loop);}
    else focus?.tween?.pause();
  }
- function move(e){if(paused||e.pointerType==='touch'||innerWidth<=760)return;pointer.set(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);}
+ function move(e){if(!visible||paused||e.pointerType==='touch'||innerWidth<=760)return;pointer.set(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);}
  function leave(){pointer.set(0,0);}
  function onLost(e){e.preventDefault();lost=true;canvas.style.opacity='0';sync();}
  function restore(){lost=false;resize();canvas.style.opacity='1';sync();}

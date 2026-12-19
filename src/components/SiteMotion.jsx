@@ -34,12 +34,23 @@ export default function SiteMotion() {
       '.project-detail-header .project-problem','.research-section-heading',
       '.project-sequence-header','.pr-group-heading','.contact-copy','.resume-toolbar',
     ].join(',')).forEach(el=>reveal.observe(el));
-    function stop(){page.classList.remove('has-light');}
+    const light=page.querySelector('.cursor-light');
+    let lightFrame=0, x=0, y=0;
+    function paintLight(){
+      lightFrame=0;
+      light.style.transform=`translate3d(${x}px,${y}px,0)`;
+      light.style.opacity='1';
+    }
+    function stop(){
+      cancelAnimationFrame(lightFrame);
+      lightFrame=0;
+      light.style.opacity='0';
+    }
     function move(e){
       if(!pointer.matches||e.pointerType==='touch'||root.dataset.glassMotion==='paused')return stop();
-      page.classList.add('has-light');
-      page.style.setProperty('--px',e.clientX+'px');
-      page.style.setProperty('--py',e.clientY+'px');
+      x=e.clientX;
+      y=e.clientY;
+      if(!lightFrame)lightFrame=requestAnimationFrame(paintLight);
     }
     function sync(){
       const paused=document.hidden||root.dataset.glassMotion==='paused';
@@ -51,8 +62,8 @@ export default function SiteMotion() {
     document.addEventListener('visibilitychange',sync);
     document.addEventListener('pointermove',move,{passive:true});
     document.addEventListener('pointerleave',stop);
-    return ()=>{observer.disconnect();reveal.disconnect();for(const tween of active)tween.revert();
+    return ()=>{cancelAnimationFrame(lightFrame);observer.disconnect();reveal.disconnect();for(const tween of active)tween.revert();
       document.removeEventListener('visibilitychange',sync);document.removeEventListener('pointermove',move);document.removeEventListener('pointerleave',stop);};
   },[reduced]);
-  return <div className="cursor-light" aria-hidden="true" />;
+  return <div className="cursor-layer" aria-hidden="true"><div className="cursor-light" /></div>;
 }

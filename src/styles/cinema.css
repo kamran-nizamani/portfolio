@@ -81,8 +81,8 @@ html:has(.horizon) .scroll-progress{background:#65ddc9;box-shadow:none}
 .horizon~.site-footer .brand-mark{background:#15343b;color:#90ebd8;border-color:#7edde166;box-shadow:none}
 .home-page .home-contact{margin-bottom:0}
 .home-page{padding-bottom:75px}
-.cursor-light{position:fixed;inset:0;pointer-events:none;background:radial-gradient(190px circle at var(--px) var(--py),#5fefcf10,transparent 99%);opacity:0;z-index:8}
-.has-light .cursor-light{opacity:1}
+.cursor-layer{position:fixed;inset:0;overflow:clip;pointer-events:none;z-index:8}
+.cursor-light{position:absolute;left:-190px;top:-190px;width:380px;height:380px;pointer-events:none;background:radial-gradient(190px circle,#5fefcf10,transparent 99%);opacity:0;z-index:8}
 .portfolio-intro{color:#f4fffa;background:radial-gradient(ellipse at center,#12363cdb,#030e16f5 68%);backdrop-filter:blur(14px);font-family:Inter,sans-serif}
 .portfolio-intro .portfolio-intro__mark{grid-column:2;background:none;border:0;box-shadow:none;color:white;animation-duration:.45s}
 .portfolio-intro .portfolio-intro__mark>span,.portfolio-intro .portfolio-intro__tagline{color:#86edd7}
