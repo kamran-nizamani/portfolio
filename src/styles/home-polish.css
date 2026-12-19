@@ -4,7 +4,19 @@
     --sky-x: calc(50% + min(24vw, 425px));
     --sky-y: max(360px, 49.5svh);
     --sky-size: min(71vw, max(775px, 115svh), 1270px);
-    background: radial-gradient(ellipse at var(--sky-x) var(--sky-y), #124048, #081923 41%, #030c14 78%);
+    --hero-drift: 0px;
+    position: absolute;
+    inset: 0 0 auto;
+    height: max(702px, 100svh);
+    background: radial-gradient(ellipse at var(--sky-x) var(--sky-y), #0b3650, #061826 44%, #030d16 78%);
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+  .horizon[data-scene="home"] :is(.horizon-still, canvas) {
+    position: absolute;
+    translate: 0 var(--hero-drift);
+  }
+  .horizon[data-scene="home"] > canvas {
+    mask-image: linear-gradient(transparent, #000 7%);
   }
   .horizon[data-scene="home"] .horizon-still {
     left: var(--sky-x);
@@ -14,13 +26,15 @@
     aspect-ratio: 498 / 472;
   }
   .horizon[data-scene="home"]::after {
+    position: absolute;
     background:
-      radial-gradient(ellipse at 9% 40%, #05162455, transparent 51%),
+      radial-gradient(ellipse at 68% 54%, #0869ff0d, transparent 34%),
       linear-gradient(90deg, #030c16e8, #04111bcd 27%, #05121b94 45%, transparent 63%),
-      linear-gradient(0deg,#020c15 0%,transparent 24%,transparent 85%,#020a124d 98%);
+      linear-gradient(0deg,#020c15 0%,transparent 27%,transparent 85%,#020a124d 98%);
   }
   .home-orbit {
     position: absolute;
+    translate: 0 calc(var(--hero-drift) * .95);
     left: calc(var(--sky-x) + var(--sky-size) * .006);
     top: var(--sky-y);
     width: calc(var(--sky-size) * .78);
@@ -36,6 +50,7 @@
     filter: drop-shadow(0 0 5px #7affec);
   }
   .horizon[data-scene="home"]::before {
+    translate: 0 calc(var(--hero-drift) * .4);
     content: "";
     position: absolute;
     inset: 0;
@@ -152,6 +167,7 @@
     border-color: var(--home-edge);
     padding-block: 17px 21px;
   }
+  .home-page .horizon-foot a { text-shadow: 0 1px 4px #04111b; }
   .home-page .horizon-foot::before {
     content: "";
     position: absolute;
@@ -185,13 +201,14 @@
   .horizon[data-scene="home"] {
     --sky-size: min(134vw, 61svh, 780px);
     --sky-x: 50%;
-    --sky-y: calc(94px + var(--sky-size) * .305);
+    --sky-y: calc(94px + var(--sky-size) * .293);
+    height: 100svh;
   }
   .horizon[data-scene="home"]::after {
-    background: linear-gradient(180deg,#030a1333, transparent 17%,
-      transparent calc(var(--sky-y) + var(--sky-size)*.15),
-      #040f19ee calc(var(--sky-y) + var(--sky-size)*.377),
-      #040f19 87%);
+    background: linear-gradient(180deg, #040f1969, transparent 16%,
+      transparent calc(var(--sky-y) + var(--sky-size) * .146),
+      #040f19ed calc(var(--sky-y) + var(--sky-size) * .344),
+      #040f19 calc(var(--sky-y) + var(--sky-size) * .39));
   }
   .home-page { background: linear-gradient(transparent 66svh, #040e18ed 104svh, #04131cee); }
   .home-page .horizon-layout {
@@ -483,11 +500,6 @@
   html:has(.home-page) .desktop-nav a.active::after { width: auto; }
   html:has(.home-page) .site-header .desktop-nav a.active { box-shadow: none; }
 }
-@media screen and (max-width:760px), screen and (max-width:900px) and (orientation:portrait) {
-  /* A phone introduces the artwork above the copy. Scroll both in step to keep
-     the text on its dark backing, including when motion has been paused. */
-  .horizon[data-scene="home"] { position: absolute; height: 100svh; }
-  .horizon[data-scene="home"] :is(.horizon-still,canvas),.horizon[data-scene="home"]::after { position:absolute; }
-  .home-page .horizon-copy .signal { margin-bottom: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .horizon[data-scene="home"] { --hero-drift: 0px !important; }
 }
-

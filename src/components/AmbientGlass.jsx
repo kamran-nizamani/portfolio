@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useMotionPreference } from '../hooks/useMotionPreference';
 import Glyph from './Glyph';
 import HomeOrbit from './HomeOrbit';
+import { followHeroScroll } from './heroScroll.js';
 import UniverseCanvas from './UniverseCanvas';
 
 /** Mount once outside the route tree so navigation reuses the same WebGL scene. */
@@ -15,6 +16,11 @@ export default function AmbientGlass({ home = false, showPortrait = false, world
   const motionPaused = paused || reduceMotion;
   const glInactive = Boolean(world);
   const inactiveRef = useRef(glInactive);
+
+  useLayoutEffect(() => {
+    if (!home || motionPaused) return;
+    return followHeroScroll(canvasRef.current.parentElement);
+  }, [home, motionPaused]);
 
   useLayoutEffect(() => {
     inactiveRef.current = glInactive;

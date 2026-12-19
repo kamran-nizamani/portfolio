@@ -43,16 +43,32 @@ void main(){
    gl_FragColor=vec4(sceneColor*(1.-progress*.33),1.);
    return;
  }
+ 
+ // Sample the foreground about the feet. The cloth vertex shader uses the inverse transform.
+ vec2 anchor=vec2(253.,309.);
+ float closer=1.105+.026*progress;
+ p=anchor+(p-anchor-vec2(0.,progress*7.))/closer;
  vec2 delta=farP-vec2(256.,193.);
  float r=length(delta);
  float planet=1.-smoothstep(143.,151.,r);
  vec2 maskVal=texture2D(mask,uvAt(p)).rg;
  float figure=maskVal.g;
- float ground=smoothstep(289.,319.,p.y);
+ float ground=smoothstep(284.,309.,p.y);
  float theta=0.018*sin(t*.26);
  vec2 spin=mat2(cos(theta),sin(theta),-sin(theta),cos(theta))*delta-delta;
- vec2 q=mix(farP+spin*planet,p,max(ground,figure));
- vec3 plate=sky(q);
+ vec2 q=farP+spin*planet;
+ vec3 back=sky(q);
+ float originalFigure=texture2D(mask,uvAt(q)).g;
+ if(originalFigure>.01 && figure<.99){
+   float shoulder=smoothstep(202.,243.,q.y);
+   vec2 beside=vec2(q.x<246.?213.:294.+shoulder*64.,q.y);
+   back=mix(back,sky(beside),originalFigure);
+ }
+ vec3 plate=mix(back,sky(p),max(ground,figure));
+ // Edge light is sampled only against the background around the cloak.
+ vec2 halo=(p-vec2(251.,179.))/vec2(58.,77.);
+ float light=exp(-dot(halo,halo));
+ plate+=vec3(.003,.075,.135)*light*(1.-figure);
  // Replace the narrow exposed area under the lifted cloth using neighbouring
  // planet colour. Remaining portrait and rock layers keep their source pixels.
  if(maskVal.r>.005 && p.x>267.){
@@ -60,16 +76,17 @@ void main(){
    vec3 behind=mix(sky(vec2(exposed.x,226.)),sky(vec2(exposed.x,298.)),smoothstep(232.,294.,p.y));
    plate=mix(plate,behind,maskVal.r*smoothstep(267.,295.,p.x));
  }
- vec3 col=mix(bg,plate*vec3(.85,1.,1.02),vignette);
+ float clearSky=(1.-figure)*(1.-ground);
+ vec3 grade=mix(plate,vec3(plate.r*.92,plate.g*.977,plate.b*1.045+.20*plate.g),clearSky);
+ vec3 col=mix(bg,grade*vec3(.91,1.,1.025),vignette);
  float atm=exp(-abs(r-151.)*.081);
  float energy=.52+.48*sin(t*1.14+delta.x*.045+delta.y*.052+haze*3.);
  float arc=abs(delta.y+delta.x*.49+24.+22.*(noise(vec2(delta.x*.055,t*.32))-.5)+5.*noise(delta*.18));
  float bolt=exp(-arc*1.25)*pow(max(0.,sin(t*1.7)),10.);
- float clearSky=(1.-figure)*(1.-ground);
- col+=vec3(.075,.46,.38)*clearSky*(atm*(.18+.13*energy)+planet*(.23*energy*smoothstep(.20,.64,plate.g)+.56*bolt));
+ col+=vec3(.048,.43,.65)*clearSky*(atm*(.18+.13*energy)+planet*(.23*energy*smoothstep(.20,.64,plate.g)+.56*bolt));
  float beam=exp(-abs(delta.x+delta.y*.20)*.022)*smoothstep(120.,172.,-delta.y);
- col+=vec3(.05,.32,.32)*beam*(.5+.3*haze);
- col+=vec3(.085,.23,.245)*mist*clearSky*(.12+.32*haze);
+ col+=vec3(.035,.30,.48)*beam*(.5+.3*haze);
+ col+=vec3(.057,.205,.39)*mist*clearSky*(.12+.32*haze);
  col+=vec3(.6,.95,.95)*spark*(.5+.4*sin(t*1.25+star*300.))*(1.-ground)*(1.-figure);
  col*=1.-progress*.33;
  gl_FragColor=vec4(col,1.);
@@ -89,13 +106,15 @@ function materialMask(){
 }
 const clothVS=`
 uniform vec2 size,origin;
-uniform float scale;
+uniform float scale,progress;
 attribute vec3 original;
 varying vec2 vUv;
 varying float fold;
 void main(){
  vUv=original.xy/vec2(498.,472.);
- vec2 xy=(position.xy-vec2(253.,192.))*scale+origin;
+ vec2 anchor=vec2(253.,309.);
+ vec2 actor=anchor+(position.xy-anchor)*(1.105+.026*progress)+vec2(0.,progress*7.);
+ vec2 xy=(actor-vec2(253.,192.))*scale+origin;
  gl_Position=vec4(xy/size*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
  fold=position.z;
 }`;
@@ -117,7 +136,7 @@ export function createHeroScene(canvas,{paused=false}={}){
  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);
  camera.position.z=1;
  const compact=matchMedia('(pointer:coarse)').matches || window.innerWidth<760 || (navigator.hardwareConcurrency||8)<=4;
- let ratio=compact?.88:Math.min(1.35,window.devicePixelRatio||1);
+ let ratio=compact?1:Math.min(1.35,window.devicePixelRatio||1);
  const uniforms={portraitScene:{value:false},size:{value:new THREE.Vector2()},origin:{value:new THREE.Vector2()},mouse:{value:new THREE.Vector2()},scale:{value:1},clockTime:{value:0},progress:{value:0},mask:{value:materialMask()},art:{value:null}};
  let disposed=false,ready=false,lost=false,raf=0,previous=0,elapsed=0,acc=0,slow=0;
  const pointer=new THREE.Vector2();
@@ -156,7 +175,7 @@ export function createHeroScene(canvas,{paused=false}={}){
    uniforms.portraitScene.value=canvas.parentElement.hasAttribute('data-portrait');
    cape.visible=!uniforms.portraitScene.value;
    const still=canvas.previousElementSibling.getBoundingClientRect();
-   // The portrait phone layout scrolls the artwork with its section.
+   // The still and canvas share a translation, so their relative origin stays stable.
    const bounds=canvas.getBoundingClientRect();
    frame.x=still.left-bounds.left+still.width*.508;
    frame.y=still.top-bounds.top+still.height*.4068;
@@ -171,17 +190,16 @@ export function createHeroScene(canvas,{paused=false}={}){
    renderer.setSize(w,h,false); reframe();
  }
  function draw(dt){
-   const {x:w,y:h}=uniforms.size.value,mobile=w<=760;
+   const h=uniforms.size.value.y;
    const pan=uniforms.mouse.value;
    pan.lerp(pointer,1-Math.exp(-4*dt));
    const goal=focus?scrollCamera.zoom:Math.min(1,Math.max(0,scrollY/h));
-   const s=uniforms.progress.value+=(goal-uniforms.progress.value)*(1-Math.exp(-7*dt));
+   uniforms.progress.value+=(goal-uniforms.progress.value)*(1-Math.exp(-7*dt));
    // Keep the mountain layer aligned with the fixed About portrait.
+   uniforms.scale.value=frame.scale;
    if(cape.visible){
-     uniforms.scale.value=frame.scale*(1+.07*s);
-     uniforms.origin.value.set(frame.x+pan.x*8,frame.y+pan.y*6-s*(mobile?36:57));
+     uniforms.origin.value.set(frame.x+pan.x*8,frame.y+pan.y*6);
    }else{
-     uniforms.scale.value=frame.scale;
      uniforms.origin.value.set(frame.x,frame.y);
    }
    uniforms.clockTime.value=elapsed;
@@ -199,7 +217,7 @@ export function createHeroScene(canvas,{paused=false}={}){
    if(ms>=(compact?31:15.6)){
      const dt=Math.min(.05,ms/1000);previous=now;elapsed+=dt;
      if(ms>(compact?49:27))slow++;else slow=Math.max(0,slow-1);
-     if(slow>24&&ratio>.67){ratio=Math.max(.65,ratio*.8);slow=0;resize();}
+     if(slow>24&&ratio>.92){ratio=Math.max(.91,ratio*.87);slow=0;resize();}
      draw(dt);
    }
    raf=requestAnimationFrame(loop);
