@@ -1,5 +1,41 @@
+import { useState } from 'react';
 import { contributions, verifiedAt } from '../data/portfolio';
 import Glyph from './Glyph';
+
+const displayDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+
+// An illustration of the page-boundary decision in docling-parse #519.
+// The slider and drawing share one horizontal coordinate system.
+function PageBoundsDemo() {
+  const [x, move] = useState(186);
+  const left = 80.5;
+  const right = 219.5;
+  const width = 48;
+  const outside = x + width < left || x > right;
+  const inside = x > left && x + width < right;
+  const status = outside ? 'The shape is entirely outside the page.'
+    : inside ? 'The whole shape is on the page.' : 'Part of the shape still overlaps the page.';
+  return (
+    <figure className="bounds-demo">
+      <figcaption>How Docling Parse #519 works</figcaption>
+      <svg viewBox="0 0 300 138" fill="none" aria-hidden="true">
+        <path d="M1 67H299" stroke="#477277" strokeDasharray="2 6" />
+        <rect x={left} width={right - left} y="6" height="126" fill="#0d2936" stroke="#97bfce" rx="3" />
+        <path d="M97 29h41m-41 11h85m-85 63h105m-105 10h69" stroke="#477885" strokeWidth="3" />
+        <rect x={x} width={width} y="50" height="34" rx="3" strokeWidth="2"
+          fill={outside ? '#ffcc8a24' : '#99f8d74a'} stroke={outside ? '#ffcf92' : '#99f8d7'}
+          strokeDasharray={outside ? '4 3' : undefined} />
+      </svg>
+      <label htmlFor="shape-x">Move the shape across the PDF page</label>
+      <input type="range" id="shape-x" min="2" max="250" value={x}
+        onChange={event => move(event.target.valueAsNumber)} aria-valuetext={status} />
+      <output htmlFor="shape-x"><b>{outside ? 'Discard.' : 'Keep.'}</b> {status}</output>
+    </figure>
+  );
+}
+
 function Contribution({ item }) {
   return (
     <article className="pr-row" data-depth-card="contribution">
@@ -24,6 +60,7 @@ function Contribution({ item }) {
           </a>
         </h4>
         <p>{item.summary}</p>
+        {item.mergedAt && <time dateTime={item.mergedAt}>{displayDate.format(new Date(item.mergedAt))}</time>}
       </div>
       <span
         className={
@@ -48,22 +85,10 @@ export default function OpenSource() {
         <div className="oss-intro">
           <p className="section-kicker">OPEN SOURCE</p>
           <h2 id="oss-title">
-            Small changes.
-            <br />
-            Shared impact<span className="accent-text">.</span>
+            Pull request <em>log.</em>
           </h2>
-          <p>
-            I contribute fixes and improvements to tools I learn from and build
-            with.
-          </p>
-          <div className="oss-count">
-            <strong>{merged.length}</strong>
-            <span>
-              selected merged
-              <br />
-              pull requests
-            </span>
-          </div>
+          <p>Try the page boundary fix below, or open a pull request to read the review.</p>
+          <PageBoundsDemo />
           <a
             className="text-link"
             href="https://github.com/kamran-nizamani"
@@ -73,8 +98,7 @@ export default function OpenSource() {
             <Glyph name="github" size={17} /> Explore my GitHub
           </a>
           <p className="verification-note">
-            Status checked <time dateTime={verifiedAt}>13 December 2026</time>.
-            These are selected contributions.
+            Status checked <time dateTime={verifiedAt}>{displayDate.format(new Date(verifiedAt))}</time>.
           </p>
         </div>
         <div className="oss-list">

@@ -9,12 +9,12 @@ const links = [
   { to: '/research', label: 'Research' },
   { to: '/open-source', label: 'Open Source' },
   { to: '/experience', label: 'Experience' },
+  { to: '/skills', label: 'Skills' },
   { to: '/contact', label: 'Contact' },
 ];
 
 const additionalLinks = [
   { to: '/resume', label: 'Resume' },
-  { to: '/skills', label: 'Skills' },
   { to: '/learning', label: 'Learning' },
   { to: '/apply', label: 'Apply / Hire' },
 ];

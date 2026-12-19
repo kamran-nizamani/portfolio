@@ -126,12 +126,10 @@ export default function HomeNetwork() {
     >
       <div className="shell home-network__layout">
         <div className="home-network__copy">
-          <p className="home-network__eyebrow">Connected through the work</p>
-          <h2 id="work-network-title">Where my work connects.</h2>
+          <p className="home-network__eyebrow">Work areas</p>
+          <h2 id="work-network-title">Where my work <em>connects.</em></h2>
           <p className="home-network__intro">
-            I build across interfaces, APIs and AI integrations, and keep learning
-            through open-source contributions and academic research prototypes.
-            Explore the projects and evidence behind each area.
+            A question about a search result can take me from a React interface to a database query, then back to the words in the original document.
           </p>
         </div>
 
@@ -172,7 +170,7 @@ export default function HomeNetwork() {
             </ul>
           </div>
           <figcaption className="home-network__caption" id="work-network-caption">
-            Choose an area to explore
+            Projects, research and open-source work
           </figcaption>
         </figure>
       </div>

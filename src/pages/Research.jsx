@@ -9,15 +9,15 @@ const prototype = moreProjects.find((project) => project.id === 'amanatvote');
 const interests = [
   {
     title: 'Language & meaning',
-    description: 'Emotion-aware NLP and LLM integrations.',
+    description: 'How can a language model respond to emotion when the same words can mean different things in context?',
   },
   {
     title: 'Media authenticity',
-    description: 'Deepfake detection.',
+    description: 'Which signs of manipulation are easier for a CNN to detect than a Vision Transformer?',
   },
   {
     title: 'Explainable systems',
-    description: 'Evaluation and document search.',
+    description: 'Can a reader tell which parts of a document led to its place in a search result?',
   },
 ];
 
@@ -31,8 +31,8 @@ export default function Research() {
     <PageFrame
       name="Research"
       className="research-page"
-      title="Research & exploration."
-      description="Academic interests in AI and data science, explored through practical software and carefully scoped prototypes."
+      title={<>What can we <em>verify?</em></>}
+      description="A voter can check whether their ballot was included. Does that tell them whether the final tally is right? AmanatVote explores the first question. The second stays open."
     >
       <div className="shell research-content">
         {prototype && (
@@ -103,8 +103,7 @@ export default function Research() {
             <p className="section-kicker">ACADEMIC INTERESTS</p>
             <h2 id="research-interests-title">Questions I’m exploring.</h2>
             <p>
-              My interests sit at the intersection of web development, AI,
-              and data science.
+              These questions guide my work on language, images and search.
             </p>
           </div>
           <div className="research-interest-grid">
@@ -123,8 +122,8 @@ export default function Research() {
           aria-labelledby="research-collaboration-title"
         >
           <div>
-            <h2 id="research-collaboration-title">Have a question to explore?</h2>
-            <p>Let’s discuss a research idea, a prototype, or a practical software problem.</p>
+            <h2 id="research-collaboration-title">Research collaborations</h2>
+            <p>I’d like to hear from teams working on evaluation, language or computer vision.</p>
           </div>
           <Link className="button button-secondary" to="/contact">
             Discuss a collaboration

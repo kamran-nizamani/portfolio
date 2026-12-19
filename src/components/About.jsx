@@ -98,12 +98,12 @@ export default function About() {
     <section className="section about-section about-profile" id="about" aria-label="About me details">
       <div className="shell about-profile__layout">
         <section aria-labelledby="about-research-title">
-          <h2 id="about-research-title">What I'm doing now</h2>
+          <h2 id="about-research-title">Current research</h2>
           <div className="about-profile__research">
             {research.map((item) => (
               <article className="about-notes about-profile__card" data-depth-card="about" key={item.title}>
                 <Glyph name={item.icon} size={25} />
-                <p className="about-profile__status">In progress, supervised research</p>
+                <p className="about-profile__status">Supervised research</p>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
@@ -132,7 +132,7 @@ export default function About() {
               <div>
                 <h3>BS Computer Science</h3>
                 <p>Sukkur IBA University</p>
-                <p className="secondary-meta">Expected graduation: 2027</p>
+                <p className="secondary-meta">Expected graduation in 2027</p>
               </div>
             </div>
             <div className="about-profile__coursework">

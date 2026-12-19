@@ -21,7 +21,7 @@ export default function Resume() {
     <PageFrame
       name="Résumé"
       className="resume-page"
-      title="Kamran Khan"
+      title={<>Kamran <em>Khan</em></>}
       description="Full-Stack Developer · Computer Science student"
     >
       <div className="shell resume-content">

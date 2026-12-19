@@ -268,7 +268,7 @@ export default function ProjectDetail({ onDiscussProject }) {
         <figure className="project-detail-figure" data-depth-card="preview">
           <ProjectImage project={project} onPreview={setPreview} fullSize />
           <figcaption className="preview-caption">
-            {project.image ? `${project.imageLabel} · Screenshot of the actual project interface.` : 'Implementation overview based on the reviewed source. No application screenshot is shown.'}
+            {project.image ? `${project.imageLabel} · Project screenshot` : 'Implementation overview from the repository.'}
           </figcaption>
         </figure>
 

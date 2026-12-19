@@ -1,56 +1,21 @@
-import { Link } from 'react-router-dom';
-import FeatureScene from '../components/FeatureScene';
-import ContinuousFlow from '../components/ContinuousFlow';
-import { pageFeatureFlows } from '../data/featureFlows';
+import { Link, useLocation } from 'react-router-dom';
+import ChapterRoute from '../components/ChapterRoute';
 
-const pageScenes = {
-  Projects: 'projects',
-  Research: 'research',
-  'Open source': 'open-source',
-  Skills: 'skills',
-  Learning: 'skills',
-  Experience: 'experience',
-  Contact: 'contact',
-  Apply: 'contact',
-  About: 'about',
-  Résumé: 'resume',
-};
-
-export default function PageFrame({
-  name,
-  title,
-  description,
-  className = '',
-  sceneVariant = pageScenes[name],
-  children,
-}) {
-  const flow = pageFeatureFlows[name];
-
+export default function PageFrame({ name, title, description, className = '', children }) {
+  const { pathname } = useLocation();
   return (
-    <div className={`page-view ${className}${flow ? ' has-page-flow' : ''}`}>
-      <header className={`page-intro shell${sceneVariant ? ' has-feature-scene' : ''}`}>
+    <div className={`page-view ${className}`} data-page={pathname.split('/')[1].toLowerCase()}>
+      <header className="page-intro shell">
         <nav className="page-breadcrumbs" aria-label="Breadcrumb">
           <ol>
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-            <li>
-              <span aria-current="page">{name}</span>
-            </li>
+            <li><Link to="/">Home</Link></li>
+            <li><span aria-current="page">{name}</span></li>
           </ol>
         </nav>
-        <p className="section-kicker">{name}</p>
         <h1 tabIndex={-1}>{title}</h1>
         <p className="page-intro-description">{description}</p>
-        {sceneVariant && (
-          <FeatureScene variant={sceneVariant} className="feature-scene-page" />
-        )}
       </header>
-      {flow && (
-        <div className="feature-flow-page shell">
-          <ContinuousFlow steps={flow.steps} label={flow.label} compact />
-        </div>
-      )}
+      <div className="shell"><ChapterRoute /></div>
       <div className="page-content">{children}</div>
     </div>
   );

@@ -49,8 +49,8 @@ function ContactPage() {
   return (
     <PageFrame
       name="Contact"
-      title="Start a conversation."
-      description="An internship, a freelance project, or something we can build together."
+      title={<>Get in <em>touch.</em></>}
+      description="I’m based in Sukkur, Pakistan. I’m open to internships, remote work and open-source collaborations."
     >
       <Contact projectRequest={request} />
     </PageFrame>
@@ -143,8 +143,8 @@ function PortfolioRoutes() {
                 <PageFrame
                   name="Projects"
                   className="project-collection-page"
-                  title="Work you can explore."
-                  description="The problems, implementations, and decisions behind my selected software projects."
+                  title={<>Software I’ve <em>built.</em></>}
+                  description="I started with questions I had as a developer. How do I check an agent’s work? Where do I start reading a repository? Which document matched a query?"
                 >
                   <Projects
                     selectedSkill={selectedSkill}
@@ -163,8 +163,8 @@ function PortfolioRoutes() {
               element={
                 <PageFrame
                   name="Open source"
-                  title="Contributing in the open."
-                  description="Selected pull requests, their engineering context, and their checked review status."
+                  title={<>Working <em>upstream.</em></>}
+                  description="I’ve worked on how Docling reads PDFs and how Transformers accepts images. Each change below links to the original review."
                 >
                   <OpenSource />
                 </PageFrame>
@@ -175,8 +175,8 @@ function PortfolioRoutes() {
               element={
                 <PageFrame
                   name="About"
-                  title="About me"
-                  description="I'm a Computer Science student at Sukkur IBA University (expected graduation 2027). I build full-stack web applications and work on applied AI, with a growing focus on cybersecurity. I like turning ideas into working software, from the interface to the API and the model behind it."
+                  title={<>I’m <em>Kamran.</em></>}
+                  description="I study Computer Science at Sukkur IBA University and expect to graduate in 2027. I’m drawn to the parts of software you can’t see from the interface, like how a search result is ranked or a model reads a face."
                 >
                   <About />
                   <div className="shell page-related-links">
@@ -195,8 +195,8 @@ function PortfolioRoutes() {
               element={
                 <PageFrame
                   name="Skills"
-                  title="A toolkit grounded in projects."
-                  description="Choose a technology to see where it is used, inspect the source, and understand my contribution."
+                  title={<>Tools in <em>practice.</em></>}
+                  description="Follow a language or framework into a project, down to the source file where I used it."
                 >
                   <Skills
                     selectedSkill={selectedSkill}
@@ -210,8 +210,8 @@ function PortfolioRoutes() {
               element={
                 <PageFrame
                   name="Learning"
-                  title="Always something to learn."
-                  description="A focused record of coursework alongside my Computer Science studies."
+                  title={<>My <em>coursework.</em></>}
+                  description="Alongside my degree, I’ve taken courses on data analysis, AI and cybersecurity."
                 >
                   <Certifications />
                   <div className="shell page-related-links">

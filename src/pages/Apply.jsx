@@ -7,8 +7,8 @@ export default function Apply() {
     <PageFrame
       name="Apply"
       className="apply-page"
-      title="Good work starts with a conversation."
-      description="Have an internship opportunity, a freelance brief or an idea for a collaboration? Let’s find the right fit."
+      title={<>Work <em>with me.</em></>}
+      description="I’d like to hear about the team, the problem you’re working on and where I could help."
     >
       <div className="shell apply-introduction" data-depth-card="contact">
         <div className="apply-availability">

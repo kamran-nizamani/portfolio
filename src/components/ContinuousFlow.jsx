@@ -77,7 +77,6 @@ export default function ContinuousFlow({
         <span className="continuous-flow__label" id={`${captionId}-label`}>
           {label}
         </span>
-        <span className="continuous-flow__note">Workflow illustration</span>
         <ol className="continuous-flow__sequence" id={`${captionId}-sequence`}>
           {steps.map((step, index) => <li key={step.id ?? index}>{step.label}</li>)}
         </ol>

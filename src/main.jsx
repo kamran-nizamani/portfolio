@@ -10,6 +10,7 @@ import './styles/cinema.css'
 import './styles/sitewide.css'
 import './styles/universe.css'
 import './styles/home-polish.css'
+import './styles/chapters.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

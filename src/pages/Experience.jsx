@@ -10,20 +10,20 @@ export default function Experience({ selectedSkill, onSelectSkill }) {
     <PageFrame
       name="Experience"
       className="experience-page"
-      title="Experience, built through practice."
-      description="Software projects, open-source contributions and Computer Science studies. Explore the work behind the skills."
+      title={<>From class <em>to code.</em></>}
+      description="My experience comes from university projects, building software with teammates and contributing fixes to open-source libraries."
     >
       <div className="shell experience-intro" data-depth-card="experience">
         <div>
           <p className="section-kicker">Education</p>
           <h2>B.S. Computer Science</h2>
           <p>Sukkur IBA University</p>
-          <p>2023–2027 · Expected graduation</p>
+          <p>Started in 2023 · Expected graduation in 2027</p>
         </div>
         <div>
           <p className="section-kicker">Direction</p>
-          <h2>Practical systems. Continuous learning.</h2>
-          <p>Full-stack development, AI engineering and data science, with hands-on learning through software projects and open-source work.</p>
+          <h2>Full-stack development & applied AI</h2>
+          <p>On a team search project, I worked on document extraction, Supabase integration and the interface for reading results.</p>
           <Link className="text-link" to="/research">Explore my research interests</Link>
         </div>
       </div>

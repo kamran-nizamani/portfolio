@@ -299,11 +299,10 @@ export default function Contact({ projectRequest, headingLevel = 'h2' } = {}) {
           <div className="contact-copy">
             <p className="section-kicker">Contact</p>
             <Heading id="contact-heading" className="section-heading">
-              Let’s build something useful.
+              Email me <em>directly.</em>
             </Heading>
             <p>
-              Have an internship, a project, or an idea worth exploring? Tell me
-              what you’re working on.
+              Use my address below or put together a draft. You review and send it in your email app.
             </p>
             <a href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL} <MailIcon />

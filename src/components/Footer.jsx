@@ -13,7 +13,7 @@ export default function Footer() {
             kamran<span className="brand-domain">.dev</span>
           </span>
         </Link>
-        <p>Useful software. Thoughtful engineering.</p>
+        <p>Sukkur, Pakistan · Open to remote work</p>
         <div className="footer-links">
           <a href="https://www.linkedin.com/in/kamran-khan22" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a

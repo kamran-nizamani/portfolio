@@ -77,16 +77,16 @@ void main(){
    plate=mix(plate,behind,maskVal.r*smoothstep(267.,295.,p.x));
  }
  float clearSky=(1.-figure)*(1.-ground);
- vec3 grade=mix(plate,vec3(plate.r*.92,plate.g*.977,plate.b*1.045+.20*plate.g),clearSky);
+ vec3 grade=mix(plate,vec3(plate.r*.92,plate.g*1.035,plate.b*.994+.07*plate.g),clearSky);
  vec3 col=mix(bg,grade*vec3(.91,1.,1.025),vignette);
  float atm=exp(-abs(r-151.)*.081);
  float energy=.52+.48*sin(t*1.14+delta.x*.045+delta.y*.052+haze*3.);
  float arc=abs(delta.y+delta.x*.49+24.+22.*(noise(vec2(delta.x*.055,t*.32))-.5)+5.*noise(delta*.18));
  float bolt=exp(-arc*1.25)*pow(max(0.,sin(t*1.7)),10.);
- col+=vec3(.048,.43,.65)*clearSky*(atm*(.18+.13*energy)+planet*(.23*energy*smoothstep(.20,.64,plate.g)+.56*bolt));
+ col+=vec3(.045,.48,.54)*clearSky*(atm*(.18+.13*energy)+planet*(.23*energy*smoothstep(.20,.64,plate.g)+.56*bolt));
  float beam=exp(-abs(delta.x+delta.y*.20)*.022)*smoothstep(120.,172.,-delta.y);
  col+=vec3(.035,.30,.48)*beam*(.5+.3*haze);
- col+=vec3(.057,.205,.39)*mist*clearSky*(.12+.32*haze);
+ col+=vec3(.054,.25,.31)*mist*clearSky*(.12+.32*haze);
  col+=vec3(.6,.95,.95)*spark*(.5+.4*sin(t*1.25+star*300.))*(1.-ground)*(1.-figure);
  col*=1.-progress*.33;
  gl_FragColor=vec4(col,1.);

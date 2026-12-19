@@ -128,7 +128,7 @@ export function PreviewDialog({ project, onClose }) {
         height={imageSizes[project.id]?.height}
       />
       <p className="preview-caption">
-        {project.notice || 'Screenshot of the actual project interface.'}
+        {project.notice || 'Project screenshot.'}
       </p>
       <ProjectActions project={project} />
     </dialog>
@@ -142,7 +142,7 @@ export function ProjectImage({ project, onPreview, fullSize = false }) {
         <p className="section-kicker">Implementation overview</p>
         <strong>{project.name}</strong>
         <ul>{project.previewItems.map((item) => <li key={item}><Glyph name="check" size={16} /> {item}</li>)}</ul>
-        <p className="source-preview-note">Interface screenshot not available.</p>
+        
       </div>
     );
   }
@@ -178,7 +178,7 @@ export function ProjectImage({ project, onPreview, fullSize = false }) {
         />
       </span>
       <span className="preview-hint">
-        View actual interface <Glyph name="plus" size={14} />
+        Enlarge screenshot <Glyph name="plus" size={14} />
       </span>
     </button>
   );

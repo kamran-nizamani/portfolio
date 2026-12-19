@@ -29,12 +29,11 @@ export default function Skills({ selectedSkill, onSelectSkill }) {
       <div className="shell">
         <div className="section-heading compact">
           <div>
-            <p className="section-kicker">THE TOOLKIT</p>
-            <h2 id="skills-title">From technology to real work.</h2>
+            <p className="section-kicker">TECHNOLOGIES</p>
+            <h2 id="skills-title">Inside the <em>code.</em></h2>
           </div>
           <p>
-            Select a technology to explore its implementation and my
-            contribution.
+            Each tool links to examples from my repositories.
           </p>
         </div>
         <div className="skills-grid interactive-skills">
@@ -161,11 +160,10 @@ export default function Skills({ selectedSkill, onSelectSkill }) {
               </span>
               <div>
                 <h3 id="skill-evidence-title">
-                  Pick a technology. See it in a project.
+                  Where did I use it?
                 </h3>
                 <p>
-                  Explore the source, understand the implementation, and see the
-                  part I contributed.
+                  Choose a tool above to see my contribution and the relevant source files.
                 </p>
               </div>
             </div>

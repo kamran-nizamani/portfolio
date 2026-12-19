@@ -9,9 +9,9 @@ export default function Certifications() {
     >
       <div className="shell learning-grid">
         <div>
-          <p className="section-kicker">CONTINUOUS LEARNING</p>
+          <p className="section-kicker">COURSE RECORD</p>
           <h2 id="learning-title">
-            Learning beyond the classroom<span className="accent-text">.</span>
+            Outside the classroom<span className="accent-text">.</span>
           </h2>
           <p>Coursework across AI, data analysis, and cybersecurity.</p>
           <span className="learning-count">
