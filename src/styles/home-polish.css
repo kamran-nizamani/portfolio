@@ -205,59 +205,6 @@
   .home-page .horizon-actions .button { padding: 12px 14px; font-size: .87rem; }
   .home-page .shortcuts { gap: 0 12px; }
 }
-@media screen and (max-width:760px), screen and (max-width:900px) and (orientation:portrait) {
-  .horizon[data-scene="home"] {
-    --sky-size: min(134vw, 61svh, 780px);
-    --sky-x: 50%;
-    --sky-y: calc(94px + var(--sky-size) * .293);
-    height: 100svh;
-  }
-  .horizon[data-scene="home"] > canvas {
-    left: 0;
-    width: 100%;
-    height: min(100%, calc(var(--sky-y) + var(--sky-size) * .40));
-    mask-image: linear-gradient(transparent, #000 7%);
-  }
-  .horizon[data-scene="home"]::after {
-    background: linear-gradient(180deg, #040f1969, transparent 16%,
-      transparent calc(var(--sky-y) + var(--sky-size) * .146),
-      #040f19ed calc(var(--sky-y) + var(--sky-size) * .344),
-      #040f19 calc(var(--sky-y) + var(--sky-size) * .39));
-  }
-  .home-page { background: linear-gradient(transparent 66svh, #040e18ed 104svh, #04131cee); }
-  .home-page .horizon-layout {
-    display: block;
-    min-height: 0;
-    padding-top: calc(32px + min(84.4vw,38.43svh,491px));
-  }
-  .home-page .horizon-copy { width: 100%; text-align: center; padding: 0 0 24px; }
-  .home-page .signal { font-size: .78rem; justify-content: center; margin-bottom: 15px; }
-  .home-page .horizon-copy h1 { font-size: clamp(2rem, 13.65vw, 4.2rem); margin-left: 0; }
-  .home-page .horizon-copy .motto { font-size: clamp(1.85rem, 8.25vw, 2.85rem); margin: 4px 0 0; }
-  .home-page .horizon-copy .roles {
-    justify-content: center; gap: 0 12px; line-height: 1.53;
-    margin: 16px 0 10px; max-width: none; font-size: .93rem;
-  }
-  .home-page .roles span + span::before { margin-right:12px; }
-  .home-page .horizon-copy .statement { max-width: 51ch; margin-inline: auto; line-height: 1.59; text-wrap: balance; }
-  .home-page .horizon-actions { justify-content: center; margin: 20px auto 7px; max-width: 410px; gap: 10px; }
-  .home-page .horizon-actions .button { flex: 1 0 auto; padding: 11px 12px; font-size: .896rem; min-height: 49px; gap: 8px; }
-  .home-page .shortcuts { justify-content: center; gap: 0 18px; }
-  .home-page .shortcuts a { color: #c6d7db; }
-  .home-page .horizon-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; padding-block: 17px; }
-  .home-page .horizon-foot > :nth-child(2) { display: flex; }
-  .home-page .horizon-foot > a:first-child { justify-content: center; flex-basis: 100%; color: #98edde; margin-bottom: 10px; }
-  .home-page .horizon-foot > * { font-size: .81rem; }
-}
-@media screen and (max-width:390px) {
-  .home-page .shortcuts { gap: 0 13px; }
-  .home-page .shortcuts a { font-size: .79rem; gap: 5px; }
-  .home-page .horizon-actions .button { font-size: .855rem; padding-inline: 10px; gap: 6px; }
-}
-@media screen and (max-width:350px) {
-  .home-page .horizon-actions .button { flex-basis: 100%; }
-  .home-page .shortcuts a .glyph { display:none; }
-}
 /* Shared rhythm and contrast below the first screen. */
 @media screen {
   .home-page :is(.home-network,.section) { padding-block: clamp(40px,4.25vw,75px); }

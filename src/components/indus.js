@@ -70,7 +70,7 @@ export function createHeroScene(canvas,{paused=false}={}){
     if(disposed)return;
     width=host.clientWidth; height=host.clientHeight;
     if(!width||!height)return;
-    small=matchMedia('(max-width:760px),(max-width:900px) and (orientation:portrait)').matches;
+    small=getComputedStyle(host).getPropertyValue('--river-stacked').trim() === '1';
     const budget=small ? 610000 : 1580000;
     const ratio=Math.min(devicePixelRatio,small ? 2 : 1.45,Math.sqrt(budget/(width*height)))*(width*height>760000 ? quality : 1);
     renderer.setSize(Math.round(width*ratio),Math.round(height*ratio),false);

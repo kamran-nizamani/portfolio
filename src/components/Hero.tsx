@@ -12,7 +12,7 @@ function playStillRiver(event: React.MouseEvent<HTMLElement>) {
   const rect = river.getBoundingClientRect();
   const y = (event.clientY - rect.top) / rect.height;
   const x = (event.clientX - rect.left) / rect.width;
-  const small = matchMedia('(max-width:760px),(max-width:900px) and (orientation:portrait)').matches;
+  const small = getComputedStyle(river).getPropertyValue('--river-stacked').trim() === '1';
   if (y > (small ? .49 : .55) && y < .89 && (small || x > .4)) water('ripple',x,true);
 }
 

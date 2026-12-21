@@ -2,8 +2,7 @@
    cover it smoothly once the sun has set. */
 @media screen {
   .horizon[data-scene="home"] {
-    --river-height: max(702px,100svh);
-    height: var(--river-height);
+    height: max(702px,100svh);
     background: #041019;
     mask-image: linear-gradient(#000 82%, transparent);
     transform: translateY(var(--river-follow, 0px));
@@ -41,18 +40,125 @@
     background:linear-gradient(180deg,#04101940,#041019 17%);
   }
 }
-@media screen and (max-width:760px),screen and (max-width:900px) and (orientation:portrait) {
+/* One layout decision for the scene, the copy and the hit targets. Some
+   portrait browsers report a desktop-sized layout viewport. */
+@media screen and (max-width:760px), screen and (max-width:1100px) and (orientation:portrait) {
+  :root {
+    --river-height: clamp(250px, min(94vw, 40svh), 510px);
+    --river-top: 72px;
+    --hero-text: 1rem;
+  }
   .horizon[data-scene="home"] {
-    --river-height:clamp(315px,min(97vw,45svh),485px);
-    top:72px;
-    mask-image: linear-gradient(#000 80%,transparent 100%);
+    --river-stacked: 1;
+    top: var(--river-top);
+    height: var(--river-height);
+    mask-image: linear-gradient(#000 80%,transparent);
   }
   .horizon[data-scene="home"]::after { background: linear-gradient(0deg,#04101980, transparent 18%); }
   .horizon[data-scene="home"] .horizon-still {
-    background-size:66% auto,cover; background-position:94% 77%, 79% 50%;
+    background-size:66% auto,cover;
+    background-position:94% 77%, 79% 50%;
   }
   .horizon[data-scene="home"] .horizon-still::after { width:9vw; left:61%; top:14%; }
-  #main-content .home-page .horizon-layout {padding-top:calc(clamp(315px,min(97vw,45svh),485px) + 5px)}
+  .home-page { background: linear-gradient(transparent 66svh, #040e18ed 104svh, #04131cee); }
+  #main-content .home-page .horizon-layout {
+    display:block;
+    min-height:0;
+    padding-top:calc(var(--river-height) + .35 * var(--hero-text));
+  }
+  .site-header.menu-open ~ #main-content .home-page .horizon-layout { padding-top:1.5rem; }
+  .site-header.menu-open ~ #main-content .river-controls { display:none; }
+  #main-content .home-page .horizon-copy {
+    width:100%;
+    padding:0 0 1.1em;
+    text-align:center;
+    font-size:var(--hero-text);
+  }
+  #main-content .home-page .horizon-copy .signal {
+    font-size:.79em;
+    justify-content:center;
+    margin-bottom:1.15em;
+  }
+  #main-content .home-page .horizon-copy .signature {
+    width:100%;
+    --display:clamp(2.7rem, 12.35vw, max(5rem, 3.5 * var(--hero-text)));
+    margin-bottom:.9em;
+  }
+  #main-content .home-page .signature h1 { line-height:1; letter-spacing:-.054em; margin:0; }
+  #main-content .home-page .signature h1 em { display:inline; }
+  #main-content .signature .byline {
+    position:static;
+    border:0;
+    padding:0;
+    margin:.85em 0 0;
+    line-height:1.55;
+    font-size:.89em;
+    text-wrap:balance;
+  }
+  .signature .byline br:first-of-type { display:none; }
+  .signature .byline span { white-space:nowrap; }
+  .signature .byline span:nth-of-type(2)::before { content:'·'; padding:0 .52em; color:var(--starlight); }
+  #main-content .home-page .horizon-copy .statement {
+    margin-inline:auto;
+    max-width:min(100%,46ch);
+    font-size:1em;
+    line-height:1.55;
+    text-wrap:balance;
+  }
+  #main-content .home-page .horizon-copy .horizon-actions {
+    margin:1.15em auto .45em;
+    justify-content:center;
+    max-width:25.6em;
+    gap:.6em;
+  }
+  #main-content .home-page .horizon-copy .horizon-actions .button {
+    flex:1 0 auto;
+    padding:.72em .8em;
+    gap:.5em;
+    font-size:.875em;
+    min-height:3.43em;
+    border-radius:.56em;
+  }
+  #main-content .home-page .horizon-copy .shortcuts { justify-content:center; gap:0 .92em; }
+  #main-content .home-page .horizon-copy .shortcuts a { font-size:.81em; min-height:3.25em; gap:.4em; }
+  .home-page .horizon-copy :is(.shortcuts, .horizon-actions) .glyph { width:1.25em; height:1.25em; }
+}
+@media screen and (max-width:385px) {
+  #main-content .home-page .horizon-copy .shortcuts { gap:0 11px; }
+  #main-content .home-page .horizon-copy .shortcuts a { gap:4px; font-size:.78rem; }
+}
+@media screen and (max-width:350px) {
+  #main-content .home-page .horizon-copy .horizon-actions .button { flex-basis:100%; }
+  .home-page .shortcuts a .glyph { display:none; }
+}
+
+/* Keep the physical size of the text and controls on tall, zoomed-out screens. */
+@media screen and (min-width:500px) and (max-width:1100px) and (max-aspect-ratio:2/3) {
+  :root {
+    font-size: max(100%, 2.65vw);
+    --orbit-top: max(84px, 16.5vw);
+    --river-top: 15vw;
+    --river-height: min(91vw,38svh);
+    --hero-text: max(1rem,3.78vw);
+  }
+  html:has(.horizon) .site-header .nav-shell { min-height:var(--river-top); }
+  html:has(.horizon) .site-header .brand { font-size:4.3vw; gap:2vw; }
+  .site-header .brand .nav-portrait { width:9vw; height:9vw; }
+  .site-header .nav-actions { gap:1.5vw; }
+  html:has(.horizon) .site-header .nav-actions :is(.scene-sound,.ambient-motion-toggle,.menu-toggle) {
+    width:10vw; height:10vw; padding:0; border-radius:50%;
+  }
+  .site-header .nav-actions .scene-sound span { display:none; }
+  .site-header .nav-actions button svg { width:4.8vw; height:4.8vw; }
+  html:has(.horizon) .site-header .mobile-nav > a { font-size:3.55vw; padding-inline:3vw; min-height:11vw; }
+  html:has(.horizon) .site-header.menu-open .mobile-nav:not([hidden]) { max-height:calc(100dvh - var(--river-top) - 2px); }
+  .chapter-route { min-height:12vw; }
+  .chapter-next span { display:none; }
+  #main-content .home-page .horizon-copy { padding-bottom:.65em; }
+  .home-page .horizon-copy .signal > span { width:.65em; height:.65em; }
+  .home-page .chapter-route { font-size:3.45vw; min-height:13vw; }
+  .home-page .map-launch span { font-size:.75em; }
+  .home-page .chapter-route svg { width:1.25em; height:1.25em; }
 }
 
 /* Only the two painted regions respond. Text and portfolio links stay above them. */
