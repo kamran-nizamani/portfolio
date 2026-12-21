@@ -13,6 +13,7 @@ import './styles/home-polish.css'
 import './styles/chapters.css'
 import './styles/indus.css'
 import './styles/sound.css'
+import './styles/install.css'
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing application root');
@@ -21,3 +22,10 @@ ReactDOM.createRoot(root).render(
     <App />
   </React.StrictMode>
 )
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
+      .catch(error => console.warn('Offline launch unavailable', error))
+  }, { once: true })
+}

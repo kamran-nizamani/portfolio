@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { notFoundMeta, routeDefinitions } from '../src/data/routes.js';
@@ -126,11 +127,35 @@ export async function buildRoutePages(
   return { routes: routeDefinitions.length, files };
 }
 
+/** Precache only the shell and the home scene, never the entire project gallery. */
+export async function buildWorker(outputRoot = resolve(projectRoot, 'dist')) {
+  const assets = (await readdir(resolve(outputRoot, 'assets')))
+    .filter(file => /\.(css|js)$/.test(file))
+    .sort()
+    .map(file => '/assets/' + file);
+  const files = [
+    '/index.html', '/manifest.webmanifest', '/favicon.svg',
+    '/icons/k-180.png', '/icons/k-192.png', '/icons/k-512.png',
+    '/fonts/SpaceGrotesk.ttf', '/fonts/Manrope.ttf', '/vendor/gsap.min.js',
+    '/ind-sky.webp', '/ind-skiff.webp', '/profile.png', ...assets,
+  ];
+  const worker = await readFile(resolve(projectRoot, 'scripts/portfolio-worker.js'), 'utf8');
+  const digest = createHash('sha256').update(worker);
+  for (const file of files) {
+    digest.update(file).update(await readFile(resolve(outputRoot, file.slice(1))));
+  }
+  const version = digest.digest('hex').slice(0, 16);
+  await writeFile(resolve(outputRoot, 'sw.js'),
+    worker.replace('__VERSION__', version).replace("['__FILES__']", JSON.stringify(files)),
+    'utf8');
+}
+
 if (
   process.argv[1] &&
   pathToFileURL(resolve(process.argv[1])).href === import.meta.url
 ) {
   const result = await buildRoutePages();
+  await buildWorker();
   console.log(
     `Generated ${result.routes} route entry pages, 404.html, and sitemap.xml.`,
   );

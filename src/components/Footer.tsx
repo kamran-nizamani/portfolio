@@ -4,7 +4,7 @@ import Glyph from './Glyph';
 
 const year = new Date().getFullYear();
 
-export default function Footer() {
+export default function Footer({ onInstall }: { onInstall?: () => void }) {
   return (
     <footer className="site-footer">
       <div className="shell footer-inner">
@@ -18,6 +18,11 @@ export default function Footer() {
             </span>
           </Link>
           <p>Sukkur, Pakistan · Open to remote work</p>
+          {onInstall && (
+            <button type="button" className="install-again" onClick={onInstall}>
+              <Glyph name="download" size={17} /> Install app
+            </button>
+          )}
           <div className="footer-links">
             <a href="https://www.linkedin.com/in/kamran-khan22" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a

@@ -324,7 +324,7 @@ assert(
 );
 assert.match(
   app,
-  /<\/main>[\s\S]*?<Footer \/>[\s\S]*?<ScrollToTop \/>[\s\S]*?\{intro\.show && <IntroScreen onDismiss=\{intro\.dismiss\} \/>\}/,
+  /<\/main>[\s\S]*?<Footer onInstall=\{install\.request\} \/>[\s\S]*?<ScrollToTop \/>[\s\S]*?\{intro\.show && <IntroScreen onDismiss=\{intro\.dismiss\} \/>\}/,
   'The session intro must remain an overlay after the mounted portfolio',
 );
 assert(!app.includes('<GitHubStats'), 'Avoid incomplete aggregate metrics');

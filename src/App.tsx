@@ -16,6 +16,7 @@ import { useFeatureDepth } from './hooks/useFeatureDepth';
 import { ContactDraftProvider } from './context/ContactDraftContext';
 import RouteEffects from './components/RouteEffects';
 import Navbar from './components/Navbar';
+import { useAppInstall } from './hooks/useAppInstall';
 import AmbientGlass from './components/AmbientGlass';
 import { worldFor } from './data/worlds.js';
 import SiteMotion from './components/SiteMotion';
@@ -84,6 +85,7 @@ function PortfolioRoutes() {
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [motionControlTarget, setMotionControlTarget] = useState<HTMLDivElement | null>(null);
   const intro = useSessionIntro(location, reducedMotion);
+  const install = useAppInstall();
   useFeatureDepth(location.pathname);
 
   function discussProject(projectId: string) {
@@ -121,6 +123,7 @@ function PortfolioRoutes() {
       </a>
       <RouteEffects />
       <Navbar motionControlRef={setMotionControlTarget} />
+      {install.offer}
       <AmbientGlass
         home={location.pathname === '/'}
         showPortrait={isAbout}
@@ -222,7 +225,8 @@ function PortfolioRoutes() {
           </Routes>
         </div>
       </main>
-      <Footer />
+      <Footer onInstall={install.request} />
+      {install.guide}
       <ScrollToTop />
       {intro.show && <IntroScreen onDismiss={intro.dismiss} />}
     </MotionConfig>

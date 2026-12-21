@@ -1,0 +1,92 @@
+/* Reserve space for the offer so the moon and project links stay tappable. */
+.install-offer { display:none; }
+.install-row, .install-guide form, .install-again, .install-dismiss {
+  display:flex;
+  align-items:center;
+  gap:.7em;
+}
+.install-row img, .install-guide img { border-radius:23%; }
+.install-action, .install-dismiss, .install-again, .install-close {
+  min-height:44px;
+  border:0;
+  cursor:pointer;
+  font:600 .92rem/1.2 'Space Grotesk',sans-serif;
+}
+.install-again, .install-dismiss, .install-close {
+  background:transparent;
+  color:var(--mint,#91ead8);
+  padding:0;
+}
+.install-again { width:fit-content; }
+.install-again:hover, .install-close:hover { text-decoration:underline; }
+.install-action {
+  background:#99f8d7;
+  color:#061b1c;
+  border-radius:2em;
+  padding:.7em 1.35em;
+}
+.install-action:hover { background:#befde9; }
+.install-action:active { transform:translateY(1px); }
+.install-dismiss {
+  color:#c4dadf;
+  justify-content:center;
+  width:44px;
+  margin-right:-.6em;
+}
+:is(.install-row, .install-guide, .footer-grid) button:focus-visible {
+  outline:2px solid #a0f6dd;
+  outline-offset:3px;
+}
+@media screen and (max-width:760px), screen and (max-width:1100px) and (orientation:portrait) {
+  :root { --offer-height:max(68px,4.35rem); }
+  .install-offer {
+    display:block;
+    position:relative;
+    background:#0c242e;
+    border-bottom:1px solid #9ee5dc36;
+    height:var(--offer-height);
+  }
+  .install-row { height:100%; font-size:1rem; }
+  .install-row img { width:2.6em; height:2.6em; }
+  .install-row div { flex:1; min-width:0; }
+  .install-row strong, .install-row span {
+    display:block;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .install-row strong { font:600 1em/1.3 'Space Grotesk',sans-serif; color:#f0f9f8; }
+  .install-row span { font-size:.8em; line-height:1.45; color:#b3ccd0; }
+  .install-row button { min-height:max(44px,2.9em); }
+  .install-dismiss { width:max(44px,2.9em); }
+  .install-dismiss svg { width:1.3em; height:1.3em; }
+  .site-header.menu-open ~ .install-offer { display:none; }
+  .install-offer ~ .horizon[data-scene="home"] {
+    top:calc(var(--river-top) + var(--offer-height));
+  }
+  .install-offer ~ .horizon[data-scene="inner"] { translate:0 var(--offer-height); }
+}
+@media screen and (max-width:365px) {
+  .install-row { gap:.42em; font-size:.9rem; }
+  .install-row .install-action { padding-inline:1em; }
+}
+.install-guide {
+  box-sizing:border-box;
+  width:min(calc(100% - 2rem),25rem);
+  max-height:90dvh;
+  margin:auto;
+  padding:1.5rem;
+  border:1px solid #96ded645;
+  border-radius:1.25rem;
+  background:#092029;
+  color:#edf9f7;
+  box-shadow:0 20px 70px #0007;
+}
+.install-guide::backdrop { background:#01080dba; }
+.install-guide h2 { margin:1rem 0; font:600 1.55rem/1.16 'Space Grotesk',sans-serif; letter-spacing:-.025em; }
+.install-guide ol { margin:0; padding-left:1.35em; list-style:decimal; color:#c2d5dd; line-height:1.55; }
+.install-guide li { margin:.6em 0; padding-left:.25em; }
+.install-guide li::marker { color:#99f8d7; }
+.install-guide b { color:#f2fcfa; }
+.install-guide form { justify-content:flex-end; margin-top:1.1rem; gap:1.4em; }
+@media print { .install-offer,.install-again,.install-guide { display:none; } }
