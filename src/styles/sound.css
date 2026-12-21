@@ -1,0 +1,25 @@
+@media screen {
+  .site-header .nav-actions .scene-sound {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    flex:0 0 auto; height:44px; width:44px; padding:0;
+    background:#86dacc09; border:1px solid #bad4d94f; color:#cfefea;
+    border-radius:24px; cursor:pointer; font:550 .86rem/1 "Space Grotesk",sans-serif;
+    touch-action:manipulation;
+  }
+  .site-header .scene-sound span {display:none}
+  .site-header .nav-actions .scene-sound:is(:hover,[aria-pressed=true]) {
+    background:#75d9c416; color:#90f2db; border-color:#76ecd289;
+  }
+  .site-header .scene-sound:focus-visible {outline:2px solid #9bfce5; outline-offset:3px}
+}
+@media screen and (min-width:1450px), screen and (min-width:540px) and (max-width:1100px) {
+  .site-header .nav-actions .scene-sound {width:119px}
+  .site-header .scene-sound span {display:inline}
+}
+@media screen and (max-width:405px) {
+  html:has(.horizon) .site-header .nav-shell {gap:6px}
+  .site-header .nav-actions {gap:5px}
+  html:has(.horizon) .site-header .brand {gap:7px;font-size:1.07rem}
+  .site-header .brand .nav-portrait {width:36px;height:36px}
+}
+@media print {.scene-sound {display:none}}

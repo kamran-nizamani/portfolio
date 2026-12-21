@@ -132,8 +132,7 @@
     border-color: #72dfca94;
     box-shadow: 0 14px 42px #0004, inset 0 0 32px #73fcdd06;
   }
-  #main-content .page-view :is(.tech-tags li,.subtle-tag,.about-profile__status,.learning-count,
-    .source-preview-icon,.course-icon,.research-status,.resume-merged,.preview-hint,
+  #main-content .page-view :is(.subtle-tag,.source-preview-icon,.resume-merged,.preview-hint,
     .preview-dialog .icon-button,.project-filter-count,.workflow-number) {
     color: #c7f6ed;
     background: var(--chip);

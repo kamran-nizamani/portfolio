@@ -6,7 +6,7 @@ A personal portfolio for selected software projects, team research, open-source 
 
 ## Architecture
 
-The existing **React 18 + Vite** application uses **React Router** for **11 main pages and ten project detail pages**, each with its own URL. Pages are rendered by React; a post-build script generates separate HTML entry files with route-specific metadata for static hosting. Shared components remain in `src/components`, route pages live in `src/pages`, and styling lives in `src/index.css` and `src/styles`. Tailwind/PostCSS remain configured. Framer Motion, Lenis, and a deferred Three.js scene support the interface.
+The **React 18 + Vite** application uses TypeScript for the React UI and sound engine, and JavaScript for scene rendering, data and utilities. It uses **React Router** for **11 main pages and ten project detail pages**, each with its own URL. React renders the pages. A post-build script generates separate HTML entry files with route-specific metadata for static hosting. Shared components remain in `src/components`, route pages live in `src/pages`, and styling lives in `src/index.css` and `src/styles`. Tailwind/PostCSS remain configured. Framer Motion, Lenis, and a deferred Three.js scene support the interface.
 
 | Route | Content |
 | --- | --- |
@@ -25,7 +25,8 @@ The existing **React 18 + Vite** application uses **React Router** for **11 main
 
 The site includes:
 
-- An immediately available introduction and portrait, with one optional shared 3D background across routes, eight continuously moving glass sculptures, and restrained feature-card depth. Connected workflow illustrations on project cards and feature pages repeat automatically without hover. A navbar control pauses the shared scene, sculptures and diagrams. Rendering is capped, offscreen motion pauses, and reduced-motion preferences are respected.
+- The Indus scene runs on the homepage. Select the moon to change the light or tap the river to trigger a dolphin jump. About shows the portrait. Each other page has a space illustration. Use the motion control to pause animations. The river has a still fallback for reduced motion or unavailable WebGL.
+- Sound starts off. Select the speaker or tap the river to enable it. The river has separate sounds for ripples, jumps and landings. The other pages play quiet chords and chimes based on the current illustration. A deliberate mute stays in effect across navigation, including river taps. Refreshing starts a silent session. Web Audio generates the sounds locally and pauses when the tab is hidden.
 - A homepage network with a central glass cube, five linked work areas, rotating faceted satellites and repeating light signals. Its labels remain stationary and keyboard accessible. CSS and SVG reuse the site's motion control without adding another WebGL renderer.
 - Three featured project detail pages with case studies and four-step implementation walkthroughs, plus seven additional projects with contribution and scope evidence.
 - Individually checked pull-request examples, separating merged and open work.
@@ -56,8 +57,8 @@ The production output is written to `dist/`. `npm run build` runs Vite and then 
 
 | Command                 | Purpose                                                              |
 | ----------------------- | -------------------------------------------------------------------- |
-| `npm run lint`          | Run ESLint correctness, JSX and Hooks checks with zero warnings allowed. |
-| `npm run typecheck`     | Run the existing TypeScript configuration without emitting files; JavaScript-wide `checkJs` remains off. |
+| `npm run lint`          | Run ESLint for JavaScript and Oxlint for TypeScript and React Hooks. Warnings fail the check. |
+| `npm run typecheck`     | Check the TypeScript and TSX code in strict mode without emitting files. JavaScript modules are imported with `allowJs`. |
 | `npm test`              | Run Node tests for contact behavior, project requests, shared-scene lifecycle, and route generation. |
 | `npm run check:content` | Run the portfolio content and asset check.                           |
 | `npm run build`         | Create the production bundle, static route entries, sitemap, and 404 entry. |
@@ -67,17 +68,18 @@ The production output is written to `dist/`. `npm run build` runs Vite and then 
 
 | Location                                                          | Responsibility                                                                                      |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `src/App.jsx`, `src/pages/`                                       | React Router page composition, navigation, and smooth-scroll lifecycle.                            |
-| `src/data/routes.js`, `src/components/RouteEffects.jsx`            | Route metadata, legacy-link handling, and navigation focus/scroll behavior.                         |
+| `src/App.tsx`, `src/pages/`                                       | React Router page composition, navigation, and smooth-scroll lifecycle.                            |
+| `src/data/routes.js`, `src/components/RouteEffects.tsx`            | Route metadata, legacy-link handling, and navigation focus/scroll behavior.                         |
 | `scripts/build-route-pages.mjs`                                  | Static HTML entry generation, sitemap, and 404 metadata.                                            |
 | `src/data/portfolio.js`                                           | Project descriptions, contribution attribution, PR status, course entries, and evidence URLs.       |
-| `src/data/experiences.js`, `src/components/ProjectExperience.jsx` | Source-backed workflow steps, case-study decisions, skill evidence, and accessible step navigation. |
-| `src/components/Hero.jsx`, `AmbientGlass.jsx`, `hero3d.js`         | Portrait presentation, the single deferred background renderer and shared motion control.          |
-| `src/components/FeatureScene.jsx`, `src/hooks/useFeatureDepth.js`  | Eight contextual CSS 3D sculptures and delegated card-depth interaction.                            |
-| `src/components/ContinuousFlow.jsx`, `src/data/featureFlows.js` | Looping explanatory workflow diagrams with stages taken from existing project and page content. |
-| `src/components/HomeNetwork.jsx`, `src/styles/home-network.css` | The homepage's navigable CSS 3D work network and its visibility, pause, and responsive behavior. |
-| `src/components/Contact.jsx`, `src/lib/contact.js`                | Contact interaction, editable templates, validation, and email/clipboard formatting.                |
-| `src/context/ContactDraftContext.jsx`                            | In-memory draft, exact baseline, template/project context, and pending replacement state across routes. |
+| `src/data/experiences.js`, `src/components/ProjectExperience.tsx` | Source-backed workflow steps, case-study decisions, skill evidence, and accessible step navigation. |
+| `src/components/Hero.tsx`, `AmbientGlass.tsx`, `indus.js` | River interactions, adaptive rendering, portrait and motion controls. |
+| `src/components/SoundToggle.tsx`, `src/lib/sceneSound.ts` | Site-wide mute, water sounds and route-specific ambience. |
+| `src/components/FeatureScene.tsx`, `src/hooks/useFeatureDepth.js`  | Eight contextual CSS 3D sculptures and delegated card-depth interaction.                            |
+| `src/components/ContinuousFlow.tsx`, `src/data/featureFlows.js` | Looping explanatory workflow diagrams with stages taken from existing project and page content. |
+| `src/components/HomeNetwork.tsx`, `src/styles/home-network.css` | The homepage's navigable CSS 3D work network and its visibility, pause, and responsive behavior. |
+| `src/components/Contact.tsx`, `src/lib/contact.js`                | Contact interaction, editable templates, validation, and email/clipboard formatting.                |
+| `src/context/ContactDraftContext.tsx`                            | In-memory draft, exact baseline, template/project context, and pending replacement state across routes. |
 | `src/index.css`, `src/styles/`                                    | Shared layout, Liquid Glass presentation, page styles, responsive behavior, and motion preferences. |
 | `public/projects/`                                                | Actual application screenshots; provenance is recorded in the verification documentation.           |
 | `public/Kamran-Khan-Resume.pdf`                                    | Revised one-page résumé generated from trusted current records.                                     |

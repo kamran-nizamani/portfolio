@@ -71,7 +71,7 @@ test('static route pages preserve Vite assets and provide correct deep-link meta
   const assetScript =
     '<script type="module" crossorigin src="/assets/route-test.js"></script>';
   const template = sourceHtml.replace(
-    /<script\b[^>]*src=["']\/src\/main\.jsx["'][^>]*>\s*<\/script>/,
+    /<script\b[^>]*src=["']\/src\/main\.tsx["'][^>]*>\s*<\/script>/,
     assetScript,
   );
   assert.ok(
@@ -121,7 +121,7 @@ test('static route pages preserve Vite assets and provide correct deep-link meta
     assert.ok(html.includes('<meta name="robots" content="index, follow" />'));
     assert.equal(html.match(/<title>/g).length, 1);
     assert.ok(html.includes('<div id="root"></div>'));
-    assert.ok(!html.includes('/src/main.jsx'));
+    assert.ok(!html.includes('/src/main.tsx'));
   }
   const queryProject = featuredProjects.find((project) =>
     project.name.includes('&'),

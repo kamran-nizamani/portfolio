@@ -317,7 +317,7 @@ for (const certificate of certificates) {
     'Never render a placeholder verification link',
   );
 }
-const app = await readFile(resolve(root, 'src/App.jsx'), 'utf8');
+const app = await readFile(resolve(root, 'src/App.tsx'), 'utf8');
 assert(
   !app.includes('<LoadingScreen'),
   'Do not gate portfolio content behind a loader',

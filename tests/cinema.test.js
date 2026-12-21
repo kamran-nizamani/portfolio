@@ -26,7 +26,7 @@ test('both adaptive cloth resolutions keep valid indexed topology',()=>{
  }
 });
 test('all routes share the renderer, motion control and still fallback',()=>{
- const ambient=readFileSync(new URL('../src/components/AmbientGlass.jsx',import.meta.url),'utf8');
+ const ambient=readFileSync(new URL('../src/components/AmbientGlass.tsx',import.meta.url),'utf8');
  assert.match(ambient,/import\('\.\/cinema'\)/);
  assert.doesNotMatch(ambient,/hero3d|<canvas[^>]*key=/);
  assert.match(ambient,/data-scene=/);

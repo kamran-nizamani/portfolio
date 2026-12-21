@@ -1,0 +1,94 @@
+/* The river is confined to the opening frame. Let the next section
+   cover it smoothly once the sun has set. */
+@media screen {
+  .horizon[data-scene="home"] {
+    --river-height: max(702px,100svh);
+    height: var(--river-height);
+    background: #041019;
+    mask-image: linear-gradient(#000 82%, transparent);
+    transform: translateY(var(--river-follow, 0px));
+    overflow: hidden;
+  }
+  .horizon[data-scene="home"]::before { display: none; }
+  .horizon[data-scene="home"] > canvas,
+  .horizon[data-scene="home"] .horizon-still {
+    position:absolute; inset:0; height:100%; width:100%; translate:none;
+    transform:none; mask:none; clip-path:none; aspect-ratio:auto; will-change:auto;
+  }
+  .horizon[data-scene="home"] .horizon-still {
+    background:
+      url('/ind-skiff.webp') 96% 80% / 40% auto no-repeat,
+      url('/ind-sky.webp') 75% 55% / cover no-repeat;
+  }
+  .horizon[data-scene="home"] .horizon-still::after {
+    content: ""; position:absolute; left:73%; top:21%; width: min(5vw,9vh);
+    aspect-ratio:1; border-radius:50%;
+    background: linear-gradient(90deg,#47667f44 49%,#fff6dd 50%,#c7e1ed);
+    transform:rotate(16deg); box-shadow: 9px 2px 30px #cee6ff4d;
+  }
+  .horizon[data-scene="home"]::after {
+    background:
+      linear-gradient(90deg, #010d16ed 0%,#03111dda 21%,#04131f9e 36%,#04131f2b 54%, transparent 68%),
+      linear-gradient(0deg,#020e18ed,transparent 23%,transparent 90%,#00101c42);
+  }
+  #main-content .home-page .horizon-copy .statement {color:#d1e1e8}
+  #main-content .home-page .horizon-copy .shortcuts a {color:#d9ebee}
+  #main-content .home-page .signature .byline {color:#e1f2f1}
+  .home-page .chapter-route {border-top-color:#9ce5e343}
+  .home-page .project-stage {position: relative;}
+  .home-page .project-stage::before {
+    content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-1;
+    background:linear-gradient(180deg,#04101940,#041019 17%);
+  }
+}
+@media screen and (max-width:760px),screen and (max-width:900px) and (orientation:portrait) {
+  .horizon[data-scene="home"] {
+    --river-height:clamp(315px,min(97vw,45svh),485px);
+    top:72px;
+    mask-image: linear-gradient(#000 80%,transparent 100%);
+  }
+  .horizon[data-scene="home"]::after { background: linear-gradient(0deg,#04101980, transparent 18%); }
+  .horizon[data-scene="home"] .horizon-still {
+    background-size:66% auto,cover; background-position:94% 77%, 79% 50%;
+  }
+  .horizon[data-scene="home"] .horizon-still::after { width:9vw; left:61%; top:14%; }
+  #main-content .home-page .horizon-layout {padding-top:calc(clamp(315px,min(97vw,45svh),485px) + 5px)}
+}
+
+/* Only the two painted regions respond. Text and portfolio links stay above them. */
+@media screen {
+  #hero .river-controls {
+    pointer-events:none;
+    overflow-anchor:none;
+    position:absolute;
+    left:0; right:0;
+    transform:translateY(var(--offset,0px));
+  }
+  #hero .river-controls[hidden] {display:none}
+  #hero .river-controls button {
+    position:absolute; padding:0; margin:0; border:0;
+    background:transparent; appearance:none; box-shadow:none;
+    scroll-margin:0; overflow-anchor:none;
+    pointer-events:auto; cursor:pointer; touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #hero .river-controls .river-moon {
+    border-radius:50%; transform:translate(-50%,-50%);
+    min-width:48px; min-height:48px;
+    transition:box-shadow .25s ease;
+  }
+  #hero .river-controls .river-water {
+    right:0; bottom:11%; border-radius:12px;
+  }
+  #hero .river-controls button:focus-visible {
+    outline:2px solid var(--starlight); outline-offset:3px;
+  }
+  #hero .horizon-copy :is(.statement,.signature,.signal,a,button), #hero .chapter-route {
+    position:relative; z-index:1;
+  }
+}
+@media (hover:hover) {
+  #hero .river-controls .river-moon:hover {
+    box-shadow:0 0 0 1px #c5fbff55,0 0 23px 3px #a0eaff38;
+  }
+}

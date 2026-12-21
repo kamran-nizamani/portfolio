@@ -125,6 +125,7 @@ export function prepareProjectContact(draft, baseline, projectId) {
   };
 }
 
+/** @param {string | number | null} [handledRequestId] */
 export function prepareProjectContactRequest(
   draft,
   baseline,
