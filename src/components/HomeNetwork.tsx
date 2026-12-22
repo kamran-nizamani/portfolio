@@ -2,62 +2,45 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/home-network.css';
 
-const cubeFaces = ['front', 'back', 'right', 'left', 'top', 'bottom'];
 const areas = [
   {
-    id: 'full-stack', label: 'Full-stack', to: '/projects', shape: 'cube',
+    id: 'full-stack', label: 'Full-stack', to: '/projects', planet: 'earth',
     color: '82, 133, 123', point: [300, 52], mobile: [180, 48],
     path: 'M 300 240 C 285 180 318 120 300 52',
     mobilePath: 'M 180 260 C 170 190 193 110 180 48',
   },
   {
-    id: 'applied-ai', label: 'Applied AI', to: '/projects?focus=ai', shape: 'diamond',
+    id: 'applied-ai', label: 'Applied AI', to: '/projects?focus=ai', planet: 'neptune',
     color: '105, 121, 171', point: [496, 172], mobile: [284, 140],
     path: 'M 300 240 C 375 210 430 200 496 172',
     mobilePath: 'M 180 260 C 225 220 267 190 284 140',
   },
   {
-    id: 'developer-tools', label: 'Developer tools', to: '/projects?focus=tools', shape: 'cube',
-    color: '140, 116, 163', point: [432, 394], mobile: [270, 370],
+    id: 'developer-tools', label: 'Developer tools', to: '/projects?focus=tools', planet: 'mars',
+    color: '140, 116, 163', point: [432, 394], mobile: [264, 378],
     path: 'M 300 240 C 360 280 388 340 432 394',
-    mobilePath: 'M 180 260 C 220 300 250 330 270 370',
+    mobilePath: 'M 180 260 C 220 300 250 330 264 378',
   },
   {
-    id: 'open-source', label: 'Open source', to: '/open-source', shape: 'diamond',
-    color: '163, 135, 79', point: [168, 394], mobile: [90, 370],
+    id: 'open-source', label: 'Open source', to: '/open-source', planet: 'jupiter',
+    color: '163, 135, 79', point: [168, 394], mobile: [84, 378],
     path: 'M 300 240 C 240 285 207 340 168 394',
-    mobilePath: 'M 180 260 C 140 300 108 330 90 370',
+    mobilePath: 'M 180 260 C 140 300 108 330 84 378',
   },
   {
-    id: 'research', label: 'Research', to: '/research', shape: 'diamond',
+    id: 'research', label: 'Research', to: '/research', planet: 'saturn',
     color: '100, 139, 103', point: [104, 172], mobile: [76, 140],
     path: 'M 300 240 C 230 215 172 200 104 172',
     mobilePath: 'M 180 260 C 135 220 93 190 76 140',
   },
 ];
 
-function Polyhedron({ shape = 'cube' }) {
+function Planet({ kind = 'star' }) {
   return (
-    <span className="home-network__float">
-      {shape === 'diamond' ? (
-        <span className="home-network__solid home-network__diamond">
-          {['upper', 'lower'].flatMap((half) =>
-            [0, 90, 180, 270].map((angle) => (
-              <span
-                key={`${half}-${angle}`}
-                className={`home-network__triangle home-network__triangle--${half}`}
-                style={{ '--face-angle': `${angle}deg` }}
-              />
-            )),
-          )}
-        </span>
-      ) : (
-        <span className="home-network__solid home-network__cube">
-          {cubeFaces.map((face) => (
-            <span className={`home-network__face home-network__face--${face}`} key={face} />
-          ))}
-        </span>
-      )}
+    <span className="home-network__float" aria-hidden="true">
+      <span className={`home-network__planet home-network__planet--${kind}`}>
+        <span className="home-network__planet-surface" />
+      </span>
     </span>
   );
 }
@@ -140,14 +123,13 @@ export default function HomeNetwork() {
             <Connections />
             <Connections mobile />
             <div className="home-network__hub" aria-hidden="true">
-              <span className="home-network__ground" />
-              <Polyhedron />
+              <Planet />
             </div>
             <ul className="home-network__nodes" aria-label="Explore areas of work" role="list">
               {areas.map((area, index) => (
                 <li
                   key={area.id}
-                  className={`home-network__node home-network__node--${area.shape}`}
+                  className="home-network__node"
                   style={{
                     '--network-color': area.color,
                     '--network-x': `${(area.point[0] / 600) * 100}%`,
@@ -160,8 +142,7 @@ export default function HomeNetwork() {
                 >
                   <Link className="home-network__link" to={area.to}>
                     <span className="home-network__satellite" aria-hidden="true">
-                      <span className="home-network__ground" />
-                      <Polyhedron shape={area.shape} />
+                      <Planet kind={area.planet} />
                     </span>
                     <span className="home-network__label">{area.label}</span>
                   </Link>

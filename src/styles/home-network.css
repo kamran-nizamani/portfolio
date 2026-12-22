@@ -60,7 +60,6 @@
   min-block-size: 440px;
   aspect-ratio: 5 / 4;
   margin-inline: auto;
-  perspective: 1000px;
 }
 .home-network .home-network__connections {
   position: absolute;
@@ -110,7 +109,6 @@
 
 .home-network .home-network__hub {
   --network-size: 86px;
-  --network-height: var(--network-size);
   --network-turn-duration: 32s;
   position: absolute;
   inset-inline-start: 50%;
@@ -118,7 +116,6 @@
   inline-size: 150px;
   block-size: 150px;
   transform: translate(-50%, -50%);
-  transform-style: preserve-3d;
   pointer-events: none;
 }
 .home-network .home-network__nodes {
@@ -127,19 +124,15 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  transform-style: preserve-3d;
 }
 .home-network .home-network__node {
-  --network-size: 42px;
-  --network-height: var(--network-size);
+  --network-size: 52px;
   position: absolute;
   inset-inline-start: var(--network-x);
   inset-block-start: var(--network-y);
   inline-size: 76px;
   transform: translate(-50%, -50%);
-  transform-style: preserve-3d;
 }
-.home-network .home-network__node--diamond { --network-height: calc(var(--network-size) * 1.41421356); }
 .home-network .home-network__link {
   position: relative;
   display: block;
@@ -148,14 +141,12 @@
   border-radius: 18px;
   color: #2d433b;
   text-decoration: none;
-  transform-style: preserve-3d;
   -webkit-tap-highlight-color: transparent;
 }
 .home-network .home-network__satellite {
   position: absolute;
   inset: 0;
   display: block;
-  transform-style: preserve-3d;
   pointer-events: none;
 }
 .home-network .home-network__label {
@@ -185,86 +176,92 @@
 }
 .home-network .home-network__link:focus-visible { outline: none; }
 .home-network .home-network__link:focus-visible .home-network__label {
-  outline: 3px solid #3c6556;
+  outline: 2px solid #99f7de;
   outline-offset: 4px;
   border-color: #fff;
   background: #fff;
 }
 
-.home-network .home-network__ground {
-  position: absolute;
-  inset-inline-start: 20%;
-  inset-block-start: 76%;
-  inline-size: 60%;
-  block-size: 14%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(var(--network-color), 0.24), transparent 72%);
-  pointer-events: none;
-}
 .home-network .home-network__float {
   position: absolute;
-  inset-inline-start: 50%;
   inset-block-start: 50%;
-  display: block;
+  inset-inline-start: 50%;
   inline-size: var(--network-size);
-  block-size: var(--network-height);
-  transform-style: preserve-3d;
-  animation: home-network-float 6.4s ease-in-out infinite;
-  animation-delay: var(--network-delay, 0s);
-  animation-play-state: var(--network-play-state);
-}
-.home-network .home-network__solid {
-  position: relative;
-  display: block;
-  inline-size: var(--network-size);
-  block-size: var(--network-height);
-  transform-style: preserve-3d;
-  animation: home-network-turn var(--network-turn-duration, 28s) linear infinite;
-  animation-delay: var(--network-delay, 0s);
-  animation-play-state: var(--network-play-state);
-}
-.home-network .home-network__face {
-  position: absolute;
-  inset: 0;
-  display: block;
-  border: 1px solid rgba(255, 255, 255, 0.93);
-  border-radius: 3px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(var(--network-color), 0.37) 67%, rgba(var(--network-color), 0.59));
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3), inset -5px -5px 14px rgba(var(--network-color), 0.15);
-  backface-visibility: hidden;
-}
-.home-network .home-network__face--front { transform: translateZ(calc(var(--network-size) * 0.5)); }
-.home-network .home-network__face--back { transform: rotateY(180deg) translateZ(calc(var(--network-size) * 0.5)); }
-.home-network .home-network__face--right { transform: rotateY(90deg) translateZ(calc(var(--network-size) * 0.5)); background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(var(--network-color), 0.7)); }
-.home-network .home-network__face--left { transform: rotateY(-90deg) translateZ(calc(var(--network-size) * 0.5)); }
-.home-network .home-network__face--top { transform: rotateX(90deg) translateZ(calc(var(--network-size) * 0.5)); background: linear-gradient(145deg, #fff, rgba(var(--network-color), 0.3)); }
-.home-network .home-network__face--bottom { transform: rotateX(-90deg) translateZ(calc(var(--network-size) * 0.5)); }
-.home-network .home-network__hub .home-network__face {
-  border-radius: 5px;
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.48), inset -10px -10px 22px rgba(var(--network-color), 0.13);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
 }
 
-.home-network .home-network__triangle {
-  position: absolute;
-  inset-inline-start: 0;
+.home-network__satellite .home-network__float {
+  animation: home-network-orbit 12s linear infinite var(--network-delay, 0s);
+  animation-play-state: var(--network-play-state);
+}
+
+.home-network__planet {
+  position: relative;
   display: block;
-  inline-size: var(--network-size);
-  block-size: calc(var(--network-size) * 0.8660254);
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(var(--network-color), 0.43) 50%, rgba(var(--network-color), 0.76));
-  backface-visibility: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  isolation: isolate;
+  background: #224b56;
+  box-shadow: 0 0 14px #66d8d329;
+  transition: scale .22s ease, filter .22s ease;
 }
-.home-network .home-network__triangle--upper {
-  inset-block-start: calc(var(--network-size) * -0.15891862);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  transform-origin: 50% 100%;
-  transform: rotateY(var(--face-angle)) translateZ(calc(var(--network-size) * 0.5)) rotateX(35.26439deg);
+
+.home-network__planet-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  rotate: var(--tilt, 0deg);
 }
-.home-network .home-network__triangle--lower {
-  inset-block-start: calc(var(--network-size) * 0.70710678);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: linear-gradient(30deg, rgba(var(--network-color), 0.82), rgba(var(--network-color), 0.35) 66%, rgba(255, 255, 255, 0.89));
-  transform-origin: 50% 0;
-  transform: rotateY(var(--face-angle)) translateZ(calc(var(--network-size) * 0.5)) rotateX(-35.26439deg);
+
+/* Each row wraps horizontally. Move the texture under a fixed light source. */
+.home-network__planet-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0 -200% 0 0;
+  background: url('./work-planets.webp') 0 var(--row) / 66.666667% 600% repeat-x;
+  animation: home-network-surface var(--network-turn-duration) linear infinite var(--network-delay, 0s);
+  animation-play-state: var(--network-play-state);
+}
+
+.home-network__planet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--light), #cefff834, transparent 30%, #00132077 57%, #010c17ee 78%);
+  box-shadow: inset 0 0 2px #abfff8bb;
+}
+
+.home-network__planet--star {
+  --row: 0%;
+  background: #58e7bc;
+  box-shadow: 0 0 6px #a2ffe9, 0 0 24px #3de8c299, 0 0 65px #0ab8a688;
+}
+.home-network__planet--star::after {
+  background: radial-gradient(circle at 45% 40%, #e1ffe79e, transparent 68%);
+  box-shadow: inset 0 0 6px #dcfff3;
+}
+.home-network__planet--earth { --row: 20%; --light: 44% 86%; --tilt: -18deg; }
+.home-network__planet--neptune { --row: 40%; --light: 13% 66%; --tilt: -12deg; }
+.home-network__planet--mars { --row: 60%; --light: 24% 20%; scale: .88; }
+.home-network__planet--jupiter { --row: 80%; --light: 75% 20%; --tilt: 12deg; scale: 1.1; }
+.home-network__planet--saturn { --row: 100%; --light: 87% 66%; --tilt: -22deg; }
+.home-network__planet--saturn::before {
+  content: '';
+  position: absolute;
+  inset: 16% -49%;
+  z-index: 1;
+  border-radius: 50%;
+  rotate: var(--tilt);
+  background: radial-gradient(ellipse closest-side, transparent 60%, #ecdaaa7a 62%, #dbc298 74%, #988769 79%, transparent 81%, #dbd1ac 85%, #aa967990 95%, transparent);
+  clip-path: polygon(0 0, 25% 0, 25% 50%, 75% 50%, 75% 0, 100% 0, 100% 100%, 0 100%);
+}
+.home-network__link:is(:hover, :focus-visible) .home-network__planet {
+  filter: brightness(1.18);
+  scale: 1.18;
 }
 .home-network .home-network__caption {
   margin-top: 10px;
@@ -276,13 +273,12 @@
 
 html[data-glass-motion='paused'] .home-network { --network-play-state: paused; }
 
-@keyframes home-network-turn {
-  from { transform: rotateX(-24deg) rotateY(28deg) rotateZ(12deg); }
-  to { transform: rotateX(-24deg) rotateY(388deg) rotateZ(12deg); }
+@keyframes home-network-surface {
+  to { transform: translateX(-66.666667%); }
 }
-@keyframes home-network-float {
-  0%, 100% { transform: translate3d(-50%, -50%, 0); }
-  50% { transform: translate3d(-50%, calc(-50% - 7px), 5px); }
+@keyframes home-network-orbit {
+  from { transform: translate(-50%, -50%) rotate(0turn) translateX(3px) rotate(0turn); }
+  to { transform: translate(-50%, -50%) rotate(1turn) translateX(3px) rotate(-1turn); }
 }
 @keyframes home-network-signal {
   0% { stroke-dashoffset: 10; opacity: 0; }
@@ -309,17 +305,15 @@ html[data-glass-motion='paused'] .home-network { --network-play-state: paused; }
   .home-network .home-network__hub { --network-size: 54px; inset-block-start: 54.16666667%; inline-size: 104px; block-size: 104px; }
   .home-network .home-network__orbit { inset-block-start: 54.16666667%; inline-size: 66%; block-size: 36%; }
   .home-network .home-network__orbit--inner { inline-size: 45%; block-size: 47%; }
-  .home-network .home-network__node { --network-size: 29px; inset-inline-start: var(--network-mobile-x); inset-block-start: var(--network-mobile-y); inline-size: 54px; }
+  .home-network .home-network__node { --network-size: 38px; inset-inline-start: var(--network-mobile-x); inset-block-start: var(--network-mobile-y); inline-size: 54px; }
   .home-network .home-network__link { inline-size: 54px; block-size: 54px; }
-  .home-network .home-network__label { min-block-size: 40px; padding: 8px 9px; font-size: 0.8125rem; }
+  .home-network .home-network__label { min-block-size: 44px; padding: 8px; font-size: 0.8125rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-network[data-visible] { --network-play-state: paused; }
-  .home-network .home-network__solid,
+  .home-network .home-network__planet-surface::before,
   .home-network .home-network__float,
   .home-network .home-network__signal { animation: none; }
-  .home-network .home-network__solid { transform: rotateX(-24deg) rotateY(28deg) rotateZ(12deg); }
-  .home-network .home-network__float { transform: translate3d(-50%, -50%, 0); }
   .home-network .home-network__signal { display: none; }
 }
 @media print {
