@@ -189,7 +189,10 @@
   inline-size: var(--network-size);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  animation: home-network-float 7s ease-in-out infinite var(--network-delay, 0s);
+}
+
+.home-network__satellite .home-network__float {
+  animation: home-network-orbit 12s linear infinite var(--network-delay, 0s);
   animation-play-state: var(--network-play-state);
 }
 
@@ -273,9 +276,9 @@ html[data-glass-motion='paused'] .home-network { --network-play-state: paused; }
 @keyframes home-network-surface {
   to { transform: translateX(-66.666667%); }
 }
-@keyframes home-network-float {
-  0%, 100% { transform: translate3d(-50%, -50%, 0); }
-  50% { transform: translate3d(-50%, calc(-50% - 4px), 0); }
+@keyframes home-network-orbit {
+  from { transform: translate(-50%, -50%) rotate(0turn) translateX(3px) rotate(0turn); }
+  to { transform: translate(-50%, -50%) rotate(1turn) translateX(3px) rotate(-1turn); }
 }
 @keyframes home-network-signal {
   0% { stroke-dashoffset: 10; opacity: 0; }
@@ -311,7 +314,6 @@ html[data-glass-motion='paused'] .home-network { --network-play-state: paused; }
   .home-network .home-network__planet-surface::before,
   .home-network .home-network__float,
   .home-network .home-network__signal { animation: none; }
-  .home-network .home-network__float { transform: translate3d(-50%, -50%, 0); }
   .home-network .home-network__signal { display: none; }
 }
 @media print {
