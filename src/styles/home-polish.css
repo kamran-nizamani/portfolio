@@ -248,7 +248,7 @@
     border-color: var(--home-edge);
   }
   .home-page .home-network__diagram { max-inline-size: 555px; min-block-size: 391px; }
-  .home-page .home-network__hub { --network-size: 69px; --network-color: 75, 237, 213; }
+  .home-page .home-network__hub { --network-size: clamp(54px, 12vw, 78px); }
   .home-page .home-network__hub::before {
     content: "";
     position: absolute;
@@ -257,12 +257,7 @@
     border-radius: 50%;
     background: radial-gradient(circle,#67ffea4d,transparent 70%);
   }
-  .home-page .home-network__face {
-    background: linear-gradient(145deg, #bcfff65e, #11747ebb 56%, #032531ed);
-    border-color: #9affeee6;
-    box-shadow: inset 0 0 16px #8dffe866, 0 0 18px #26e5d133;
-  }
-  .home-page .home-network__track { stroke: #6cdcc885; }
+  .home-page .home-network__track { stroke: #6cdcc854; }
   .home-page .home-network__signal--halo { stroke: #50e7cb70; }
   .home-page .home-network__label { min-block-size:44px; }
   .home-page .home-network__link:is(:hover,:focus-visible) .home-network__label {
@@ -426,11 +421,6 @@
 }
 @media screen and (max-width:540px) {
   .home-page .home-network__diagram { min-block-size: 0; }
-  .home-page .home-network .home-network__label {
-    padding: 12px 17px; min-height: 50px; justify-content: space-between;
-    border-radius: 13px; color: #defff6; background: #0b242e;
-  }
-  .home-page .home-network__label::after { content: '↗'; color: #8ce2d2; }
   .home-page .home-network .home-network__figure { padding-top: 14px; }
   .home-page .home-project-card .project-cta > .text-link { font-size:.855rem; }
   .home-page .project-steps summary { font-size: .82rem; }

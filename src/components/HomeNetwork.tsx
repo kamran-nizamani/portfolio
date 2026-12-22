@@ -17,15 +17,15 @@ const areas = [
   },
   {
     id: 'developer-tools', label: 'Developer tools', to: '/projects?focus=tools', planet: 'mars',
-    color: '140, 116, 163', point: [432, 394], mobile: [270, 370],
+    color: '140, 116, 163', point: [432, 394], mobile: [264, 378],
     path: 'M 300 240 C 360 280 388 340 432 394',
-    mobilePath: 'M 180 260 C 220 300 250 330 270 370',
+    mobilePath: 'M 180 260 C 220 300 250 330 264 378',
   },
   {
     id: 'open-source', label: 'Open source', to: '/open-source', planet: 'jupiter',
-    color: '163, 135, 79', point: [168, 394], mobile: [90, 370],
+    color: '163, 135, 79', point: [168, 394], mobile: [84, 378],
     path: 'M 300 240 C 240 285 207 340 168 394',
-    mobilePath: 'M 180 260 C 140 300 108 330 90 370',
+    mobilePath: 'M 180 260 C 140 300 108 330 84 378',
   },
   {
     id: 'research', label: 'Research', to: '/research', planet: 'saturn',
@@ -123,14 +123,13 @@ export default function HomeNetwork() {
             <Connections />
             <Connections mobile />
             <div className="home-network__hub" aria-hidden="true">
-              <span className="home-network__ground" />
               <Planet />
             </div>
             <ul className="home-network__nodes" aria-label="Explore areas of work" role="list">
               {areas.map((area, index) => (
                 <li
                   key={area.id}
-                  className={`home-network__node home-network__node--${area.planet}`}
+                  className="home-network__node"
                   style={{
                     '--network-color': area.color,
                     '--network-x': `${(area.point[0] / 600) * 100}%`,
@@ -143,7 +142,6 @@ export default function HomeNetwork() {
                 >
                   <Link className="home-network__link" to={area.to}>
                     <span className="home-network__satellite" aria-hidden="true">
-                      <span className="home-network__ground" />
                       <Planet kind={area.planet} />
                     </span>
                     <span className="home-network__label">{area.label}</span>

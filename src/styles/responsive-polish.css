@@ -121,21 +121,6 @@
 @media screen and (max-width: 540px) {
   .home-page .landing-hero__copy h1 { font-size: clamp(2.5rem, 11.2vw, 4.1rem); }
   .home-page .landing-hero__visual .home-network__copy h2 { font-size: clamp(1.7rem, 6vw, 2.25rem); }
-  .home-page .landing-hero__visual .home-network__diagram,
-  .home-network .home-network__diagram { height: auto; block-size: auto; min-block-size: 0; aspect-ratio: auto; }
-  .home-network .home-network__connections, .home-network .home-network__orbit,
-  .home-network .home-network__hub, .home-network .home-network__satellite { display: none; }
-  .home-network .home-network__nodes {
-    position: static; display: grid; grid-template-columns: minmax(0,1fr); gap: 10px;
-  }
-  .home-network .home-network__node {
-    position: static; inline-size: auto; transform: none;
-  }
-  .home-network .home-network__link { inline-size: 100%; block-size: auto; min-height: 44px; }
-  .home-network .home-network__label {
-    position: static; inline-size: 100%; min-block-size: 44px;
-    transform: none; white-space: normal; font-size: 1rem;
-  }
   .home-page .hero-actions { grid-template-columns: minmax(0,1fr); }
   .home-page .hero-actions .button { width: 100%; min-height: 44px; font-size: 1rem; }
   .skills-grid { grid-template-columns: minmax(0,1fr); }
