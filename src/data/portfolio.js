@@ -368,9 +368,9 @@ export const certificates = [
   {
     id: 'ai-analysis',
     title: 'AI for Data Analysis',
-    provider: 'Google Career Certificates',
-    date: 'June 2024',
-    url: null,
+    provider: 'Google via Coursera',
+    date: 'June 2026',
+    url: 'https://coursera.org/verify/0D9RH1Z4ZCBU',
   },
   {
     id: 'data-science',
